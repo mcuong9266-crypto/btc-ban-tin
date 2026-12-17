@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7931a">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bản tin BTC">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -11,182 +11,133 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Bản tin</title>
+<meta name="claude:search" content="Bản tin Bitcoin tiếng Việt cập nhật sau mỗi nến 4 giờ, trình bày sáng và gọn như một tờ báo. Ba tab ngang: Tổng quan (giá, biểu đồ, chỉ số, kịch bản, vùng giá), 4 giờ (xu hướng, khối lượng, tín hiệu mới) và Tin tức (tin, nhận định). Giống một trang báo tài chính buổi sáng.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: thân thiện, rõ ràng như một người bạn đọc bảng giá giúp mỗi sáng
-   IDEA: tờ bản tin buổi sáng: nhiệt kế tâm lý, cầu thang vùng giá, thẻ "mỗi ngày một khái niệm"
-   PICTURE: biểu đồ giá 120 ngày màu cam vẽ dần, đồng hồ kim tâm lý
-   COLOUR and TYPE: cam Bitcoin chủ đạo, nền đổi đỏ nhạt/xanh nhạt theo giá; Be Vietnam Pro
-   LAYOUT: một cột trên điện thoại; trên màn rộng: giá + biểu đồ, rồi lưới thẻ */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#15110d);--soft:light-dark(#fff3e2,#241a10);--card:light-dark(#ffffff,#1e1711);
---ink:light-dark(#1d1630,#f6efe6);--mute:light-dark(#5e5670,#b9ab9a);--line:light-dark(#efe4d6,#3a2e22);
---btc:#f7931a;--btc2:light-dark(#c96a00,#ffb14d);--up:light-dark(#0b8a74,#3fd2b4);--down:light-dark(#d93a40,#ff7b7f);--sky:light-dark(#3b6fe0,#8fb0ff);
---mood:var(--btc);--shadow:0 14px 34px -20px light-dark(rgba(90,40,0,.45),rgba(0,0,0,.9))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-body.mood-up{--soft:light-dark(#e3f6e9,#143a26);--line:light-dark(#c8ead4,#2c5a40);--mood:var(--up)}
-body.mood-down{--soft:light-dark(#fde8e8,#401c1f);--line:light-dark(#f4cfcf,#6a3135);--mood:var(--down)}
+/* Kiểu báo sáng: nền trắng, chữ mực, tiêu đề Literata, đỏ son cho giảm, xanh lá đậm cho tăng, xanh phổ cho đường phụ. Chia 3 tab ngang. */
+:root{color-scheme:light;--bg:#fff;--ink:#10131a;--mute:#5b6070;--line:#e3e3e0;--rule:#10131a;--soft:#f5f5f2;
+--down:#c1121f;--up:#13794a;--blue:#0b4f8a;--btc:#e8820c;--serif:"Literata",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-a{color:var(--btc2)}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig.sm{min-height:240px}
-.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin-top:14px}
-.mini div{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px}
-.mini b{display:block;font-size:21px;font-weight:800;white-space:nowrap;line-height:1.3}
-.mini span{display:block;font-size:13px;color:var(--mute)}
-.cond{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.tband{display:flex;gap:16px;align-items:center;background:var(--tb);color:#fff;border-radius:24px;padding:18px 22px;box-shadow:var(--shadow);margin-bottom:16px}
-.tband .arrow{width:60px;height:60px;border-radius:18px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:28px;flex:none}
-.tband .tl{font-size:14px;font-weight:700;opacity:.85}
-.tband .tt{font-size:clamp(26px,3.6vw,34px);font-weight:900;line-height:1.1}
-.tband p{margin:4px 0 0;font-size:15.5px}
-.tband .emas{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.tband .emas span{background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
-.h4grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,28px);align-items:start}
-.fig.md{min-height:330px}
-.lvbox{border-radius:20px;padding:12px 16px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card))}
-.lvbox h3{color:var(--c);font-size:17px;margin-bottom:2px}
-.lvbox p{margin:6px 0;color:var(--mute);font-size:15px}
-.lvrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed color-mix(in srgb,var(--c) 40%,transparent)}
-.lvbox h3+.lvrow{border-top:0}
-.lvrow b{font-size:22px;font-weight:800;white-space:nowrap}
-.lvrow .tag{font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:2px 9px;margin-left:8px;white-space:nowrap;vertical-align:3px}
-.lvrow .ds{color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap}
-.nowpill{margin:10px 0;background:var(--btc);color:#1d1630;border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;font-weight:800;font-size:17px;box-shadow:var(--shadow)}
-.hint{font-size:14px;color:var(--mute);margin:12px 2px 0}
-.cond li{border-left:5px solid var(--c);background:var(--card);border-radius:0 16px 16px 0;padding:12px 14px;font-size:15.5px;box-shadow:var(--shadow)}
-.cond .if{font-weight:700;color:var(--c)}
-.scroll{overflow-x:auto}
-h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
-h2{font-size:clamp(24px,3vw,30px);font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:10px}
-h2 .ic{width:36px;height:36px;border-radius:12px;background:var(--btc);color:#1d1630;display:grid;place-items:center;flex:none}
-h2 .ic svg{width:20px;height:20px}
-h3{font-size:19px;font-weight:700}
-svg.i{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.top{background:linear-gradient(120deg,#f7931a,#ffb347);color:#1d1630;padding:14px max(5vw,16px);display:flex;align-items:center;gap:12px}
-.coin{width:42px;height:42px;flex:none;filter:drop-shadow(0 3px 0 rgba(29,22,48,.25))}
-.top b{font-size:19px;font-weight:900}.top span{font-size:14px;opacity:.85}
-.days{display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--soft);overflow-x:auto;scroll-snap-type:x mandatory}
-.days button{flex:none;scroll-snap-align:start;font:600 15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.hero{background:linear-gradient(180deg,var(--soft) 0%,var(--soft) 60%,var(--bg) 100%)}
-.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:center}
-.when{color:var(--mute);font-size:15px;margin-bottom:8px}
-.mood{display:inline-flex;align-items:center;gap:8px;background:var(--mood);color:#fff;font-weight:800;font-size:15px;padding:6px 14px 6px 8px;border-radius:999px;margin-bottom:10px;box-shadow:var(--shadow)}
-.mood i{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-style:normal;font-size:13px}
-.price{font-size:clamp(46px,8vw,72px);font-weight:900;line-height:1;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.vnd{color:var(--mute);font-size:16px;margin:8px 0 14px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;background:var(--card);border:1.5px solid var(--line)}
-.chip.up{color:var(--up)}.chip.down{color:var(--down)}
-.headline{font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.25;margin-bottom:10px;text-wrap:balance}
-.sum{margin:0}
-.chartbox{background:var(--card);border-radius:24px;padding:12px 12px 6px;box-shadow:var(--shadow);border:1.5px solid var(--line)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:4px 6px 0}
-.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 9px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-125%)}
-.draw{animation:draw 1.6s cubic-bezier(.3,.7,.2,1) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
-.card .hd{display:flex;align-items:center;gap:10px}
-.card .bub{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
-.card .bub svg{width:22px;height:22px}
-.card .k{font-size:14px;color:var(--mute);font-weight:600}
-.card .v{font-size:25px;font-weight:800;line-height:1.2;margin:10px 0 6px;white-space:nowrap}
-.card p{margin:0;font-size:15.5px}
-.meter{height:12px;border-radius:6px;position:relative;margin:12px 0 8px;background:linear-gradient(90deg,var(--up) 0 30%,#e8dccb 30% 70%,var(--down) 70%)}
-.meter b{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--card);border:4px solid var(--ink);transform:translate(-50%,-50%)}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(24px,3vw,30px);margin:0 0 4px}
+h3{font-size:19px;font-weight:600;margin:0 0 10px}
+.kick{font-size:13.5px;font-weight:600;color:var(--mute);margin:0 0 14px}
+.mast{padding-top:18px;text-align:center;border-bottom:1px solid var(--line)}
+.mast h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.01em}
+.mast .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:3px double var(--rule);margin-top:10px;padding:7px 0;font-size:13.5px;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px;margin:0 auto}
+.tabs button{font:600 16px var(--sans);min-height:50px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);cursor:pointer;padding:0 6px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;border-top:1px solid var(--line)}
+.days button{flex:none;font:500 14px var(--sans);min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.days button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+section{padding-block:clamp(20px,3vw,36px)}
+section+section{border-top:1px solid var(--line)}
+.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:start}
+.headline{font-family:var(--serif);font-size:clamp(28px,4vw,42px);line-height:1.12;font-weight:700;margin:0 0 12px;text-wrap:balance}
+.sum{margin:0 0 16px;font-size:17px}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:12px}
+.price b{font-family:var(--serif);font-size:clamp(36px,6vw,48px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price span{color:var(--mute);font-size:14.5px}
+.chg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-weight:600;font-size:15px}
+.up{color:var(--up)}.down{color:var(--down)}
+.fig{position:relative;min-height:290px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.md{min-height:320px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;transform:translate(-50%,-125%)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--line);margin-top:22px}
+.stats>div{padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+.stats>div+div{padding-left:14px;border-left:1px solid var(--line)}
+.stats .k{font-size:13.5px;color:var(--mute);font-weight:500}
+.stats .v{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.25;white-space:nowrap}
+.stats p{margin:2px 0 0;font-size:14px;color:var(--mute);line-height:1.45}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
+.sc{border-top:1px solid var(--line);padding:12px 0}
+.sc:first-of-type{border-top:0;padding-top:0}
+.sc h3{display:flex;gap:8px;align-items:baseline;margin:0 0 4px;color:var(--c)}
+.sc p{margin:0;font-size:15.5px}.sc b{font-weight:600}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px}
+.ev dt{font-weight:700;white-space:nowrap}.ev dd{margin:0}
+.ladder{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.ladder li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
+.ladder .lv{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--c)}
+.ladder small{color:var(--mute);font-size:13.5px;margin-left:8px}
+.ladder .ds{color:var(--mute);font-size:13.5px;white-space:nowrap}
+.ladder li.now{background:var(--ink);color:#fff;padding-inline:10px}
+.ladder li.now .lv,.ladder li.now small,.ladder li.now .ds{color:#fff}
+.trend{font-family:var(--serif);font-size:clamp(30px,4.5vw,40px);font-weight:700;line-height:1.1;color:var(--c);margin:2px 0 6px}
+.pill{display:inline-block;font-size:13.5px;font-weight:600;border:1px solid var(--line);border-radius:14px;padding:1px 10px;margin:0 6px 6px 0;white-space:nowrap}
+.pill.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+.newbox{border-left:3px solid var(--ink);padding:2px 0 2px 14px;margin:16px 0}
+.newbox .lab{font-size:13.5px;font-weight:700}
+.newbox p{margin:4px 0 0}
+.sig{margin:8px 0 0;padding-left:20px;font-size:15px}
+.sig li{color:var(--c)}
+.meter{position:relative;height:8px;margin:12px 0 4px;background:linear-gradient(90deg,#c9ccd4 0 25%,#dfe1e6 25% 40%,#eceae4 40% 65%,#f2c79a 65% 100%)}
+.meter b{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
 .scale{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
-.gauge{display:block;width:100%;max-width:230px;margin:6px auto 0}
-.needle{transform-origin:100px 100px;transition:transform 1.2s cubic-bezier(.2,.9,.2,1.15)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
-.ladder{list-style:none;margin:0;padding:0;border-left:4px solid var(--line);margin-left:8px}
-.ladder li{position:relative;display:flex;justify-content:space-between;gap:10px;padding:9px 0 9px 22px;font-size:16px;align-items:baseline}
-.ladder li::before{content:"";position:absolute;left:-12px;top:15px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--c)}
-.ladder .lv{font-weight:700;white-space:nowrap}.ladder .ds{color:var(--mute);font-size:14px;white-space:nowrap}
-.ladder li.now{background:var(--btc);color:#1d1630;border-radius:0 14px 14px 0;margin:4px 0;box-shadow:var(--shadow)}
-.ladder li.now::before{border-color:#1d1630;background:#fff}
-.ladder li.now .ds,.ladder li.now small{color:#1d1630}
-.ladder small{display:block;color:var(--mute);font-size:13px;font-weight:500}
-.sc{border-radius:20px;padding:18px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card))}
-.sc h3{color:var(--c);display:flex;gap:10px;align-items:center}
-.sc h3 span{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
-.sc p{margin:8px 0 0;font-size:15.5px}.sc .if{font-weight:700}
-.list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.list li{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
-.list .src{font-size:13.5px;color:var(--mute);margin-top:4px}
-.stance{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;white-space:nowrap;margin-left:6px}
-.watch{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.watch li{padding-left:30px;position:relative}.watch li::before{content:"";position:absolute;left:4px;top:8px;width:14px;height:14px;border-radius:4px;border:3px solid var(--btc)}
-.ev{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
-.ev dt{font-weight:800;color:var(--btc2);white-space:nowrap}.ev dd{margin:0}
-.track td,.track th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
-.track table{border-collapse:collapse;width:100%}
-.note{background:var(--soft);border-radius:18px;padding:16px 18px;font-size:15px}
-.learn{background:linear-gradient(135deg,#f7931a,#ffb347);color:#1d1630;border-radius:26px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;box-shadow:var(--shadow)}
-.learn .bulb{width:64px;height:64px;border-radius:20px;background:#1d1630;color:#ffb347;display:grid;place-items:center}
-.learn .bulb svg{width:34px;height:34px}
-.learn .lab{font-size:14px;font-weight:700;opacity:.8}
-.learn .term{font-size:clamp(24px,3vw,30px);font-weight:900;line-height:1.15;margin:2px 0 6px}
-.learn p{margin:0;font-size:17px}
-.learn button{margin-top:12px;font:700 15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#1d1630;color:#fff;cursor:pointer}
-details{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:4px 16px}
-summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-.alt{background:var(--soft)}
-.newbox{background:var(--card);border:2px solid var(--btc);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:16px}
-.newbox .lab{font-size:13px;font-weight:800;color:var(--btc2);text-transform:uppercase;letter-spacing:.04em}
-.newbox p{margin:6px 0 0;font-size:16.5px}
-.tchg2{margin-top:10px;font-weight:800;font-size:15px;background:rgba(255,255,255,.2);border-radius:12px;padding:4px 12px;display:inline-block}
-.tchg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-weight:800}
-.tchg span{padding:3px 12px;border-radius:999px;color:#fff;font-size:14.5px;white-space:nowrap}
-.tchg em{font-style:normal;color:var(--mute);font-weight:600;font-size:14px}
-.sig{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-.sig li{border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card));border-radius:0 14px 14px 0;padding:8px 12px;font-size:15.5px}
-.volgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,28px);align-items:start}
-.vbig{font-size:clamp(30px,5vw,40px);font-weight:900;line-height:1.1;color:var(--c)}
-.vx{font-size:16px;font-weight:700;margin-top:4px}
-.vmeter{position:relative;height:14px;border-radius:7px;margin:14px 0 6px;background:linear-gradient(90deg,#9aa4b8 0 25%,#c7cbd6 25% 40%,#e8dccb 40% 65%,#f5b26b 65% 100%)}
-.vmeter b{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--card);border:4px solid var(--ink);transform:translate(-50%,-50%)}
-.bars{display:block;width:100%;height:150px}
-.why{background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:15.5px}
-.pl td,.pl th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px;white-space:nowrap}
-.pl table{border-collapse:collapse;width:100%}.pl tr.chg td{background:color-mix(in srgb,var(--btc) 14%,transparent);font-weight:700}
-.empty{padding:60px 20px;text-align:center;color:var(--mute)}
-@media(max-width:760px){.hgrid,.two,.h4grid,.volgrid{grid-template-columns:minmax(0,1fr)}.fig{min-height:250px}}
-@media(max-width:600px){.tband{align-items:flex-start;padding:16px;gap:12px}.tband .arrow{width:42px;height:42px;font-size:19px;border-radius:13px}.learn{grid-template-columns:minmax(0,1fr)}.learn .bulb{width:52px;height:52px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0!important}.needle{transition:none}}
+.bars{display:block;width:100%;height:130px}
+.why{margin:10px 0 0;font-size:15.5px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;min-height:46px;display:flex;align-items:center}
+details>div{padding-bottom:14px;font-size:15.5px}
+.cond{margin:0;padding-left:20px;display:grid;gap:8px}
+.cond b{color:var(--c)}
+.pl table{border-collapse:collapse;width:100%}
+.pl td,.pl th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px;white-space:nowrap}
+.pl tr.chg td{background:var(--soft);font-weight:700}
+.scroll{overflow-x:auto}
+.news{list-style:none;margin:0;padding:0}
+.news li{padding:12px 0;border-bottom:1px solid var(--line)}
+.news li:first-child{padding-top:0}
+.news b{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.3;display:block}
+.news p{margin:4px 0 0;font-size:15.5px}
+.news .src{font-size:13.5px;color:var(--mute);margin-top:4px}
+.stance{font-size:13px;font-weight:700;margin-left:6px;color:var(--c)}
+.learn{background:var(--soft);padding:16px 18px}
+.learn .term{font-family:var(--serif);font-size:22px;font-weight:700;margin:2px 0 4px}
+.learn p{margin:0}
+.learn button{margin-top:10px;font:600 15px var(--sans);min-height:44px;padding:0 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:760px){.lead,.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:240px}.fig.md{min-height:260px}.stats>div,.stats>div+div{border-left:0;padding:10px 10px 10px 0}.stats .v{font-size:21px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top">
-  <svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1d1630"/><circle cx="20" cy="20" r="15" fill="#f7931a"/><circle cx="20" cy="20" r="15" fill="none" stroke="#ffd08a" stroke-width="1.5" stroke-dasharray="3 3"/><text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900" fill="#1d1630" font-family="Be Vietnam Pro,sans-serif">₿</text></svg>
-  <div><b>Bản tin Bitcoin</b><br><span>Cập nhật sau mỗi nến 4 giờ: 3:05 · 7:05 · 11:05 · 15:05 · 19:05 · 23:05</span></div>
+<header class="mast wrap">
+  <h1>Bản tin Bitcoin</h1>
+  <div class="meta"><span id="when">Đang tải…</span><span>Cập nhật sau mỗi nến 4 giờ: 3:05 · 7:05 · 11:05 · 15:05 · 19:05 · 23:05</span></div>
 </header>
-<nav class="days" id="days" aria-label="Chọn ngày"></nav>
-<main id="app"><div class="empty">Đang tải bản tin…</div></main>
-
-
-<section class="band"><div class="wrap">
-  <div class="learn" id="learn" aria-live="polite"></div>
-</div></section>
-
-<section class="band alt"><div class="wrap">
-  <details>
-    <summary>Cách cài bản tin lên điện thoại</summary>
-    <p>Địa chỉ app: <b>mcuong9266-crypto.github.io/btc-ban-tin</b><br>
-    <b>iPhone (Safari):</b> mở địa chỉ trên, bấm nút Chia sẻ, chọn <b>Thêm vào MH chính</b>.<br>
-    <b>Android (Chrome):</b> mở địa chỉ trên, bấm dấu ⋮ góc trên, chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.<br>
-    App mở toàn màn hình, không cần đăng nhập, và vẫn xem được bản tin gần nhất khi mất mạng.</p>
-  </details>
-  <p class="note" style="margin-top:14px"><b>Lưu ý:</b> Đây là thông tin tham khảo, không phải lời khuyên đầu tư hay lệnh mua/bán. Bitcoin biến động rất mạnh, có thể mất phần lớn số tiền trong thời gian ngắn. Quyết định giao dịch và rủi ro là của anh/chị.</p>
-</div></section>
+<div class="bar">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Chọn mục">
+      <button type="button" role="tab" id="t-tong" aria-controls="p-tong" aria-selected="true">Tổng quan</button>
+      <button type="button" role="tab" id="t-4h" aria-controls="p-4h" aria-selected="false">4 giờ</button>
+      <button type="button" role="tab" id="t-tin" aria-controls="p-tin" aria-selected="false">Tin tức</button>
+    </div>
+    <nav class="days" id="days" aria-label="Chọn ngày"></nav>
+  </div>
+</div>
+<main class="wrap">
+  <div id="p-tong" role="tabpanel" aria-labelledby="t-tong"><div class="empty">Đang tải bản tin…</div></div>
+  <div id="p-4h" role="tabpanel" aria-labelledby="t-4h" hidden></div>
+  <div id="p-tin" role="tabpanel" aria-labelledby="t-tin" hidden></div>
+  <p class="note" style="margin-bottom:28px"><b>Lưu ý:</b> Thông tin tham khảo, không phải lời khuyên đầu tư hay lệnh mua/bán. Bitcoin biến động rất mạnh, có thể mất phần lớn số tiền trong thời gian ngắn. Quyết định và rủi ro là của anh/chị.</p>
+</main>
 
 <script>
 {
@@ -196,23 +147,10 @@ const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
 const pct=n=>(n>0?'+':'')+n.toFixed(1).replace('.',',')+'%';
 const ddmm=d=>{const [y,m,dd]=String(d).split('-');return `${dd}/${m}/${y}`};
 const safeUrl=u=>/^https?:\/\//.test(u||'')?u:'#';
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const C={up:'var(--up)',down:'var(--down)',side:'var(--sky)'};
-const I={
- trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
- pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
- face:'<circle cx="12" cy="12" r="9"/><path d="M8.5 15.5s1.2-1.5 3.5-1.5 3.5 1.5 3.5 1.5M9 9.5v.01M15 9.5v.01"/>',
- wave:'<path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.5-3 5-2"/>',
- lever:'<path d="M3 18h18M6 18l9-11"/><circle cx="16.5" cy="5.5" r="2.5"/><path d="M10 18l2-4"/>',
- speed:'<path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/>',
- steps:'<path d="M4 20h4v-4h4v-4h4V8h4"/>',
- clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
- map:'<path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
- news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
- talk:'<path d="M4 5h16v10H9l-5 4z"/>',
- bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'
-};
-const ic=(k,cls='i')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const C={up:'var(--up)',down:'var(--down)',side:'var(--blue)'};
+const hm=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const usdM=n=>n>=1e9?'$'+(n/1e9).toFixed(2).replace('.',',')+' tỷ':'$'+Math.round(n/1e6).toLocaleString('vi-VN')+' triệu';
+const num=(n,d=1)=>n.toFixed(d).replace('.',',');
 
 const GLOSS=[
  ['Pivot (điểm xoay)','Mức giá cân bằng tính từ đỉnh, đáy và giá đóng cửa hôm trước; R1, R2 phía trên và S1, S2 phía dưới là các mốc tham chiếu trong ngày.'],
@@ -250,126 +188,16 @@ const GLOSS=[
 ];
 let gi=0;
 function dayNo(d){const [y,m,dd]=String(d).split('-').map(Number);return Math.floor(Date.UTC(y,m-1,dd)/864e5)}
-function learn(){const [t,x]=GLOSS[((gi%GLOSS.length)+GLOSS.length)%GLOSS.length];
-  $('#learn').innerHTML=`<div class="bulb">${ic('bulb')}</div><div><div class="lab">Mỗi ngày một khái niệm</div><div class="term">${esc(t)}</div><p>${esc(x)}</p><button type="button" id="more">Xem khái niệm khác</button></div>`;
+function learn(){const [t,x]=GLOSS[((gi%GLOSS.length)+GLOSS.length)%GLOSS.length],el=$('#learn');if(!el)return;
+  el.innerHTML=`<div class="kick" style="margin:0">Mỗi ngày một khái niệm</div><div class="term">${esc(t)}</div><p>${esc(x)}</p><button type="button" id="more">Xem khái niệm khác</button>`;
   $('#more').onclick=()=>{gi++;learn()}}
 
-let data=null,cur=0;
-function trend(s){const i=s.ind,p=s.price;
-  if(p<i.sma200&&i.sma50<i.sma200)return['Xu hướng giảm','down',`Giá dưới cả MA50 (${usd(i.sma50)}) và MA200 (${usd(i.sma200)}). Bên bán đang chiếm ưu thế ở khung ngày.`];
-  if(p>i.sma200&&i.sma50>i.sma200)return['Xu hướng tăng','up',`Giá trên MA50 và MA200. Bên mua đang chiếm ưu thế ở khung ngày.`];
-  return['Chưa rõ xu hướng','side',`Giá nằm giữa MA50 (${usd(i.sma50)}) và MA200 (${usd(i.sma200)}). Thị trường đang giằng co.`]}
-function rsiTxt(r){return r<30?'Quá bán: giá giảm rất nhanh. Thường có nhịp hồi, nhưng có thể còn giảm tiếp.':r>70?'Quá mua: giá tăng rất nóng. Dễ có nhịp điều chỉnh.':'Vùng trung tính, chưa có tín hiệu quá đà.'}
+let data=null,cur=0,tab=localStorage.getItem('btc-tab')||'tong';
+function trendD(s){const i=s.ind,p=s.price;
+  if(p<i.sma200&&i.sma50<i.sma200)return['Giảm','down',`Giá dưới MA50 và MA200`];
+  if(p>i.sma200&&i.sma50>i.sma200)return['Tăng','up','Giá trên MA50 và MA200'];
+  return['Chưa rõ','side','Giá giữa MA50 và MA200']}
 function fearTxt(v){return v<=24?'Sợ hãi tột độ':v<=44?'Sợ hãi':v<=55?'Trung lập':v<=75?'Tham lam':'Tham lam tột độ'}
-function fundTxt(f){return f>0.03?'Nhiều người dùng đòn bẩy đặt cược tăng. Nếu giá giảm, dễ bị thanh lý dây chuyền.':f<0?'Nhiều người đặt cược giảm. Nếu giá bật lên, dễ có cú ép giá (short squeeze).':'Đòn bẩy ở mức bình thường, chưa nghiêng hẳn về bên nào.'}
-function moodTxt(h){const a=Math.abs(h);return h>=0?(a>=5?'Tăng mạnh':a>=1.5?'Đang tăng':'Tăng nhẹ'):(a>=5?'Giảm mạnh':a>=1.5?'Đang giảm':'Giảm nhẹ')}
-const card=(icon,c,k,v,body)=>`<div class="card" style="--c:${c}"><div class="hd"><div class="bub">${ic(icon)}</div><div class="k">${k}</div></div>${v}${body}</div>`;
-
-function gauge(v){
-  const arc=(a0,a1,col)=>{const p=a=>[100+80*Math.cos(Math.PI*(1-a/100)),100-80*Math.sin(Math.PI*(1-a/100))];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A80 80 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${col}" stroke-width="18" fill="none"/>`};
-  return `<svg class="gauge" viewBox="0 0 200 118" role="img" aria-label="Chỉ số ${v} trên 100">
-   ${arc(0,24.5,'#e5484d')}${arc(25.5,44.5,'#f5873b')}${arc(45.5,55,'#f2c94c')}${arc(56,75,'#8bc34a')}${arc(76,100,'#16a37f')}
-   <g class="needle" id="needle" style="transform:rotate(-90deg)"><path d="M100 100L97 40L100 30L103 40Z" fill="var(--ink)"/></g>
-   <circle cx="100" cy="100" r="9" fill="var(--ink)"/><circle cx="100" cy="100" r="3.5" fill="var(--card)"/>
-   <text x="18" y="116" font-size="11" fill="var(--mute)">0</text><text x="176" y="116" font-size="11" fill="var(--mute)">100</text></svg>`;
-}
-
-function renderDays(){
-  $('#days').innerHTML=data.bulletins.map((b,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${i===0?'Hôm nay · ':''}${esc(ddmm(b.date))}</button>`).join('');
-}
-function levels(s){
-  const L=[];const add=(p,l,t)=>{if(p&&!L.some(x=>Math.abs(x.p-p)/p<.006))L.push({p,l,t})};
-  (s.resistance||[]).forEach(p=>add(p,'Kháng cự (đỉnh cũ)','r'));
-  (s.support||[]).forEach(p=>add(p,'Hỗ trợ (đáy cũ)','s'));
-  const pv=s.pivots||{};
-  [['R2','Pivot R2'],['R1','Pivot R1'],['P','Pivot P (điểm cân bằng)'],['S1','Pivot S1'],['S2','Pivot S2']].forEach(([k,l])=>pv[k]&&add(pv[k],l,pv[k]>s.price?'r':'s'));
-  L.sort((a,b)=>b.p-a.p);return L;
-}
-function countUp(el,to){
-  if(calm){el.textContent=usd(to);return}
-  const from=to*(1-Math.sign(data.bulletins[cur].snapshot.change.h24||1)*0.04),t0=performance.now();
-  const step=t=>{const k=Math.min(1,(t-t0)/900),e=1-(1-k)**3;el.textContent=usd(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};
-  requestAnimationFrame(step);
-}
-function render(){
-  const b=data.bulletins[cur],s=b.snapshot,i=s.ind,ch=s.change;
-  document.body.classList.toggle('mood-up',ch.h24>=0);
-  document.body.classList.toggle('mood-down',ch.h24<0);
-  const [tTitle,tKind,tText]=trend(s);
-  const f=s.fear,dv=s.deriv;
-  const L=levels(s);const idx=L.findIndex(x=>x.p<s.price);
-  const rows=[...L.slice(0,idx<0?L.length:idx),{p:s.price,l:'Giá lúc ra bản tin',t:'now'},...(idx<0?[]:L.slice(idx))];
-  const macdUp=i.macd_hist>=0;
-  $('#app').innerHTML=`
-  <section class="band hero"><div class="wrap hgrid">
-    <div>
-      <div class="when">Bản tin ${esc(ddmm(b.date))} · cập nhật lúc ${esc((s.time||'').slice(11,16))}</div>
-      <div class="mood"><i>${ch.h24>=0?'▲':'▼'}</i>${moodTxt(ch.h24)} trong 24 giờ</div>
-      <div class="price" id="price">${usd(s.price)}</div>
-      <div class="vnd">${s.price_vnd?'≈ '+Math.round(s.price_vnd/1e6).toLocaleString('vi-VN')+' triệu đồng / 1 BTC':''}</div>
-      <div class="chips">
-        ${[['24 giờ',ch.h24],['7 ngày',ch.d7],['30 ngày',ch.d30]].map(([k,v])=>`<span class="chip ${v>=0?'up':'down'}">${k} ${v>=0?'▲':'▼'} ${pct(v)}</span>`).join('')}
-      </div>
-      <div class="headline">${esc(b.headline)}</div>
-      <p class="sum">${esc(b.summary)}</p>
-    </div>
-    <div class="chartbox">
-      ${s.closes?`<div class="fig" id="fig"><svg id="chart" role="img" aria-label="Biểu đồ giá Bitcoin 120 ngày"></svg><div class="tip" id="tip"></div></div>
-      <div class="legend"><span><i style="background:var(--btc)"></i>Giá đóng cửa ngày</span><span><i style="background:var(--sky)"></i>MA50</span><span><i style="background:var(--mute)"></i>MA200</span></div>`:
-      `<div class="empty">Biểu đồ chỉ có ở bản tin mới nhất.</div>`}
-    </div>
-  </div></section>
-
-  <section class="band"><div class="wrap">
-    <h2><span class="ic">${ic('pulse')}</span>Đọc nhanh thị trường</h2>
-    <div class="grid">
-      ${card('trend',C[tKind],'Xu hướng',`<div class="v" style="color:${C[tKind]}">${tTitle}</div>`,`<p>${esc(tText)}${i.cross==='death'?' MA50 vừa cắt xuống MA200 (giao cắt tử thần).':i.cross==='golden'?' MA50 vừa cắt lên MA200 (giao cắt vàng).':''}</p>`)}
-      ${f?card('face',f.value<45?'var(--down)':f.value>55?'var(--up)':'var(--sky)','Tâm lý thị trường',`${gauge(f.value)}<div class="v" style="text-align:center;margin-top:0">${f.value} · ${fearTxt(f.value)}</div>`,`<p>Tuần trước: ${f.week_ago}. Khi đám đông quá sợ, giá đôi khi gần đáy, nhưng không có gì chắc chắn.</p>`):''}
-      ${card('pulse','var(--btc2)','Sức mạnh giá (RSI ngày)',`<div class="v">${i.rsi_d.toFixed(0)}<span style="font-size:16px;color:var(--mute)"> / 100</span></div><div class="meter"><b style="left:${Math.min(100,Math.max(0,i.rsi_d))}%"></b></div><div class="scale"><span>Quá bán</span><span>Quá mua</span></div>`,`<p>${rsiTxt(i.rsi_d)} RSI 4 giờ: ${i.rsi_4h.toFixed(0)}.</p>`)}
-      ${card('wave','var(--sky)','Biên độ dao động',`<div class="v">± ${usd(i.atr)}</div>`,`<p>Trung bình mỗi ngày giá dao động khoảng ${i.atr_pct.toFixed(1).replace('.',',')}%. 24 giờ qua cao nhất ${usd(s.range24.high)}, thấp nhất ${usd(s.range24.low)}.</p>`)}
-      ${dv?card('lever','var(--btc2)','Đòn bẩy (funding rate)',`<div class="v">${dv.funding_pct.toFixed(4).replace('.',',')}%</div>`,`<p>${fundTxt(dv.funding_pct)}</p>`):''}
-      ${card('speed',macdUp?'var(--up)':'var(--down)','Động lượng (MACD)',`<div class="v" style="color:${macdUp?'var(--up)':'var(--down)'}">${macdUp?'Nghiêng tăng':'Nghiêng giảm'}</div>`,`<p>${macdUp===(i.macd_hist_prev>=0)?(Math.abs(i.macd_hist)>Math.abs(i.macd_hist_prev)?'Đà hiện tại đang mạnh lên.':'Đà hiện tại đang yếu dần.'):'Động lượng vừa đổi chiều so với hôm trước.'}</p>`)}
-    </div>
-  </div></section>
-  ${s.h4?h4Section(s,b):''}
-  <section class="band"><div class="wrap two">
-    <div>
-      <h2><span class="ic">${ic('steps')}</span>Các vùng giá quan trọng</h2>
-      <ul class="ladder">${rows.map(r=>`<li class="${r.t==='now'?'now':''}" style="--c:${r.t==='r'?'var(--down)':r.t==='s'?'var(--up)':'#1d1630'}"><span><span class="lv">${usd(r.p)}</span><small>${esc(r.l)}</small></span><span class="ds">${r.t==='now'?'':pct((r.p/s.price-1)*100)}</span></li>`).join('')}</ul>
-      <p class="note" style="margin-top:14px">Đỏ là vùng phía trên, nơi giá từng bị đẩy xuống. Xanh là vùng phía dưới, nơi giá từng bật lên. Nến ngày trên Binance đóng lúc 7:00 sáng giờ Việt Nam.</p>
-    </div>
-    <div>
-      <h2><span class="ic">${ic('map')}</span>Kịch bản hôm nay</h2>
-      <div style="display:grid;gap:12px">${(b.scenarios||[]).map(x=>`<div class="sc" style="--c:${C[x.kind]||'var(--sky)'}"><h3><span>${x.kind==='up'?'▲':x.kind==='down'?'▼':'◆'}</span>${esc(x.title)}</h3><p><span class="if">Nếu:</span> ${esc(x.cond)}</p><p><span class="if">Thì:</span> ${esc(x.then)}</p></div>`).join('')}</div>
-      ${(b.watch||[]).length?`<h3 style="margin:22px 0 10px">Cần theo dõi</h3><ul class="watch">${b.watch.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
-      ${(b.events||[]).length?`<h3 style="margin:22px 0 10px">Lịch sự kiện</h3><dl class="ev">${b.events.map(e=>`<dt>${esc(e.date)}</dt><dd>${esc(e.text)}</dd>`).join('')}</dl>`:''}
-    </div>
-  </div></section>
-
-  <section class="band alt"><div class="wrap two">
-    <div>
-      <h2><span class="ic">${ic('news')}</span>Tin đáng chú ý</h2>
-      <ul class="list">${(b.news||[]).map(n=>`<li><b>${esc(n.title)}</b>${n.note?`<div>${esc(n.note)}</div>`:''}<div class="src">Nguồn: <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.source)}</a></div></li>`).join('')}</ul>
-    </div>
-    <div>
-      <h2><span class="ic">${ic('talk')}</span>Các nguồn đang nói gì</h2>
-      <ul class="list">${(b.views||[]).map(v=>{const k=v.stance==='Tăng'?'up':v.stance==='Giảm'?'down':'side';return `<li><b>${esc(v.source)}</b><span class="stance" style="background:${C[k]}">${esc(v.stance)}</span><div>${esc(v.text)}</div>${v.url?`<div class="src"><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">Đọc bài gốc</a></div>`:''}</li>`}).join('')}</ul>
-    </div>
-  </div></section>`;
-  countUp($('#price'),s.price);
-  if(f)requestAnimationFrame(()=>requestAnimationFrame(()=>{const n=$('#needle');if(n)n.style.transform=`rotate(${(f.value/100)*180-90}deg)`}));
-  const dm=d=>`${d.getUTCDate()}/${d.getUTCMonth()+1}`;
-  if(s.closes)chart({id:'chart',pts:s.closes,series:[[s.sma200_series,'var(--mute)','2 4'],[s.sma50_series,'var(--sky)','']],
-    lv:[...(s.resistance||[]).slice(0,1).map(p=>[p,'down']),...(s.support||[]).slice(0,1).map(p=>[p,'up'])],
-    tick:d=>d.getUTCDate()===1?'Th'+(d.getUTCMonth()+1):'',fmt:dm});
-  const h=s.h4;
-  if(h&&h.closes)chart({id:'chart4',pts:h.closes,series:[[h.ema50_series,'var(--mute)','2 4'],[h.ema20_series,'var(--sky)','']],
-    zones:[...(h.resistance||[]).map(p=>[p,'down','KC']),...(h.support||[]).map(p=>[p,'up','HT'])],zh:(h.atr||0)*.15,
-    tick:d=>d.getUTCHours()===0&&Math.floor(d.getTime()/864e5)%2===0?dm(d):'',
-    fmt:d=>`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,'0')}h`});
-  gi=dayNo(b.date);learn();
-}
-
 function trend4(h,p){
   const bear=h.ema20<h.ema50&&h.ema50<h.ema200,bull=h.ema20>h.ema50&&h.ema50>h.ema200;
   if(p<h.ema200){
@@ -381,57 +209,59 @@ function trend4(h,p){
   if(p<h.ema20)return['Tăng, đang điều chỉnh','up','▲','Giá vẫn trên EMA200 nhưng đã xuống dưới EMA20: đây là nhịp điều chỉnh trong xu hướng tăng.'];
   return['Tăng','up','▲','Giá trên EMA200 và EMA20. Bên mua vẫn chiếm ưu thế.'];
 }
-function h4Section(s,b){
-  const pp=pulseParts(b,s);
-  const h=s.h4,p=s.price,hist=h.macd_hist||[],hn=hist.at(-1),hp=hist.at(-2);
-  const [tt,tk,ta,tx]=trend4(h,p);
-  const macd=hn>=0?['Nghiêng tăng',Math.abs(hn)>Math.abs(hp)?'đà tăng mạnh lên':'đà tăng yếu dần','var(--up)']:['Nghiêng giảm',Math.abs(hn)>Math.abs(hp)?'đà giảm mạnh lên':'đà giảm yếu dần','var(--down)'];
-  const R=h.resistance||[],S=h.support||[];
-  const r0=R[0],s0=S[0],sL=S.at(-1)||h.low7d;
-  const cond=[];
-  cond.push(p<h.ema20?['up',`Nến 4H đóng trên EMA20 (${usd(h.ema20)}) và giữ được khi giá quay lại kiểm tra`,'nhịp hồi ngắn hạn mạnh lên.']
-                     :['down',`Nến 4H đóng lại dưới EMA20 (${usd(h.ema20)})`,'đà tăng ngắn hạn yếu đi.']);
-  if(r0)cond.push(['up',`Giá vượt kháng cự gần nhất ${usd(r0)} với khối lượng tăng`,`cấu trúc ngắn hạn cải thiện, vùng tiếp theo ${R[1]?usd(R[1]):'phía trên'}.`]);
-  if(s0)cond.push(['side',`Giá lùi về hỗ trợ ${usd(s0)} nhưng không thủng, RSI tạo đáy cao hơn`,'bên bán đang yếu dần (phân kỳ dương).']);
-  cond.push(['down',`Nến 4H đóng dưới ${usd(sL)}`,'cấu trúc giảm tiếp diễn, các kịch bản hồi mất hiệu lực.']);
-  const ema=(n,v)=>`<span>${p>=v?'Trên':'Dưới'} ${n} ${usd(v)}</span>`;
-  const row=(v,i,c)=>`<div class="lvrow"><span><b>${usd(v)}</b>${i===0?'<span class="tag">Gần nhất</span>':''}</span><span class="ds">${pct((v/p-1)*100)}</span></div>`;
-  const tile=(k,v,sub,c)=>`<div><span>${k}</span><b${c?` style="color:${c}"`:''}>${v}</b><span>${sub}</span></div>`;
-  return `<section class="band alt"><div class="wrap">
-    <h2><span class="ic">${ic('clock')}</span>Khung 4 giờ · cập nhật lúc ${esc((s.time||'').slice(11,16))}</h2>
-    <div class="tband" style="--tb:${tk==='up'?'#0b8a74':'#d93a40'}">
-      <div class="arrow">${ta}</div>
-      <div><div class="tl">Xu hướng 4H</div><div class="tt">${tt}</div><p>${tx}</p>
-      <div class="emas">${ema('EMA20',h.ema20)}${ema('EMA50',h.ema50)}${ema('EMA200',h.ema200)}</div>
-      ${pp.chg}</div>
+
+function levels(s){
+  const L=[];const add=(p,l,t)=>{if(p&&!L.some(x=>Math.abs(x.p-p)/p<.006))L.push({p,l,t})};
+  const h=s.h4||{};
+  [...(s.resistance||[]),...(h.resistance||[])].forEach(p=>add(p,'Kháng cự','r'));
+  [...(s.support||[]),...(h.support||[])].forEach(p=>add(p,'Hỗ trợ','s'));
+  const pv=s.pivots||{};
+  ['R2','R1','P','S1','S2'].forEach(k=>pv[k]&&add(pv[k],k==='P'?'Pivot (cân bằng)':'Pivot '+k,pv[k]>s.price?'r':'s'));
+  L.sort((a,b)=>b.p-a.p);return L;
+}
+
+function panelTong(b,s){
+  const i=s.ind,ch=s.change,f=s.fear,dv=s.deriv,[tT,tK,tX]=trendD(s),macdUp=i.macd_hist>=0;
+  const L=levels(s),idx=L.findIndex(x=>x.p<s.price);
+  const rows=[...L.slice(0,idx<0?L.length:idx),{p:s.price,l:'Giá hiện tại',t:'now'},...(idx<0?[]:L.slice(idx))];
+  const st=(k,v,p,c)=>`<div><div class="k">${k}</div><div class="v"${c?` style="color:${c}"`:''}>${v}</div><p>${p}</p></div>`;
+  return `<section><div class="lead">
+    <div>
+      <h2 class="headline">${esc(b.headline)}</h2>
+      <p class="sum">${esc(b.summary)}</p>
+      <div class="price"><b>${usd(s.price)}</b><span>${s.price_vnd?'≈ '+Math.round(s.price_vnd/1e6).toLocaleString('vi-VN')+' triệu đồng':''}</span></div>
+      <div class="chg">${[['24 giờ',ch.h24],['7 ngày',ch.d7],['30 ngày',ch.d30]].map(([k,v])=>`<span class="${v>=0?'up':'down'}">${k} ${v>=0?'▲':'▼'} ${pct(v)}</span>`).join('')}</div>
     </div>
-    ${pp.news}
-    <div class="h4grid">
-      ${h.closes?`<div class="chartbox"><div class="fig md"><svg id="chart4" role="img" aria-label="Biểu đồ giá Bitcoin khung 4 giờ với vùng kháng cự và hỗ trợ"></svg><div class="tip" id="chart4-tip"></div></div>
-      <div class="legend"><span><i style="background:var(--btc)"></i>Giá nến 4H (10 ngày)</span><span><i style="background:var(--down);height:8px;opacity:.5"></i>Vùng kháng cự</span><span><i style="background:var(--up);height:8px;opacity:.5"></i>Vùng hỗ trợ</span><span><i style="background:var(--sky)"></i>EMA20</span><span><i style="background:var(--mute)"></i>EMA50</span></div></div>`:'<div></div>'}
-      <div class="levels">
-        <div class="lvbox" style="--c:var(--down)"><h3>▲ Kháng cự phía trên</h3>${R.length?[...R].reverse().map((v,j)=>row(v,R.length-1-j)).join(''):'<p>Không có đỉnh cũ gần.</p>'}</div>
-        <div class="nowpill"><span>Giá hiện tại</span><span>${usd(p)}</span></div>
-        <div class="lvbox" style="--c:var(--up)"><h3>▼ Hỗ trợ phía dưới</h3>${S.length?S.map((v,i)=>row(v,i)).join(''):'<p>Không có đáy cũ gần.</p>'}</div>
-        <p class="hint">Kháng cự là đỉnh cũ, nơi giá từng bị đẩy xuống. Hỗ trợ là đáy cũ, nơi giá từng bật lên. Giá càng gần một vùng, phản ứng ở đó càng đáng chú ý.</p>
-      </div>
+    <div>
+      ${s.closes?`<div class="fig"><svg id="chart" role="img" aria-label="Biểu đồ giá Bitcoin 120 ngày"></svg><div class="tip" id="chart-tip"></div></div>
+      <div class="legend"><span><i style="background:var(--ink)"></i>Giá đóng cửa ngày (120 ngày)</span><span><i style="background:var(--blue)"></i>MA50</span><span><i style="background:#9aa0ab"></i>MA200</span></div>`:'<p class="note">Biểu đồ chỉ có ở bản tin mới nhất.</p>'}
     </div>
-    <div class="mini">
-      ${tile('RSI 4H',`${h.rsi.toFixed(0)} ${h.rsi>=h.rsi_prev?'↑':'↓'}`,`3 nến trước: ${h.rsi_prev.toFixed(0)}`)}
-      ${tile('MACD 4H',macd[0],macd[1],macd[2])}
-      ${tile('Biên độ 1 nến 4H',`± ${usd(h.atr)}`,`7 ngày: ${usd(h.low7d)} – ${usd(h.high7d)}`)}
+  </div>
+  <div class="stats">
+    ${st('Xu hướng ngày',tT,tX+(i.cross==='death'?'; vừa có giao cắt tử thần':i.cross==='golden'?'; vừa có giao cắt vàng':''),C[tK])}
+    ${f?st('Tâm lý thị trường',`${f.value}/100`,`${fearTxt(f.value)} · tuần trước ${f.week_ago}`,f.value<45?C.down:f.value>55?C.up:'')
+    :''}
+    ${st('RSI ngày',i.rsi_d.toFixed(0),i.rsi_d<30?'Quá bán: hay có nhịp hồi, nhưng có thể giảm tiếp':i.rsi_d>70?'Quá mua: dễ có nhịp điều chỉnh':'Trung tính')}
+    ${st('Biên độ ngày',`± ${usd(i.atr)}`,`Khoảng ${num(i.atr_pct)}%/ngày · 24 giờ: ${usd(s.range24.low)}–${usd(s.range24.high)}`)}
+    ${st('Động lượng MACD',macdUp?'Nghiêng tăng':'Nghiêng giảm',macdUp===(i.macd_hist_prev>=0)?(Math.abs(i.macd_hist)>Math.abs(i.macd_hist_prev)?'Đà đang mạnh lên':'Đà đang yếu dần'):'Vừa đổi chiều',macdUp?C.up:C.down)}
+    ${dv?st('Funding rate',num(dv.funding_pct,4)+'%',dv.funding_pct>0.03?'Phe đặt cược tăng quá đông':dv.funding_pct<0?'Phe đặt cược giảm đông':'Đòn bẩy bình thường'):''}
+  </div></section>
+  <section><div class="two">
+    <div>
+      <h2>Kịch bản</h2><p class="kick">Các khả năng có điều kiện, không phải dự đoán chắc chắn</p>
+      ${(b.scenarios||[]).map(x=>`<div class="sc" style="--c:${C[x.kind]||C.side}"><h3>${x.kind==='up'?'▲':x.kind==='down'?'▼':'◆'} ${esc(x.title)}</h3><p><b>Nếu</b> ${esc(x.cond)}</p><p><b>Thì</b> ${esc(x.then)}</p></div>`).join('')}
+      ${(b.watch||[]).length?`<h3 style="margin-top:18px">Cần theo dõi</h3><ul class="plain">${b.watch.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+      ${(b.events||[]).length?`<h3 style="margin-top:18px">Lịch sự kiện</h3><dl class="ev">${b.events.map(e=>`<dt>${esc(e.date)}</dt><dd>${esc(e.text)}</dd>`).join('')}</dl>`:''}
     </div>
-    ${pp.vol}
-    <h3 style="margin:24px 0 12px">Điều kiện cần theo dõi (4H)</h3>
-    <ul class="cond">${cond.map(([k,a,b])=>`<li style="--c:${C[k]}"><span class="if">Nếu:</span> ${esc(a)}<br><span class="if">Thì:</span> ${esc(b)}</li>`).join('')}</ul>
-    <p class="note" style="margin-top:14px">Các điều kiện này được tạo tự động từ chỉ báo, theo cách đọc chart phổ biến. Đây không phải tín hiệu vào lệnh. Quanh các tin lớn như Fed hay CPI, nến 4H có thể quét rất mạnh cả hai chiều.</p>
-    ${pp.log}
+    <div>
+      <h2>Vùng giá</h2><p class="kick">Đỏ: phía trên, giá từng bị đẩy xuống. Xanh: phía dưới, giá từng bật lên.</p>
+      <ul class="ladder">${rows.map(r=>`<li class="${r.t==='now'?'now':''}" style="--c:${r.t==='r'?'var(--down)':r.t==='s'?'var(--up)':'#fff'}"><span><span class="lv">${usd(r.p)}</span><small>${esc(r.l)}</small></span><span class="ds">${r.t==='now'?'':pct((r.p/s.price-1)*100)}</span></li>`).join('')}</ul>
+      <p class="note">Nến ngày trên Binance đóng lúc 7:00 sáng giờ Việt Nam.</p>
+    </div>
   </div></section>`;
 }
 
-const hm=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
-const usdM=n=>n>=1e9?'$'+(n/1e9).toFixed(2).replace('.',',')+' tỷ':'$'+Math.round(n/1e6).toLocaleString('vi-VN')+' triệu';
-const VC={'Rất lớn':'#e8590c','Lớn':'#f08c00','Bình thường':'var(--sky)','Nhỏ':'#7d8597','Rất nhỏ':'#5c6370'};
+const VC={'Rất lớn':'#b35500','Lớn':'#c96a00','Bình thường':'var(--blue)','Nhỏ':'#5b6070','Rất nhỏ':'#5b6070'};
 function volWhy(v){
   const big=v.ratio>=1.3,small=v.ratio<0.8,up=v.dir==='up';
   if(big&&up)return 'Giá tăng kèm khối lượng lớn: nhiều người thật sự mua vào, nhịp tăng này đáng tin hơn bình thường.';
@@ -441,91 +271,139 @@ function volWhy(v){
   return 'Khối lượng ở mức bình thường: chưa có tín hiệu đặc biệt, thị trường giao dịch như mọi ngày.';
 }
 function bars(v){
-  const B=v.bars||[];if(!B.length)return'';const W=300,H=100,mx=Math.max(...B.map(b=>b[1]),v.avg_usd)*1.05,bw=W/B.length;
-  const y=q=>H-q/mx*H;
+  const B=v.bars||[];if(!B.length)return'';const W=300,H=100,mx=Math.max(...B.map(b=>b[1]),v.avg_usd)*1.05,bw=W/B.length,y=q=>H-q/mx*H;
   return `<svg class="bars" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Khối lượng 30 nến 4 giờ gần nhất">
-   ${B.map((b,k)=>`<rect x="${(k*bw+bw*.12).toFixed(1)}" y="${y(b[1]).toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${(H-y(b[1])).toFixed(1)}" rx="1" fill="${b[2]?'var(--up)':'var(--down)'}" opacity="${k===B.length-1?1:.45}"><title>${new Date(b[0]).getDate()}/${new Date(b[0]).getMonth()+1} ${hm(b[0])}: ${usdM(b[1])}</title></rect>`).join('')}
+   ${B.map((b,k)=>`<rect x="${(k*bw+bw*.12).toFixed(1)}" y="${y(b[1]).toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${(H-y(b[1])).toFixed(1)}" fill="${b[2]?'var(--up)':'var(--down)'}" opacity="${k===B.length-1?1:.4}"><title>${new Date(b[0]).getDate()}/${new Date(b[0]).getMonth()+1} ${hm(b[0])}: ${usdM(b[1])}</title></rect>`).join('')}
    <line x1="0" x2="${W}" y1="${y(v.avg_usd)}" y2="${y(v.avg_usd)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/></svg>`;
 }
-function pulseParts(b,s){
-  const h=s.h4,v=h.vol,P=cur===0?(data.pulse||[]):[];
-  const now=P.at(-1),prev=P.at(-2);
-  const tr=h.trend||trend4(h,s.price).slice(0,2);
-  const chg=prev&&prev.trend&&prev.trend!==tr[0];
-  const tc=k=>k==='up'?'#0b8a74':'#d93a40';
-  const sig=h.signals||[];
-  const res={chg:prev?`<div class="tchg2">${chg?`↻ Vừa đổi từ “${esc(prev.trend)}” so với 4 giờ trước`:'Không đổi so với 4 giờ trước'}</div>`:'',vol:'',log:''};
-  res.news=`<div class="newbox">
-      <div class="lab">Điều mới lúc ${esc((s.time||'').slice(11,16))}</div>
-      ${b.update?`<p>${esc(b.update)}</p>`:''}
-      ${sig.length?`<ul class="sig">${sig.map(([k,t])=>`<li style="--c:${C[k]}">${esc(t)}</li>`).join('')}</ul>`:`<p style="color:var(--mute);font-size:15px">Nến 4H vừa đóng chưa tạo tín hiệu kỹ thuật mới (cắt EMA, đổi chiều MACD, RSI vào/ra vùng quá mua – quá bán, đỉnh/đáy 7 ngày).</p>`}
-    </div>`;
-  if(v){const c=VC[v.label]||'var(--sky)',x=v.ratio.toFixed(1).replace('.',','),pos=Math.min(100,v.ratio/2.5*100);
-    res.vol=`<h3 style="margin:24px 0 12px">Khối lượng giao dịch</h3><div class="volgrid">
-      <div class="card" style="--c:${c}">
-        <div class="hd"><div class="bub">${ic('pulse')}</div><div class="k">Khối lượng nến 4H vừa đóng (${hm(v.t)}–${hm(v.t+144e5)})</div></div>
-        <div class="vbig" style="margin-top:10px">${esc(v.label)}</div>
-        <div class="vx">${usdM(v.usd)} · ${Math.round(v.btc).toLocaleString('vi-VN')} BTC</div>
-        <div class="vmeter"><b style="left:${pos}%"></b></div>
-        <div class="scale"><span>Rất nhỏ</span><span>Bình thường</span><span>Rất lớn</span></div>
-        <p style="margin-top:10px">Bằng <b>${x} lần</b> mức trung bình của một nến 4H trong 7 ngày qua (${usdM(v.avg_usd)}). Nến này ${v.dir==='up'?'<b style="color:var(--up)">tăng</b>':'<b style="color:var(--down)">giảm</b>'} ${pct(v.move_pct)}.</p>
-        <div class="why"><b>Nghĩa là gì?</b> ${esc(volWhy(v))}</div>
-      </div>
-      <div class="chartbox">
-        <div class="k" style="font-weight:700;padding:4px 6px 8px">30 nến 4H gần nhất (5 ngày)</div>
-        ${bars(v)}
-        <div class="legend"><span><i style="background:var(--up);height:8px"></i>Nến tăng</span><span><i style="background:var(--down);height:8px"></i>Nến giảm</span><span><i style="background:var(--ink)"></i>Trung bình 7 ngày</span></div>
-        <p class="hint">Cột đậm bên phải là nến vừa đóng. 24 giờ qua giao dịch ${usdM(v.d24_usd)}, bằng ${v.d24_ratio.toFixed(1).replace('.',',')} lần trung bình 1 ngày trong tuần trước. Số liệu lấy từ sàn Binance (cặp BTC/USDT), đại diện cho thị trường chứ không phải tổng mọi sàn.</p>
+function panel4h(b,s){
+  const h=s.h4;if(!h)return '<div class="empty">Bản tin này chưa có dữ liệu khung 4 giờ.</div>';
+  const p=s.price,v=h.vol,P=cur===0?(data.pulse||[]):[],prev=P.at(-2);
+  const [tt,tk,,tx]=trend4(h,p),chg=prev&&prev.trend&&prev.trend!==tt,sig=h.signals||[];
+  const hist=h.macd_hist||[],hn=hist.at(-1),hp=hist.at(-2);
+  const macd=hn>=0?['Nghiêng tăng',Math.abs(hn)>Math.abs(hp)?'Đà tăng mạnh lên':'Đà tăng yếu dần',C.up]:['Nghiêng giảm',Math.abs(hn)>Math.abs(hp)?'Đà giảm mạnh lên':'Đà giảm yếu dần',C.down];
+  const R=h.resistance||[],S=h.support||[],r0=R[0],s0=S[0],sL=S.at(-1)||h.low7d,cond=[];
+  cond.push(p<h.ema20?['up',`Nến 4H đóng trên EMA20 (${usd(h.ema20)}) và giữ được khi giá quay lại kiểm tra`,'nhịp hồi ngắn hạn mạnh lên.']:['down',`Nến 4H đóng lại dưới EMA20 (${usd(h.ema20)})`,'đà tăng ngắn hạn yếu đi.']);
+  if(r0)cond.push(['up',`Giá vượt kháng cự gần nhất ${usd(r0)} với khối lượng tăng`,`cấu trúc ngắn hạn cải thiện, vùng tiếp theo ${R[1]?usd(R[1]):'phía trên'}.`]);
+  if(s0)cond.push(['side',`Giá lùi về hỗ trợ ${usd(s0)} nhưng không thủng, RSI tạo đáy cao hơn`,'bên bán đang yếu dần.']);
+  cond.push(['down',`Nến 4H đóng dưới ${usd(sL)}`,'cấu trúc giảm tiếp diễn, các kịch bản hồi mất hiệu lực.']);
+  const ema=(n,x)=>`<span class="pill">${p>=x?'Trên':'Dưới'} ${n} ${usd(x)}</span>`;
+  const st=(k,val,sub,c)=>`<div><div class="k">${k}</div><div class="v"${c?` style="color:${c}"`:''}>${val}</div><p>${sub}</p></div>`;
+  let o=`<section><div class="lead">
+    <div>
+      <div class="kick" style="margin:0">Xu hướng 4 giờ · lúc ${esc((s.time||'').slice(11,16))}</div>
+      <div class="trend" style="--c:${C[tk]}">${tt}</div>
+      ${prev?`<span class="pill ${chg?'hot':''}">${chg?`Vừa đổi từ “${esc(prev.trend)}”`:'Không đổi so với 4 giờ trước'}</span>`:''}
+      <p style="margin:6px 0 8px">${tx}</p>
+      <div>${ema('EMA20',h.ema20)}${ema('EMA50',h.ema50)}${ema('EMA200',h.ema200)}</div>
+      <div class="newbox"><div class="lab">Điều mới trong 4 giờ qua</div>
+        ${b.update?`<p>${esc(b.update)}</p>`:''}
+        ${sig.length?`<ul class="sig">${sig.map(([k,t])=>`<li style="--c:${C[k]}">${esc(t)}</li>`).join('')}</ul>`:`<p class="note" style="margin-top:4px">Nến vừa đóng chưa tạo tín hiệu kỹ thuật mới (cắt EMA, đổi chiều MACD, RSI vào/ra vùng quá mua – quá bán, đỉnh/đáy 7 ngày).</p>`}
       </div>
     </div>
-    <details style="margin-top:14px"><summary>Khối lượng giao dịch là gì, đọc thế nào?</summary>
-      <p><b>Khối lượng</b> là tổng số tiền được mua bán trong một khoảng thời gian, ở đây là một nến 4 giờ. Mỗi giao dịch có một người mua và một người bán, nên khối lượng cho biết <b>có bao nhiêu người tham gia</b>, không cho biết bên nào thắng; chiều giá (nến tăng hay giảm) mới cho biết điều đó.</p>
-      <p><b>Lớn hay nhỏ</b> được so với trung bình 42 nến 4H (7 ngày) trước đó: từ 2 lần trở lên là rất lớn, 1,3–2 lần là lớn, 0,8–1,3 lần là bình thường, 0,5–0,8 lần là nhỏ, dưới 0,5 lần là rất nhỏ.</p>
-      <p><b>Cách đọc nhanh:</b> giá chạy kèm khối lượng lớn thì nhịp đó "có lực", đáng tin hơn. Giá chạy mà khối lượng nhỏ thì dễ hụt hơi. Khối lượng thường thấp hơn vào ban đêm giờ Mỹ (sáng sớm Việt Nam) và cuối tuần, cao hơn khi có tin lớn như Fed hay CPI.</p>
-    </details>`}
-  if(P.length>1){const rows=P.slice(-12).reverse();
-    res.log=`<h3 style="margin:24px 0 10px">Nhật ký các lần cập nhật</h3><div class="pl scroll"><table class="stack"><thead><tr><th>Lúc</th><th>Giá</th><th>Xu hướng 4H</th><th>RSI 4H</th><th>Khối lượng</th></tr></thead><tbody>
-    ${rows.map((r,k)=>{const o=rows[k+1],c=o&&o.trend!==r.trend;return `<tr class="${c?'chg':''}"><td>${esc(r.time.slice(8,10)+'/'+r.time.slice(5,7)+' '+r.time.slice(11,16))}</td><td>${usd(r.price)}</td><td style="color:${tc(r.kind)}">${esc(r.trend)}${c?' (mới)':''}</td><td>${r.rsi}</td><td>${esc(r.vol_label)}${r.vol_ratio?' · '+String(r.vol_ratio).replace('.',',')+'×':''}</td></tr>`}).join('')}
-    </tbody></table></div><p class="hint">Dòng tô màu là lúc xu hướng 4H đổi so với lần cập nhật trước.</p>`}
-  return res;
+    <div>
+      ${h.closes?`<div class="fig md"><svg id="chart4" role="img" aria-label="Biểu đồ giá Bitcoin khung 4 giờ với kháng cự và hỗ trợ"></svg><div class="tip" id="chart4-tip"></div></div>
+      <div class="legend"><span><i style="background:var(--ink)"></i>Giá nến 4H (10 ngày)</span><span><i style="background:var(--blue)"></i>EMA20</span><span><i style="background:#9aa0ab"></i>EMA50</span><span><i style="background:var(--down);height:8px;opacity:.4"></i>Kháng cự</span><span><i style="background:var(--up);height:8px;opacity:.4"></i>Hỗ trợ</span></div>`:''}
+    </div>
+  </div>
+  <div class="stats">
+    ${st('RSI 4H',`${h.rsi.toFixed(0)} ${h.rsi>=h.rsi_prev?'↑':'↓'}`,`3 nến trước: ${h.rsi_prev.toFixed(0)}`)}
+    ${st('MACD 4H',macd[0],macd[1],macd[2])}
+    ${st('Biên độ 1 nến',`± ${usd(h.atr)}`,`7 ngày: ${usd(h.low7d)}–${usd(h.high7d)}`)}
+    ${st('Kháng cự gần',r0?usd(r0):'—',r0?pct((r0/p-1)*100):'',C.down)}
+    ${st('Hỗ trợ gần',s0?usd(s0):'—',s0?pct((s0/p-1)*100):'',C.up)}
+  </div></section>`;
+  if(v){const x=num(v.ratio),pos=Math.min(100,v.ratio/2.5*100);
+    o+=`<section><div class="two">
+      <div>
+        <h2>Khối lượng: <span style="color:${VC[v.label]||'inherit'}">${esc(v.label)}</span></h2>
+        <p class="kick">Nến 4H ${hm(v.t)}–${hm(v.t+144e5)} · ${usdM(v.usd)} (${Math.round(v.btc).toLocaleString('vi-VN')} BTC)</p>
+        <div class="meter"><b style="left:${pos}%"></b></div>
+        <div class="scale"><span>Rất nhỏ</span><span>Bình thường</span><span>Rất lớn</span></div>
+        <p class="why">Bằng <b>${x} lần</b> trung bình một nến 4H trong 7 ngày (${usdM(v.avg_usd)}). Nến này <b class="${v.dir}">${v.dir==='up'?'tăng':'giảm'} ${pct(v.move_pct)}</b>.</p>
+        <p class="why"><b>Nghĩa là:</b> ${esc(volWhy(v))}</p>
+      </div>
+      <div>
+        <div class="kick" style="margin:0 0 6px">30 nến 4H gần nhất · vạch đứt là trung bình 7 ngày</div>
+        ${bars(v)}
+        <p class="note">24 giờ qua: ${usdM(v.d24_usd)}, bằng ${num(v.d24_ratio)} lần trung bình một ngày tuần trước. Số liệu sàn Binance (BTC/USDT), đại diện cho thị trường, không phải tổng mọi sàn.</p>
+      </div>
+    </div></section>`}
+  o+=`<section style="padding-top:0;border-top:0">
+    <details><summary>Điều kiện cần theo dõi (4H)</summary><div><ul class="cond">${cond.map(([k,a,c])=>`<li style="--c:${C[k]}"><b>Nếu</b> ${esc(a)}, <b>thì</b> ${esc(c)}</li>`).join('')}</ul>
+      <p class="note">Tạo tự động từ chỉ báo, không phải tín hiệu vào lệnh. Quanh tin lớn như Fed hay CPI, nến 4H có thể quét mạnh cả hai chiều.</p></div></details>
+    <details><summary>Khối lượng giao dịch là gì, đọc thế nào?</summary><div>
+      <p style="margin-top:0"><b>Khối lượng</b> là tổng số tiền được mua bán trong một nến 4 giờ. Mỗi giao dịch có một người mua và một người bán, nên khối lượng cho biết <b>có bao nhiêu người tham gia</b>; chiều nến (tăng hay giảm) mới cho biết bên nào thắng.</p>
+      <p><b>Lớn hay nhỏ</b> so với trung bình 42 nến (7 ngày) trước đó: từ 2 lần là rất lớn, 1,3–2 lần là lớn, 0,8–1,3 lần là bình thường, 0,5–0,8 lần là nhỏ, dưới 0,5 lần là rất nhỏ.</p>
+      <p style="margin-bottom:0"><b>Đọc nhanh:</b> giá chạy kèm khối lượng lớn thì nhịp đó có lực, đáng tin hơn; khối lượng nhỏ thì dễ hụt hơi. Khối lượng thường thấp vào sáng sớm giờ Việt Nam và cuối tuần, cao khi có tin lớn.</p></div></details>
+    ${P.length>1?`<details><summary>Nhật ký các lần cập nhật</summary><div class="pl scroll"><table class="stack"><thead><tr><th>Lúc</th><th>Giá</th><th>Xu hướng 4H</th><th>RSI 4H</th><th>Khối lượng</th></tr></thead><tbody>
+      ${(()=>{const rows=P.slice(-12).reverse();return rows.map((r,k)=>{const q=rows[k+1],c=q&&q.trend!==r.trend;return `<tr class="${c?'chg':''}"><td>${esc(r.time.slice(8,10)+'/'+r.time.slice(5,7)+' '+r.time.slice(11,16))}</td><td>${usd(r.price)}</td><td class="${r.kind}">${esc(r.trend)}${c?' (mới)':''}</td><td>${r.rsi}</td><td>${esc(r.vol_label)}${r.vol_ratio?' · '+num(r.vol_ratio)+'×':''}</td></tr>`}).join('')})()}
+      </tbody></table></div></details>`:''}
+  </section>`;
+  return o;
+}
+
+function panelTin(b){
+  return `<section><div class="two">
+    <div><h2>Tin đáng chú ý</h2><p class="kick">Tổng hợp từ các trang tin, có đường dẫn bài gốc</p>
+      <ul class="news">${(b.news||[]).map(n=>`<li><b>${esc(n.title)}</b>${n.note?`<p>${esc(n.note)}</p>`:''}<div class="src">Nguồn: <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.source)}</a></div></li>`).join('')}</ul></div>
+    <div><h2>Các nguồn nói gì</h2><p class="kick">Nhận định từ nhiều phía, ghi đúng ai nói gì</p>
+      <ul class="news">${(b.views||[]).map(v=>{const k=v.stance==='Tăng'?'up':v.stance==='Giảm'?'down':'side';return `<li><b>${esc(v.source)}<span class="stance" style="--c:${C[k]}">${esc(v.stance)}</span></b><p>${esc(v.text)}</p>${v.url?`<div class="src"><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">Đọc bài gốc</a></div>`:''}</li>`}).join('')}</ul></div>
+  </div></section>
+  <section><div class="two">
+    <div class="learn" id="learn" aria-live="polite"></div>
+    <details style="border-top:0"><summary>Cách cài bản tin lên điện thoại</summary><div>
+      Địa chỉ app: <b>mcuong9266-crypto.github.io/btc-ban-tin</b><br>
+      <b>iPhone (Safari):</b> bấm nút Chia sẻ, chọn <b>Thêm vào MH chính</b>.<br>
+      <b>Android (Chrome):</b> bấm dấu ⋮, chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.<br>
+      App mở toàn màn hình, không cần đăng nhập, vẫn xem được bản gần nhất khi mất mạng.</div></details>
+  </div></section>`;
+}
+
+function render(){
+  const b=data.bulletins[cur],s=b.snapshot;
+  $('#when').textContent=`Bản tin ${ddmm(b.date)} · cập nhật lúc ${(s.time||'').slice(11,16)}`;
+  $('#p-tong').innerHTML=panelTong(b,s);
+  $('#p-4h').innerHTML=panel4h(b,s);
+  $('#p-tin').innerHTML=panelTin(b);
+  const dm=d=>`${d.getUTCDate()}/${d.getUTCMonth()+1}`;
+  if(s.closes)chart({id:'chart',pts:s.closes,series:[[s.sma200_series,'#9aa0ab','2 4'],[s.sma50_series,'var(--blue)','']],
+    zones:[...(s.resistance||[]).slice(0,1).map(p=>[p,'down','KC']),...(s.support||[]).slice(0,1).map(p=>[p,'up','HT'])],zh:0,
+    tick:d=>d.getUTCDate()===1?'Th'+(d.getUTCMonth()+1):'',fmt:dm});
+  const h=s.h4;
+  if(h&&h.closes)chart({id:'chart4',pts:h.closes,series:[[h.ema50_series,'#9aa0ab','2 4'],[h.ema20_series,'var(--blue)','']],
+    zones:[...(h.resistance||[]).map(p=>[p,'down','KC']),...(h.support||[]).map(p=>[p,'up','HT'])],zh:(h.atr||0)*.15,
+    tick:d=>d.getUTCHours()===0&&Math.floor(d.getTime()/864e5)%2===0?dm(d):'',
+    fmt:d=>`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,'0')}h`});
+  gi=dayNo(b.date);learn();
 }
 
 const ROs={};
-function chart({id,pts,series,lv=[],zones=[],zh=0,tick,fmt}){
+function chart({id,pts,series,zones=[],zh=0,tick,fmt}){
   const svg=$('#'+id),tip=$('#'+id+'-tip');if(!svg)return;
-  let first=true;
   const draw=()=>{
     const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
-    const pad={l:8,r:W<520?52:66,t:14,b:24};
-    const ref=pts.at(-1)[1];
+    const pad={l:6,r:W<520?50:62,t:12,b:24},ref=pts.at(-1)[1];
     const all=[...pts.map(p=>p[1]),...series.flatMap(x=>x[0]),...zones.map(z=>z[0]).filter(v=>Math.abs(v/ref-1)<.15)];
     const lo=Math.min(...all)*.985,hi=Math.max(...all)*1.015;
     const x=k=>pad.l+k/(pts.length-1)*(W-pad.l-pad.r),y=v=>pad.t+(hi-v)/(hi-lo)*(H-pad.t-pad.b);
     const line=a=>a.map((v,k)=>(k?'L':'M')+x(k).toFixed(1)+' '+y(v).toFixed(1)).join('');
-    const pl=line(pts.map(p=>p[1]));
-    const ticks=[0,1,2,3].map(k=>lo+(hi-lo)*(k+.5)/4);
+    const pl=line(pts.map(p=>p[1])),ticks=[0,1,2,3].map(k=>lo+(hi-lo)*(k+.5)/4);
     const tk=[];pts.forEach((p,k)=>{const l=tick(new Date(p[0]),k);if(l)tk.push([k,l])});
-    const last=pts.at(-1)[1],lx=x(pts.length-1),ly=y(last);
-    const zoneSvg=(mode)=>{const used=[];return zones.filter(([v])=>v>lo&&v<hi).map(([v,c,l])=>{
-      const y0=y(Math.min(hi,v+zh)),y1=y(Math.max(lo,v-zh)),yc=y(v),col=`var(--${c})`;
-      let lab='';if(used.every(u=>Math.abs(u-yc)>18)){used.push(yc);const txt=`${l} ${usd(v)}`,w=txt.length*7.3+16;
-        lab=`<rect x="${pad.l+6}" y="${yc-10}" width="${w}" height="20" rx="10" fill="${c==='down'?'#d93a40':'#0b8a74'}"/><text class="zt" x="${pad.l+13}" y="${yc+4}" font-size="11.5" font-weight="700" fill="#fff">${txt}</text>`}
-      return mode==='label'?lab:`<rect x="${pad.l}" y="${y0}" width="${W-pad.l-pad.r}" height="${Math.max(6,y1-y0)}" fill="${col}" opacity=".16"/><line x1="${pad.l}" x2="${W-pad.r}" y1="${yc}" y2="${yc}" stroke="${col}" stroke-width="1.5" stroke-dasharray="6 4"/>`}).join('')};
-    svg.innerHTML=`<defs><linearGradient id="${id}-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7931a" stop-opacity=".5"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></linearGradient></defs>
-    ${ticks.map(t=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${W-pad.r+6}" y="${y(t)+4}" font-size="11" fill="var(--mute)">${(t/1000).toFixed(hi-lo<12000?1:0)}k</text>`).join('')}
+    const lx=x(pts.length-1),ly=y(pts.at(-1)[1]);
+    const used=[],zs=zones.filter(([v])=>v>lo&&v<hi);
+    const band=zs.map(([v,c])=>{const col=`var(--${c})`,y0=y(Math.min(hi,v+zh)),y1=y(Math.max(lo,v-zh));
+      return `${zh?`<rect x="${pad.l}" y="${y0}" width="${W-pad.l-pad.r}" height="${Math.max(4,y1-y0)}" fill="${col}" opacity=".1"/>`:''}<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="5 4"/>`}).join('');
+    const labs=zs.map(([v,c,l])=>{const yc=y(v);if(!used.every(u=>Math.abs(u-yc)>16))return'';used.push(yc);
+      return `<text x="${pad.l+4}" y="${yc-4}" font-size="11.5" font-weight="700" fill="var(--${c})" paint-order="stroke" stroke="#fff" stroke-width="3">${l} ${usd(v)}</text>`}).join('');
+    svg.innerHTML=`${ticks.map(t=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${W-pad.r+6}" y="${y(t)+4}" font-size="11" fill="var(--mute)">${(t/1000).toFixed(hi-lo<12000?1:0)}k</text>`).join('')}
     ${tk.map(([k,l])=>`<text x="${x(k)}" y="${H-6}" font-size="11" fill="var(--mute)" text-anchor="middle">${l}</text>`).join('')}
-    <path d="${pl}L${lx} ${H-pad.b}L${x(0)} ${H-pad.b}Z" fill="url(#${id}-g)"/>
-    ${series.map(([a,col,dash])=>`<path d="${line(a)}" fill="none" stroke="${col}" stroke-width="2" ${dash?`stroke-dasharray="${dash}"`:''}/>`).join('')}
-    ${lv.map(([p,c])=>p>lo&&p<hi?`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(p)}" y2="${y(p)}" stroke="var(--${c})" stroke-dasharray="6 5" stroke-width="1.5"/>`:'').join('')}
-    ${zoneSvg('band')}
-    <path class="pline" d="${pl}" fill="none" stroke="#f7931a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${lx}" cy="${ly}" r="11" fill="#f7931a" opacity=".25"/>
-    <circle cx="${lx}" cy="${ly}" r="6" fill="#f7931a" stroke="var(--card)" stroke-width="3"/>
-    ${zoneSvg('label')}
+    ${band}
+    ${series.map(([a,col,dash])=>`<path d="${line(a)}" fill="none" stroke="${col}" stroke-width="1.8" ${dash?`stroke-dasharray="${dash}"`:''}/>`).join('')}
+    <path d="${pl}" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${lx}" cy="${ly}" r="5" fill="var(--btc)" stroke="#fff" stroke-width="2.5"/>
+    ${labs}
     <line class="hl" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--ink)" stroke-opacity=".3" visibility="hidden"/>`;
-    if(first&&!calm){const p=svg.querySelector('.pline'),len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.classList.add('draw')}
-    svg.querySelectorAll('text.zt').forEach(tx=>{try{tx.previousElementSibling.setAttribute('width',tx.getBBox().width+14)}catch(e){}});
-    first=false;
     const hl=svg.querySelector('.hl');
     svg.onpointermove=e=>{const r=svg.getBoundingClientRect();let k=Math.round((e.clientX-r.left-pad.l)/(W-pad.l-pad.r)*(pts.length-1));k=Math.max(0,Math.min(pts.length-1,k));
       tip.textContent=`${fmt(new Date(pts[k][0]))}: ${usd(pts[k][1])}`;tip.style.left=x(k)+'px';tip.style.top=y(pts[k][1])+'px';tip.style.opacity=1;
@@ -535,12 +413,19 @@ function chart({id,pts,series,lv=[],zones=[],zh=0,tick,fmt}){
   ROs[id]?.disconnect();ROs[id]=new ResizeObserver(draw);ROs[id].observe(svg);
 }
 
+function showTab(t){tab=t;try{localStorage.setItem('btc-tab',t)}catch(e){}
+  for(const k of ['tong','4h','tin']){const on=k===t;$('#t-'+k).setAttribute('aria-selected',on);$('#p-'+k).hidden=!on}}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showTab(b.id.slice(2));window.scrollTo({top:0})});
+document.querySelector('.tabs').addEventListener('keydown',e=>{const K=['tong','4h','tin'],i=K.indexOf(tab);
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=K[(i+(e.key==='ArrowRight'?1:2))%3];showTab(n);$('#t-'+n).focus()}});
+function renderDays(){$('#days').innerHTML=data.bulletins.map((b,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${i===0?'Hôm nay':esc(ddmm(b.date).slice(0,5))}</button>`).join('')}
 function pick(){const m=location.hash.match(/^#ngay-(\d{4}-\d{2}-\d{2})$/);const k=m?data.bulletins.findIndex(b=>b.date===m[1]):0;cur=k<0?0:k;renderDays();render()}
-$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=data.bulletins[+b.dataset.i].date;location.hash='ngay-'+d;pick();window.scrollTo({top:0,behavior:'smooth'})});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash='ngay-'+data.bulletins[+b.dataset.i].date;pick();window.scrollTo({top:0})});
 window.addEventListener('hashchange',pick);
+if(!['tong','4h','tin'].includes(tab))tab='tong';showTab(tab);
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{data=j;if(!data.bulletins?.length)throw 0;pick()})
-.catch(()=>{$('#app').innerHTML='<div class="empty">Chưa có bản tin. Bản tiếp theo sẽ có sau khi nến 4 giờ đóng.</div>';gi=dayNo(new Date().toISOString().slice(0,10));learn()});
+.catch(()=>{$('#p-tong').innerHTML='<div class="empty">Chưa có bản tin. Bản tiếp theo sẽ có sau khi nến 4 giờ đóng.</div>';$('#when').textContent='Chưa có bản tin'});
 }
 </script>
 </body>
