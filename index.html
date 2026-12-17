@@ -139,8 +139,25 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 details{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:4px 16px}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .alt{background:var(--soft)}
+.newbox{background:var(--card);border:2px solid var(--btc);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:16px}
+.newbox .lab{font-size:13px;font-weight:800;color:var(--btc2);text-transform:uppercase;letter-spacing:.04em}
+.newbox p{margin:6px 0 0;font-size:16.5px}
+.tchg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-weight:800}
+.tchg span{padding:3px 12px;border-radius:999px;color:#fff;font-size:14.5px;white-space:nowrap}
+.tchg em{font-style:normal;color:var(--mute);font-weight:600;font-size:14px}
+.sig{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.sig li{border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card));border-radius:0 14px 14px 0;padding:8px 12px;font-size:15.5px}
+.volgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,28px);align-items:start}
+.vbig{font-size:clamp(30px,5vw,40px);font-weight:900;line-height:1.1;color:var(--c)}
+.vx{font-size:16px;font-weight:700;margin-top:4px}
+.vmeter{position:relative;height:14px;border-radius:7px;margin:14px 0 6px;background:linear-gradient(90deg,#9aa4b8 0 25%,#c7cbd6 25% 40%,#e8dccb 40% 65%,#f5b26b 65% 100%)}
+.vmeter b{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--card);border:4px solid var(--ink);transform:translate(-50%,-50%)}
+.bars{display:block;width:100%;height:150px}
+.why{background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:15.5px}
+.pl td,.pl th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px;white-space:nowrap}
+.pl table{border-collapse:collapse;width:100%}.pl tr.chg td{background:color-mix(in srgb,var(--btc) 14%,transparent);font-weight:700}
 .empty{padding:60px 20px;text-align:center;color:var(--mute)}
-@media(max-width:760px){.hgrid,.two,.h4grid{grid-template-columns:minmax(0,1fr)}.fig{min-height:250px}}
+@media(max-width:760px){.hgrid,.two,.h4grid,.volgrid{grid-template-columns:minmax(0,1fr)}.fig{min-height:250px}}
 @media(max-width:600px){.tband{align-items:flex-start;padding:16px;gap:12px}.tband .arrow{width:42px;height:42px;font-size:19px;border-radius:13px}.learn{grid-template-columns:minmax(0,1fr)}.learn .bulb{width:52px;height:52px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0!important}.needle{transition:none}}
 </style>
@@ -149,7 +166,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <body>
 <header class="top">
   <svg class="coin" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1d1630"/><circle cx="20" cy="20" r="15" fill="#f7931a"/><circle cx="20" cy="20" r="15" fill="none" stroke="#ffd08a" stroke-width="1.5" stroke-dasharray="3 3"/><text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900" fill="#1d1630" font-family="Be Vietnam Pro,sans-serif">₿</text></svg>
-  <div><b>Bản tin Bitcoin buổi sáng</b><br><span>Cập nhật tự động lúc 8:00 mỗi ngày</span></div>
+  <div><b>Bản tin Bitcoin</b><br><span>Cập nhật sau mỗi nến 4 giờ: 3:05 · 7:05 · 11:05 · 15:05 · 19:05 · 23:05</span></div>
 </header>
 <nav class="days" id="days" aria-label="Chọn ngày"></nav>
 <main id="app"><div class="empty">Đang tải bản tin…</div></main>
@@ -285,7 +302,7 @@ function render(){
   $('#app').innerHTML=`
   <section class="band hero"><div class="wrap hgrid">
     <div>
-      <div class="when">Bản tin ${esc(ddmm(b.date))} · số liệu lúc ${esc((s.time||'').slice(11,16))}</div>
+      <div class="when">Bản tin ${esc(ddmm(b.date))} · cập nhật lúc ${esc((s.time||'').slice(11,16))}</div>
       <div class="mood"><i>${ch.h24>=0?'▲':'▼'}</i>${moodTxt(ch.h24)} trong 24 giờ</div>
       <div class="price" id="price">${usd(s.price)}</div>
       <div class="vnd">${s.price_vnd?'≈ '+Math.round(s.price_vnd/1e6).toLocaleString('vi-VN')+' triệu đồng / 1 BTC':''}</div>
@@ -301,6 +318,7 @@ function render(){
       `<div class="empty">Biểu đồ chỉ có ở bản tin mới nhất.</div>`}
     </div>
   </div></section>
+  ${pulseSection(b,s)}
 
   <section class="band"><div class="wrap">
     <h2><span class="ic">${ic('pulse')}</span>Đọc nhanh thị trường</h2>
@@ -406,6 +424,72 @@ function h4Section(s){
   </div></section>`;
 }
 
+const hm=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const usdM=n=>n>=1e9?'$'+(n/1e9).toFixed(2).replace('.',',')+' tỷ':'$'+Math.round(n/1e6).toLocaleString('vi-VN')+' triệu';
+const VC={'Rất lớn':'#e8590c','Lớn':'#f08c00','Bình thường':'var(--sky)','Nhỏ':'#7d8597','Rất nhỏ':'#5c6370'};
+function volWhy(v){
+  const big=v.ratio>=1.3,small=v.ratio<0.8,up=v.dir==='up';
+  if(big&&up)return 'Giá tăng kèm khối lượng lớn: nhiều người thật sự mua vào, nhịp tăng này đáng tin hơn bình thường.';
+  if(big)return 'Giá giảm kèm khối lượng lớn: bên bán ra mạnh, có thể là bán tháo. Nếu các nến sau giá giữ được, đôi khi đó là dấu hiệu người muốn bán đã bán gần hết.';
+  if(small&&up)return 'Giá tăng nhưng khối lượng nhỏ: ít người tham gia, nhịp tăng dễ hụt hơi nếu không có thêm tiền vào.';
+  if(small)return 'Giá giảm với khối lượng nhỏ: lực bán không mạnh, giá trôi xuống chủ yếu vì thiếu người mua.';
+  return 'Khối lượng ở mức bình thường: chưa có tín hiệu đặc biệt, thị trường giao dịch như mọi ngày.';
+}
+function bars(v){
+  const B=v.bars||[];if(!B.length)return'';const W=300,H=100,mx=Math.max(...B.map(b=>b[1]),v.avg_usd)*1.05,bw=W/B.length;
+  const y=q=>H-q/mx*H;
+  return `<svg class="bars" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Khối lượng 30 nến 4 giờ gần nhất">
+   ${B.map((b,k)=>`<rect x="${(k*bw+bw*.12).toFixed(1)}" y="${y(b[1]).toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${(H-y(b[1])).toFixed(1)}" rx="1" fill="${b[2]?'var(--up)':'var(--down)'}" opacity="${k===B.length-1?1:.45}"><title>${new Date(b[0]).getDate()}/${new Date(b[0]).getMonth()+1} ${hm(b[0])}: ${usdM(b[1])}</title></rect>`).join('')}
+   <line x1="0" x2="${W}" y1="${y(v.avg_usd)}" y2="${y(v.avg_usd)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function pulseSection(b,s){
+  const h=s.h4;if(!h)return'';const v=h.vol,P=cur===0?(data.pulse||[]):[];
+  const now=P.at(-1),prev=P.at(-2);
+  const tr=h.trend||trend4(h,s.price).slice(0,2);
+  const chg=prev&&prev.trend&&prev.trend!==tr[0];
+  const tc=k=>k==='up'?'#0b8a74':'#d93a40';
+  const sig=h.signals||[];
+  let out=`<section class="band"><div class="wrap">
+    <h2><span class="ic">${ic('clock')}</span>Cập nhật 4 giờ</h2>
+    <div class="newbox">
+      <div class="lab">Điều mới lúc ${esc((s.time||'').slice(11,16))}</div>
+      ${b.update?`<p>${esc(b.update)}</p>`:''}
+      <div class="tchg">Xu hướng 4H:
+        ${chg?`<span style="background:${tc(prev.kind)};opacity:.6">${esc(prev.trend)}</span><em>→</em>`:''}
+        <span style="background:${tc(tr[1])}">${esc(tr[0])}</span>
+        <em>${chg?'Xu hướng vừa thay đổi so với 4 giờ trước':prev?'Không đổi so với 4 giờ trước':''}</em></div>
+      ${sig.length?`<ul class="sig">${sig.map(([k,t])=>`<li style="--c:${C[k]}">${esc(t)}</li>`).join('')}</ul>`:`<p style="color:var(--mute);font-size:15px">Nến 4H vừa đóng chưa tạo tín hiệu kỹ thuật mới (cắt EMA, đổi chiều MACD, RSI vào/ra vùng quá mua – quá bán, đỉnh/đáy 7 ngày).</p>`}
+    </div>`;
+  if(v){const c=VC[v.label]||'var(--sky)',x=v.ratio.toFixed(1).replace('.',','),pos=Math.min(100,v.ratio/2.5*100);
+    out+=`<div class="volgrid">
+      <div class="card" style="--c:${c}">
+        <div class="hd"><div class="bub">${ic('pulse')}</div><div class="k">Khối lượng nến 4H vừa đóng (${hm(v.t)}–${hm(v.t+144e5)})</div></div>
+        <div class="vbig" style="margin-top:10px">${esc(v.label)}</div>
+        <div class="vx">${usdM(v.usd)} · ${Math.round(v.btc).toLocaleString('vi-VN')} BTC</div>
+        <div class="vmeter"><b style="left:${pos}%"></b></div>
+        <div class="scale"><span>Rất nhỏ</span><span>Bình thường</span><span>Rất lớn</span></div>
+        <p style="margin-top:10px">Bằng <b>${x} lần</b> mức trung bình của một nến 4H trong 7 ngày qua (${usdM(v.avg_usd)}). Nến này ${v.dir==='up'?'<b style="color:var(--up)">tăng</b>':'<b style="color:var(--down)">giảm</b>'} ${pct(v.move_pct)}.</p>
+        <div class="why"><b>Nghĩa là gì?</b> ${esc(volWhy(v))}</div>
+      </div>
+      <div class="chartbox">
+        <div class="k" style="font-weight:700;padding:4px 6px 8px">30 nến 4H gần nhất (5 ngày)</div>
+        ${bars(v)}
+        <div class="legend"><span><i style="background:var(--up);height:8px"></i>Nến tăng</span><span><i style="background:var(--down);height:8px"></i>Nến giảm</span><span><i style="background:var(--ink)"></i>Trung bình 7 ngày</span></div>
+        <p class="hint">Cột đậm bên phải là nến vừa đóng. 24 giờ qua giao dịch ${usdM(v.d24_usd)}, bằng ${v.d24_ratio.toFixed(1).replace('.',',')} lần trung bình 1 ngày trong tuần trước. Số liệu lấy từ sàn Binance (cặp BTC/USDT), đại diện cho thị trường chứ không phải tổng mọi sàn.</p>
+      </div>
+    </div>
+    <details style="margin-top:14px"><summary>Khối lượng giao dịch là gì, đọc thế nào?</summary>
+      <p><b>Khối lượng</b> là tổng số tiền được mua bán trong một khoảng thời gian, ở đây là một nến 4 giờ. Mỗi giao dịch có một người mua và một người bán, nên khối lượng cho biết <b>có bao nhiêu người tham gia</b>, không cho biết bên nào thắng; chiều giá (nến tăng hay giảm) mới cho biết điều đó.</p>
+      <p><b>Lớn hay nhỏ</b> được so với trung bình 42 nến 4H (7 ngày) trước đó: từ 2 lần trở lên là rất lớn, 1,3–2 lần là lớn, 0,8–1,3 lần là bình thường, 0,5–0,8 lần là nhỏ, dưới 0,5 lần là rất nhỏ.</p>
+      <p><b>Cách đọc nhanh:</b> giá chạy kèm khối lượng lớn thì nhịp đó "có lực", đáng tin hơn. Giá chạy mà khối lượng nhỏ thì dễ hụt hơi. Khối lượng thường thấp hơn vào ban đêm giờ Mỹ (sáng sớm Việt Nam) và cuối tuần, cao hơn khi có tin lớn như Fed hay CPI.</p>
+    </details>`}
+  if(P.length>1){const rows=P.slice(-12).reverse();
+    out+=`<h3 style="margin:24px 0 10px">Nhật ký các lần cập nhật</h3><div class="pl scroll"><table class="stack"><thead><tr><th>Lúc</th><th>Giá</th><th>Xu hướng 4H</th><th>RSI 4H</th><th>Khối lượng</th></tr></thead><tbody>
+    ${rows.map((r,k)=>{const o=rows[k+1],c=o&&o.trend!==r.trend;return `<tr class="${c?'chg':''}"><td>${esc(r.time.slice(8,10)+'/'+r.time.slice(5,7)+' '+r.time.slice(11,16))}</td><td>${usd(r.price)}</td><td style="color:${tc(r.kind)}">${esc(r.trend)}${c?' (mới)':''}</td><td>${r.rsi}</td><td>${esc(r.vol_label)}${r.vol_ratio?' · '+String(r.vol_ratio).replace('.',',')+'×':''}</td></tr>`}).join('')}
+    </tbody></table></div><p class="hint">Dòng tô màu là lúc xu hướng 4H đổi so với lần cập nhật trước.</p>`}
+  return out+`</div></section>`;
+}
+
 const ROs={};
 function chart({id,pts,series,lv=[],zones=[],zh=0,tick,fmt}){
   const svg=$('#'+id),tip=$('#'+id+'-tip');if(!svg)return;
@@ -456,7 +540,7 @@ $('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 window.addEventListener('hashchange',pick);
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{data=j;if(!data.bulletins?.length)throw 0;pick()})
-.catch(()=>{$('#app').innerHTML='<div class="empty">Chưa có bản tin. Bản đầu tiên sẽ có lúc 8:00 sáng.</div>';gi=dayNo(new Date().toISOString().slice(0,10));learn()});
+.catch(()=>{$('#app').innerHTML='<div class="empty">Chưa có bản tin. Bản tiếp theo sẽ có sau khi nến 4 giờ đóng.</div>';gi=dayNo(new Date().toISOString().slice(0,10));learn()});
 }
 </script>
 </body>

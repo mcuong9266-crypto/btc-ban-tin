@@ -1,7 +1,7 @@
 {
-  "name": "Bản tin Bitcoin buổi sáng",
+  "name": "Bản tin Bitcoin",
   "short_name": "Bản tin BTC",
-  "description": "Bản tin Bitcoin mỗi sáng 8:00: giá, chỉ báo, khung 4H, vùng kháng cự và hỗ trợ, tin tức",
+  "description": "Bản tin Bitcoin cập nhật sau mỗi nến 4 giờ: giá, chỉ báo, khung 4H, vùng kháng cự và hỗ trợ, tin tức",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

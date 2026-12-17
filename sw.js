@@ -1,5 +1,5 @@
 // Ưu tiên mạng (luôn lấy bản tin mới), mất mạng thì dùng bản đã lưu
-const C='btc-v1',F=['./','index.html','data.json','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='btc-v2',F=['./','index.html','data.json','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
