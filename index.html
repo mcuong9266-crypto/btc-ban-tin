@@ -142,6 +142,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .newbox{background:var(--card);border:2px solid var(--btc);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:16px}
 .newbox .lab{font-size:13px;font-weight:800;color:var(--btc2);text-transform:uppercase;letter-spacing:.04em}
 .newbox p{margin:6px 0 0;font-size:16.5px}
+.tchg2{margin-top:10px;font-weight:800;font-size:15px;background:rgba(255,255,255,.2);border-radius:12px;padding:4px 12px;display:inline-block}
 .tchg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-weight:800}
 .tchg span{padding:3px 12px;border-radius:999px;color:#fff;font-size:14.5px;white-space:nowrap}
 .tchg em{font-style:normal;color:var(--mute);font-weight:600;font-size:14px}
@@ -318,7 +319,6 @@ function render(){
       `<div class="empty">Biểu đồ chỉ có ở bản tin mới nhất.</div>`}
     </div>
   </div></section>
-  ${pulseSection(b,s)}
 
   <section class="band"><div class="wrap">
     <h2><span class="ic">${ic('pulse')}</span>Đọc nhanh thị trường</h2>
@@ -331,7 +331,7 @@ function render(){
       ${card('speed',macdUp?'var(--up)':'var(--down)','Động lượng (MACD)',`<div class="v" style="color:${macdUp?'var(--up)':'var(--down)'}">${macdUp?'Nghiêng tăng':'Nghiêng giảm'}</div>`,`<p>${macdUp===(i.macd_hist_prev>=0)?(Math.abs(i.macd_hist)>Math.abs(i.macd_hist_prev)?'Đà hiện tại đang mạnh lên.':'Đà hiện tại đang yếu dần.'):'Động lượng vừa đổi chiều so với hôm trước.'}</p>`)}
     </div>
   </div></section>
-  ${s.h4?h4Section(s):''}
+  ${s.h4?h4Section(s,b):''}
   <section class="band"><div class="wrap two">
     <div>
       <h2><span class="ic">${ic('steps')}</span>Các vùng giá quan trọng</h2>
@@ -381,7 +381,8 @@ function trend4(h,p){
   if(p<h.ema20)return['Tăng, đang điều chỉnh','up','▲','Giá vẫn trên EMA200 nhưng đã xuống dưới EMA20: đây là nhịp điều chỉnh trong xu hướng tăng.'];
   return['Tăng','up','▲','Giá trên EMA200 và EMA20. Bên mua vẫn chiếm ưu thế.'];
 }
-function h4Section(s){
+function h4Section(s,b){
+  const pp=pulseParts(b,s);
   const h=s.h4,p=s.price,hist=h.macd_hist||[],hn=hist.at(-1),hp=hist.at(-2);
   const [tt,tk,ta,tx]=trend4(h,p);
   const macd=hn>=0?['Nghiêng tăng',Math.abs(hn)>Math.abs(hp)?'đà tăng mạnh lên':'đà tăng yếu dần','var(--up)']:['Nghiêng giảm',Math.abs(hn)>Math.abs(hp)?'đà giảm mạnh lên':'đà giảm yếu dần','var(--down)'];
@@ -397,12 +398,14 @@ function h4Section(s){
   const row=(v,i,c)=>`<div class="lvrow"><span><b>${usd(v)}</b>${i===0?'<span class="tag">Gần nhất</span>':''}</span><span class="ds">${pct((v/p-1)*100)}</span></div>`;
   const tile=(k,v,sub,c)=>`<div><span>${k}</span><b${c?` style="color:${c}"`:''}>${v}</b><span>${sub}</span></div>`;
   return `<section class="band alt"><div class="wrap">
-    <h2><span class="ic">${ic('clock')}</span>Khung 4 giờ</h2>
+    <h2><span class="ic">${ic('clock')}</span>Khung 4 giờ · cập nhật lúc ${esc((s.time||'').slice(11,16))}</h2>
     <div class="tband" style="--tb:${tk==='up'?'#0b8a74':'#d93a40'}">
       <div class="arrow">${ta}</div>
       <div><div class="tl">Xu hướng 4H</div><div class="tt">${tt}</div><p>${tx}</p>
-      <div class="emas">${ema('EMA20',h.ema20)}${ema('EMA50',h.ema50)}${ema('EMA200',h.ema200)}</div></div>
+      <div class="emas">${ema('EMA20',h.ema20)}${ema('EMA50',h.ema50)}${ema('EMA200',h.ema200)}</div>
+      ${pp.chg}</div>
     </div>
+    ${pp.news}
     <div class="h4grid">
       ${h.closes?`<div class="chartbox"><div class="fig md"><svg id="chart4" role="img" aria-label="Biểu đồ giá Bitcoin khung 4 giờ với vùng kháng cự và hỗ trợ"></svg><div class="tip" id="chart4-tip"></div></div>
       <div class="legend"><span><i style="background:var(--btc)"></i>Giá nến 4H (10 ngày)</span><span><i style="background:var(--down);height:8px;opacity:.5"></i>Vùng kháng cự</span><span><i style="background:var(--up);height:8px;opacity:.5"></i>Vùng hỗ trợ</span><span><i style="background:var(--sky)"></i>EMA20</span><span><i style="background:var(--mute)"></i>EMA50</span></div></div>`:'<div></div>'}
@@ -418,9 +421,11 @@ function h4Section(s){
       ${tile('MACD 4H',macd[0],macd[1],macd[2])}
       ${tile('Biên độ 1 nến 4H',`± ${usd(h.atr)}`,`7 ngày: ${usd(h.low7d)} – ${usd(h.high7d)}`)}
     </div>
+    ${pp.vol}
     <h3 style="margin:24px 0 12px">Điều kiện cần theo dõi (4H)</h3>
     <ul class="cond">${cond.map(([k,a,b])=>`<li style="--c:${C[k]}"><span class="if">Nếu:</span> ${esc(a)}<br><span class="if">Thì:</span> ${esc(b)}</li>`).join('')}</ul>
     <p class="note" style="margin-top:14px">Các điều kiện này được tạo tự động từ chỉ báo, theo cách đọc chart phổ biến. Đây không phải tín hiệu vào lệnh. Quanh các tin lớn như Fed hay CPI, nến 4H có thể quét rất mạnh cả hai chiều.</p>
+    ${pp.log}
   </div></section>`;
 }
 
@@ -442,26 +447,21 @@ function bars(v){
    ${B.map((b,k)=>`<rect x="${(k*bw+bw*.12).toFixed(1)}" y="${y(b[1]).toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${(H-y(b[1])).toFixed(1)}" rx="1" fill="${b[2]?'var(--up)':'var(--down)'}" opacity="${k===B.length-1?1:.45}"><title>${new Date(b[0]).getDate()}/${new Date(b[0]).getMonth()+1} ${hm(b[0])}: ${usdM(b[1])}</title></rect>`).join('')}
    <line x1="0" x2="${W}" y1="${y(v.avg_usd)}" y2="${y(v.avg_usd)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/></svg>`;
 }
-function pulseSection(b,s){
-  const h=s.h4;if(!h)return'';const v=h.vol,P=cur===0?(data.pulse||[]):[];
+function pulseParts(b,s){
+  const h=s.h4,v=h.vol,P=cur===0?(data.pulse||[]):[];
   const now=P.at(-1),prev=P.at(-2);
   const tr=h.trend||trend4(h,s.price).slice(0,2);
   const chg=prev&&prev.trend&&prev.trend!==tr[0];
   const tc=k=>k==='up'?'#0b8a74':'#d93a40';
   const sig=h.signals||[];
-  let out=`<section class="band"><div class="wrap">
-    <h2><span class="ic">${ic('clock')}</span>Cập nhật 4 giờ</h2>
-    <div class="newbox">
+  const res={chg:prev?`<div class="tchg2">${chg?`↻ Vừa đổi từ “${esc(prev.trend)}” so với 4 giờ trước`:'Không đổi so với 4 giờ trước'}</div>`:'',vol:'',log:''};
+  res.news=`<div class="newbox">
       <div class="lab">Điều mới lúc ${esc((s.time||'').slice(11,16))}</div>
       ${b.update?`<p>${esc(b.update)}</p>`:''}
-      <div class="tchg">Xu hướng 4H:
-        ${chg?`<span style="background:${tc(prev.kind)};opacity:.6">${esc(prev.trend)}</span><em>→</em>`:''}
-        <span style="background:${tc(tr[1])}">${esc(tr[0])}</span>
-        <em>${chg?'Xu hướng vừa thay đổi so với 4 giờ trước':prev?'Không đổi so với 4 giờ trước':''}</em></div>
       ${sig.length?`<ul class="sig">${sig.map(([k,t])=>`<li style="--c:${C[k]}">${esc(t)}</li>`).join('')}</ul>`:`<p style="color:var(--mute);font-size:15px">Nến 4H vừa đóng chưa tạo tín hiệu kỹ thuật mới (cắt EMA, đổi chiều MACD, RSI vào/ra vùng quá mua – quá bán, đỉnh/đáy 7 ngày).</p>`}
     </div>`;
   if(v){const c=VC[v.label]||'var(--sky)',x=v.ratio.toFixed(1).replace('.',','),pos=Math.min(100,v.ratio/2.5*100);
-    out+=`<div class="volgrid">
+    res.vol=`<h3 style="margin:24px 0 12px">Khối lượng giao dịch</h3><div class="volgrid">
       <div class="card" style="--c:${c}">
         <div class="hd"><div class="bub">${ic('pulse')}</div><div class="k">Khối lượng nến 4H vừa đóng (${hm(v.t)}–${hm(v.t+144e5)})</div></div>
         <div class="vbig" style="margin-top:10px">${esc(v.label)}</div>
@@ -484,10 +484,10 @@ function pulseSection(b,s){
       <p><b>Cách đọc nhanh:</b> giá chạy kèm khối lượng lớn thì nhịp đó "có lực", đáng tin hơn. Giá chạy mà khối lượng nhỏ thì dễ hụt hơi. Khối lượng thường thấp hơn vào ban đêm giờ Mỹ (sáng sớm Việt Nam) và cuối tuần, cao hơn khi có tin lớn như Fed hay CPI.</p>
     </details>`}
   if(P.length>1){const rows=P.slice(-12).reverse();
-    out+=`<h3 style="margin:24px 0 10px">Nhật ký các lần cập nhật</h3><div class="pl scroll"><table class="stack"><thead><tr><th>Lúc</th><th>Giá</th><th>Xu hướng 4H</th><th>RSI 4H</th><th>Khối lượng</th></tr></thead><tbody>
+    res.log=`<h3 style="margin:24px 0 10px">Nhật ký các lần cập nhật</h3><div class="pl scroll"><table class="stack"><thead><tr><th>Lúc</th><th>Giá</th><th>Xu hướng 4H</th><th>RSI 4H</th><th>Khối lượng</th></tr></thead><tbody>
     ${rows.map((r,k)=>{const o=rows[k+1],c=o&&o.trend!==r.trend;return `<tr class="${c?'chg':''}"><td>${esc(r.time.slice(8,10)+'/'+r.time.slice(5,7)+' '+r.time.slice(11,16))}</td><td>${usd(r.price)}</td><td style="color:${tc(r.kind)}">${esc(r.trend)}${c?' (mới)':''}</td><td>${r.rsi}</td><td>${esc(r.vol_label)}${r.vol_ratio?' · '+String(r.vol_ratio).replace('.',',')+'×':''}</td></tr>`}).join('')}
     </tbody></table></div><p class="hint">Dòng tô màu là lúc xu hướng 4H đổi so với lần cập nhật trước.</p>`}
-  return out+`</div></section>`;
+  return res;
 }
 
 const ROs={};
