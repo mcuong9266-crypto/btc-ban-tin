@@ -142,46 +142,162 @@ def volume_block(k, d, vol24):
     }
 
 
-def signals(k, c, e20, e50, hist):
-    """Tin hieu moi xuat hien o nen 4H vua dong (so voi nen truoc do)."""
-    out = []
-    i, j = len(k) - 2, len(k) - 3  # nen vua dong, nen truoc
-    if (time.time() * 1000 - k[-1]["t"]) >= 4 * 3600 * 1000:
-        i, j = len(k) - 1, len(k) - 2
-    if c[j] < e20[j] and c[i] > e20[i]:
-        out.append(["up", "Nến 4H vừa đóng trên EMA20 4H — lần đầu sau ít nhất một nến dưới đường này."])
-    if c[j] > e20[j] and c[i] < e20[i]:
-        out.append(["down", "Nến 4H vừa đóng dưới EMA20 4H — đà ngắn hạn yếu đi."])
-    if e20[j] < e50[j] and e20[i] > e50[i]:
-        out.append(["up", "EMA20 4H vừa cắt lên EMA50 4H."])
-    if e20[j] > e50[j] and e20[i] < e50[i]:
-        out.append(["down", "EMA20 4H vừa cắt xuống EMA50 4H."])
-    if hist[j] < 0 <= hist[i]:
-        out.append(["up", "MACD 4H vừa chuyển sang dương: động lượng đổi chiều sang tăng."])
-    if hist[j] > 0 >= hist[i]:
-        out.append(["down", "MACD 4H vừa chuyển sang âm: động lượng đổi chiều sang giảm."])
-    ri, rj = rsi(c[:i + 1]), rsi(c[:j + 1])
-    if rj < 30 <= ri:
-        out.append(["up", "RSI 4H vừa thoát vùng quá bán (lên trên 30)."])
-    if rj >= 30 > ri:
-        out.append(["down", "RSI 4H vừa rơi vào vùng quá bán (dưới 30)."])
-    if rj <= 70 < ri:
-        out.append(["side", "RSI 4H vừa vào vùng quá mua (trên 70)."])
-    prev = k[max(0, i - 42):i]
-    if prev and k[i]["h"] > max(b["h"] for b in prev):
-        out.append(["up", "Nến 4H vừa lập đỉnh cao nhất 7 ngày."])
-    if prev and k[i]["l"] < min(b["l"] for b in prev):
-        out.append(["down", "Nến 4H vừa lập đáy thấp nhất 7 ngày."])
+def rsi_series(xs, n=14):
+    """RSI tung nen, cung cach tinh voi rsi(); cac nen dau chua du du lieu la None."""
+    out = [None] * len(xs)
+    if len(xs) <= n:
+        return out
+    d = [b - a for a, b in zip(xs, xs[1:])]
+    ag = sum(max(x, 0) for x in d[:n]) / n
+    al = sum(max(-x, 0) for x in d[:n]) / n
+    out[n] = 100.0 if al == 0 else 100 - 100 / (1 + ag / al)
+    for i in range(n, len(d)):
+        ag = (ag * (n - 1) + max(d[i], 0)) / n
+        al = (al * (n - 1) + max(-d[i], 0)) / n
+        out[i + 1] = 100.0 if al == 0 else 100 - 100 / (1 + ag / al)
     return out
 
 
-def h4_block(k, price):
-    """Chi bao khung 4 gio + chuoi 60 nen gan nhat cho bieu do nho."""
+# ma tin hieu: (huong, ten ngan trong bang thong ke, cau mo ta khi vua xuat hien)
+SIG = {
+    "ema20_up": ("up", "Vượt lên EMA20", "Nến 4H vừa đóng trên EMA20, nến trước còn ở dưới."),
+    "ema20_down": ("down", "Rơi xuống dưới EMA20", "Nến 4H vừa đóng dưới EMA20, nến trước còn ở trên."),
+    "ema50_up": ("up", "EMA20 cắt lên EMA50", "EMA20 4H vừa cắt lên EMA50 4H."),
+    "ema50_down": ("down", "EMA20 cắt xuống EMA50", "EMA20 4H vừa cắt xuống EMA50 4H."),
+    "macd_up": ("up", "MACD chuyển dương", "MACD 4H vừa chuyển sang dương: động lượng đổi chiều sang tăng."),
+    "macd_down": ("down", "MACD chuyển âm", "MACD 4H vừa chuyển sang âm: động lượng đổi chiều sang giảm."),
+    "rsi_out": ("up", "RSI thoát quá bán", "RSI 4H vừa thoát vùng quá bán (lên trên 30)."),
+    "rsi_in": ("down", "RSI rơi vào quá bán", "RSI 4H vừa rơi vào vùng quá bán (dưới 30)."),
+    "rsi_hot": ("side", "RSI vào quá mua", "RSI 4H vừa vào vùng quá mua (trên 70)."),
+    "hi7": ("up", "Lập đỉnh 7 ngày", "Nến 4H vừa lập đỉnh cao nhất 7 ngày."),
+    "lo7": ("down", "Lập đáy 7 ngày", "Nến 4H vừa lập đáy thấp nhất 7 ngày."),
+}
+COMBO = {  # tin hieu goc xuat hien cung nen co khoi luong lon (>= 1,3 lan trung binh 7 ngay)
+    "ema20_up_vol": ("ema20_up", "up", "Vượt EMA20 + khối lượng lớn"),
+    "ema20_down_vol": ("ema20_down", "down", "Mất EMA20 + khối lượng lớn"),
+    "hi7_vol": ("hi7", "up", "Đỉnh 7 ngày + khối lượng lớn"),
+    "lo7_vol": ("lo7", "down", "Đáy 7 ngày + khối lượng lớn"),
+}
+
+
+def series4(k):
     c = [b["c"] for b in k]
-    e20, e50, e200 = ema_series(c, 20), ema_series(c, 50), ema_series(c, 200)
     macd = [a - b for a, b in zip(ema_series(c, 12), ema_series(c, 26))]
-    sig = ema_series(macd, 9)
-    hist = [m - s for m, s in zip(macd, sig)]
+    return {"k": k, "c": c, "e20": ema_series(c, 20), "e50": ema_series(c, 50), "e200": ema_series(c, 200),
+            "hist": [m - x for m, x in zip(macd, ema_series(macd, 9))], "rsi": rsi_series(c)}
+
+
+def vol_ratio(k, i):
+    base = k[i - 42:i]
+    return k[i]["q"] / (sum(b["q"] for b in base) / len(base))
+
+
+def events_at(x, i):
+    """Tin hieu o nen i, chi dung du lieu toi nen i. Dung chung cho hien tai va thong ke qua khu."""
+    k, c, a, b, h, r, j = x["k"], x["c"], x["e20"], x["e50"], x["hist"], x["rsi"], i - 1
+    prev = k[i - 42:i]
+    on = {
+        "ema20_up": c[j] < a[j] and c[i] > a[i], "ema20_down": c[j] > a[j] and c[i] < a[i],
+        "ema50_up": a[j] < b[j] and a[i] > b[i], "ema50_down": a[j] > b[j] and a[i] < b[i],
+        "macd_up": h[j] < 0 <= h[i], "macd_down": h[j] > 0 >= h[i],
+        "rsi_out": r[j] < 30 <= r[i], "rsi_in": r[j] >= 30 > r[i], "rsi_hot": r[j] <= 70 < r[i],
+        "hi7": k[i]["h"] > max(p["h"] for p in prev), "lo7": k[i]["l"] < min(p["l"] for p in prev),
+    }
+    keys = [s for s, v in on.items() if v]
+    if keys and vol_ratio(k, i) >= 1.3:
+        up = k[i]["c"] >= k[i]["o"]
+        keys += [s for s, (base, d, _) in COMBO.items() if on[base] and up == (d == "up")]
+    return keys
+
+
+def last_closed(k):
+    return len(k) - (2 if time.time() * 1000 - k[-1]["t"] < 4 * 3600 * 1000 else 1)
+
+
+def highlight(keys):
+    """Tin hieu noi bat: co khoi luong lon di kem, hoac tu 2 tin hieu cung huong o cung mot nen."""
+    combo = [s for s in keys if s in COMBO]
+    dirs = [SIG[s][0] for s in keys if s in SIG]
+    up, down = dirs.count("up"), dirs.count("down")
+    if not combo and max(up, down) < 2:
+        return None
+    kinds = {COMBO[s][1] for s in combo}
+    kind = "side" if up and down or len(kinds) > 1 else "up" if up else "down"
+    why = [COMBO[s][2] for s in combo]
+    why += [SIG[s][1] for s in keys if s in SIG and s not in {COMBO[z][0] for z in combo}]
+    return {"kind": kind, "why": why}
+
+
+def votes(x, i, d):
+    """Moi chi bao mot phieu, tinh tai nen 4H vua dong. Chi mo ta, khong phai khuyen nghi."""
+    c, a, b, e, h, r = x["c"][i], x["e20"][i], x["e50"][i], x["e200"][i], x["hist"][i], x["rsi"][i]
+    vr, bar = vol_ratio(x["k"], i), x["k"][i]
+    s50 = sma([z["c"] for z in d], 50)
+    ud = lambda t: "up" if t else "down"
+    f = lambda n: f"{n:.1f}".replace(".", ",")
+    return [
+        ["Giá so với EMA20", ud(c > a), "Giá trên EMA20" if c > a else "Giá dưới EMA20"],
+        ["EMA20 so với EMA50", ud(a > b), "EMA20 trên EMA50" if a > b else "EMA20 dưới EMA50"],
+        ["Giá so với EMA200", ud(c > e), "Giá trên EMA200" if c > e else "Giá dưới EMA200"],
+        ["MACD 4H", ud(h > 0), "Động lượng dương" if h > 0 else "Động lượng âm"],
+        ["RSI 4H", "up" if r > 55 else "down" if r < 45 else "side",
+         f"RSI {r:.0f}" + (", vùng quá bán" if r < 30 else ", vùng quá mua" if r > 70 else "")],
+        ["Khối lượng", ("up" if bar["c"] >= bar["o"] else "down") if vr >= 1.3 else "side",
+         f"{f(vr)} lần trung bình" + ("" if vr >= 1.3 else ", chưa đủ lớn")],
+        ["Khung ngày (MA50)", ud(c > s50), "Giá trên MA50 ngày" if c > s50 else "Giá dưới MA50 ngày"],
+    ]
+
+
+STAT_H = (6, 18, 42)  # so nen 4H tuong ung 1, 3, 7 ngay
+
+
+def history4(years=5):
+    """Nen 4H da dong trong `years` nam gan nhat, tai theo trang 1000 nen."""
+    now = int(time.time() * 1000)
+    start, step, rows = now - int(years * 365.25 * 864e5), 4 * 3600 * 1000, []
+    while start < now:
+        page = get(f"https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=1000&startTime={start}")
+        if not page:
+            break
+        rows += page
+        start = page[-1][0] + step
+    k = [{"t": r[0], "o": float(r[1]), "h": float(r[2]), "l": float(r[3]), "c": float(r[4]),
+          "v": float(r[5]), "q": float(r[7])} for r in rows]
+    return k[:last_closed(k) + 1]
+
+
+def stats_from(k):
+    """Sau moi tin hieu, gia 1/3/7 ngay sau thay doi the nao, so voi moi nen bat ky (base)."""
+    x, c = series4(k), [b["c"] for b in k]
+    first, last = 250, len(k) - 1 - max(STAT_H)  # bo doan EMA200 chua on dinh va doan chua du 7 ngay sau
+    hits, seen = {}, {}
+    for i in range(first, last + 1):
+        for s in events_at(x, i):
+            if i - seen.get(s, -99) >= 6:  # cung mot tin hieu trong 24 gio chi dem mot lan
+                hits.setdefault(s, []).append(i)
+                seen[s] = i
+
+    def cells(idx):
+        out = []
+        for n in STAT_H:
+            r = sorted((c[i + n] / c[i] - 1) * 100 for i in idx)
+            m = len(r) // 2
+            med = r[m] if len(r) % 2 else (r[m - 1] + r[m]) / 2
+            out.append([round(sum(v > 0 for v in r) / len(r) * 100, 1), round(med, 2)])
+        return out
+
+    names = {**{s: (v[0], v[1]) for s, v in SIG.items()}, **{s: (v[1], v[2]) for s, v in COMBO.items()}}
+    return {"from": k[first]["t"], "to": k[last]["t"], "n": last - first + 1,
+            "base": cells(range(first, last + 1)),
+            "rows": [{"key": s, "kind": names[s][0], "name": names[s][1], "n": len(hits[s]), "r": cells(hits[s])}
+                     for s in names if hits.get(s)]}
+
+
+def h4_block(k, price, d):
+    """Chi bao khung 4 gio + chuoi 60 nen gan nhat cho bieu do nho."""
+    x = series4(k)
+    c, e20, e50, e200, hist = x["c"], x["e20"], x["e50"], x["e200"], x["hist"]
+    keys = events_at(x, last_closed(k))
     hi, lo = swings(k[-150:])
     last42 = k[-42:]
     out = {
@@ -195,7 +311,10 @@ def h4_block(k, price):
         "closes": [[b["t"], round(b["c"])] for b in k[-60:]],
         "ema20_series": [round(x) for x in e20[-60:]],
         "ema50_series": [round(x) for x in e50[-60:]],
-        "signals": signals(k, c, e20, e50, hist),
+        "signals": [[SIG[s][0], SIG[s][2]] for s in keys if s in SIG],
+        "signal_keys": keys,
+        "highlight": highlight(keys),
+        "votes": votes(x, last_closed(k), d),
     }
     out["trend"] = list(trend4(out, price))
     return out
@@ -203,7 +322,7 @@ def h4_block(k, price):
 
 def snapshot():
     d = klines("1d", 400)
-    h4 = klines("4h", 200)
+    h4 = klines("4h", 1000)  # du dai de EMA200 on dinh
     closes = [b["c"] for b in d]
     price = h4[-1]["c"]
     t24 = get("https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT")
@@ -241,7 +360,7 @@ def snapshot():
     except Exception:
         vnd = None
 
-    h4info = h4_block(h4, price)
+    h4info = h4_block(h4, price, d)
     h4info["vol"] = volume_block(h4, d, float(t24["quoteVolume"]))
     s50, s200 = sma(closes, 50), sma(closes, 200)
     s50p, s200p = sma(closes[:-1], 50), sma(closes[:-1], 200)
@@ -308,6 +427,12 @@ def merge(entry_path):
            "signals": len(h.get("signals") or [])}
     pulse = [r for r in data.get("pulse", []) if r["time"][:13] != row["time"][:13]]
     data["pulse"] = (pulse + [row])[-42:]
+    # thong ke qua khu: tinh lai moi ngay mot lan; loi mang thi giu ban cu
+    if (data.get("stats") or {}).get("date") != sn["time"][:10]:
+        try:
+            data["stats"] = {**stats_from(history4()), "date": sn["time"][:10]}
+        except Exception as e:
+            print(f"Bo qua thong ke lan nay: {e}")
     data["updated"] = entry["snapshot"]["time"]
     os.makedirs(os.path.dirname(DATA), exist_ok=True)
     with open(DATA, "w", encoding="utf-8") as f:
