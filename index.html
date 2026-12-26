@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Bản tin</title>
-<meta name="claude:search" content="Bản tin Bitcoin tiếng Việt cập nhật sau mỗi nến 4 giờ, trình bày sáng và gọn như một tờ báo. Ba tab ngang: Tổng quan (giá, biểu đồ, chỉ số, kịch bản, vùng giá), 4 giờ (xu hướng, đồng thuận chỉ báo, khối lượng, thống kê tín hiệu quá khứ) và Tin tức (tin, nhận định). Giống một trang báo tài chính buổi sáng.">
+<meta name="claude:search" content="Bản tin Bitcoin tiếng Việt cập nhật sau mỗi nến 4 giờ, trình bày sáng và gọn như một tờ báo. Ba tab ngang: Tổng quan (giá, biểu đồ, chỉ số, kịch bản, vùng giá), 4 giờ (xu hướng, đồng thuận chỉ báo, khối lượng) và Tin tức (tin, nhận định). Giống một trang báo tài chính buổi sáng.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -117,14 +117,6 @@ details>div{padding-bottom:14px;font-size:15.5px}
 .votes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .votes b{color:var(--c);white-space:nowrap}
 .votes small{grid-column:1/-1;font-size:13.5px;color:var(--mute)}
-.hist{border-collapse:collapse;width:100%;border-top:1px solid var(--rule)}
-.hist th,.hist td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hist th:first-child,.hist td:first-child{text-align:left;white-space:normal;padding-left:0}
-.hist thead th{font-size:13.5px;color:var(--mute);font-weight:600}
-.hist small{display:block;font-size:13px;color:var(--mute);font-weight:400}
-.hist tr.base td{background:var(--soft);font-weight:600}
-.hist tr.new td:first-child{font-weight:700}
-.hist .far{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--btc);margin-left:6px;vertical-align:middle}
 .note{font-size:14px;color:var(--mute);margin:12px 0 0}
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
@@ -297,7 +289,7 @@ function bars(v){
 const VT={up:'Nghiêng tăng',down:'Nghiêng giảm',side:'Trung lập'};
 function hotBox(h){const x=h.highlight;if(!x)return'';
   const t={up:'Tín hiệu nổi bật, nghiêng tăng',down:'Tín hiệu nổi bật, nghiêng giảm',side:'Tín hiệu nổi bật, trái chiều nhau'}[x.kind];
-  return `<div class="hot" style="--c:${C[x.kind]}"><b>${t}</b><p>Cùng một nến 4H: ${esc(x.why.join(' · '))}.</p><p class="note" style="margin-top:4px">Nổi bật nghĩa là nhiều tín hiệu cùng lúc hoặc có khối lượng lớn, không có nghĩa là nên mua hay bán. Xem bảng quá khứ bên dưới.</p></div>`}
+  return `<div class="hot" style="--c:${C[x.kind]}"><b>${t}</b><p>Cùng một nến 4H: ${esc(x.why.join(' · '))}.</p><p class="note" style="margin-top:4px">Nổi bật nghĩa là nhiều tín hiệu cùng lúc hoặc có khối lượng lớn, không có nghĩa là nên mua hay bán.</p></div>`}
 function votesHtml(h){const V=h.votes;if(!V)return'';const n=k=>V.filter(v=>v[1]===k).length,u=n('up'),d=n('down'),m=n('side');
   return `<section id="dong-thuan"><div class="two"><div>
     <h2>Đồng thuận: <span class="up">${u} tăng</span>, <span class="down">${d} giảm</span>, ${m} trung lập</h2>
@@ -305,19 +297,6 @@ function votesHtml(h){const V=h.votes;if(!V)return'';const n=k=>V.filter(v=>v[1]
     <div class="vbar" aria-hidden="true">${['up','side','down'].flatMap(k=>V.filter(v=>v[1]===k)).map(v=>`<i style="--c:${v[1]==='side'?'#c9ccd4':C[v[1]]}"></i>`).join('')}</div>
     <p class="why">Bảng này mô tả thị trường đang nghiêng về đâu, không dự báo giá sẽ đi đâu. Các chỉ báo đều tính từ cùng một chuỗi giá nên hay nghiêng cùng nhau: ${V.length} phiếu không phải là ${V.length} bằng chứng độc lập.</p></div>
     <ul class="votes">${V.map(v=>`<li style="--c:${v[1]==='side'?'var(--mute)':C[v[1]]}"><span>${esc(v[0])}</span><b>${VT[v[1]]}</b><small>${esc(v[2])}</small></li>`).join('')}</ul></div></section>`}
-function statsHtml(h){const S=cur===0&&data.stats;if(!S||!S.rows)return'';
-  const now=h.signal_keys||[],my=t=>{const d=new Date(t);return `${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`};
-  const far=(r,i)=>Math.abs(r.r[i][0]-S.base[i][0])>200*Math.sqrt(.25/r.n);
-  const cell=(c,f)=>`<td><span class="${f?'far':''}">${Math.round(c[0])}%</span><small>${Math.abs(c[1])<.05?'0,0':(c[1]>0?'+':'')+num(c[1])}%</small></td>`;
-  const rows=[...S.rows].sort((a,b)=>now.includes(b.key)-now.includes(a.key)),nf=S.rows.reduce((a,r)=>a+[0,1,2].filter(i=>far(r,i)).length,0),tot=S.rows.length*3;
-  return `<section id="qua-khu"><h2>Tín hiệu trong quá khứ</h2>
-    <p class="kick">Nến 4H từ ${my(S.from)} đến ${my(S.to)}, sàn Binance</p>
-    <p class="why" style="margin:0 0 12px;max-width:70ch">Sau mỗi tín hiệu, giá cao hơn lúc đó trong bao nhiêu phần trăm số lần. Hãy so với dòng “Thời điểm bất kỳ”: chênh ít nghĩa là tín hiệu gần như không cho biết thêm gì. Ở đây chỉ ${nf}/${tot} ô lệch rõ (gạch chân), và ngay cả khi mọi tín hiệu đều vô dụng thì cũng có khoảng ${Math.round(tot*.05)} ô lệch như vậy do ngẫu nhiên.</p>
-    <div class="scroll"><table class="hist"><thead><tr><th>Tín hiệu</th><th>1 ngày</th><th>3 ngày</th><th>7 ngày</th></tr></thead><tbody>
-    <tr class="base"><td>Thời điểm bất kỳ<small>${S.n.toLocaleString('vi-VN')} nến</small></td>${S.base.map(c=>cell(c)).join('')}</tr>
-    ${rows.map(r=>`<tr class="${now.includes(r.key)?'new':''}"><td>${esc(r.name)}${now.includes(r.key)?' (vừa có)':''}<small>${r.n} lần${r.n<30?', quá ít để kết luận':''}</small></td>${r.r.map((c,i)=>cell(c,far(r,i))).join('')}</tr>`).join('')}
-    </tbody></table></div>
-    <p class="note">Số lớn: tỷ lệ số lần giá cao hơn. Số nhỏ: mức thay đổi ở giữa (trung vị). Khối lượng lớn là từ 1,3 lần trung bình 7 ngày. Cùng một tín hiệu trong 24 giờ chỉ đếm một lần. Chưa tính phí giao dịch. Quá khứ không bảo đảm tương lai.</p></section>`}
 function panel4h(b,s){
   const h=s.h4;if(!h)return '<div class="empty">Bản tin này chưa có dữ liệu khung 4 giờ.</div>';
   const p=s.price,v=h.vol,P=cur===0?(data.pulse||[]):[],prev=P.at(-2);
@@ -372,14 +351,13 @@ function panel4h(b,s){
         <p class="note">24 giờ qua: ${usdM(v.d24_usd)}, bằng ${num(v.d24_ratio)} lần trung bình một ngày tuần trước. Số liệu sàn Binance (BTC/USDT), đại diện cho thị trường, không phải tổng mọi sàn.</p>
       </div>
     </div></section>`}
-  o+=statsHtml(h);
   o+=`<section style="padding-top:0;border-top:0">
     <details><summary>Điều kiện cần theo dõi (4H)</summary><div><ul class="cond">${cond.map(([k,a,c])=>`<li style="--c:${C[k]}"><b>Nếu</b> ${esc(a)}, <b>thì</b> ${esc(c)}</li>`).join('')}</ul>
       <p class="note">Tạo tự động từ chỉ báo, không phải tín hiệu vào lệnh. Quanh tin lớn như Fed hay CPI, nến 4H có thể quét mạnh cả hai chiều.</p></div></details>
     <details><summary>Khối lượng giao dịch là gì, đọc thế nào?</summary><div>
       <p style="margin-top:0"><b>Khối lượng</b> là tổng số tiền được mua bán trong một nến 4 giờ. Mỗi giao dịch có một người mua và một người bán, nên khối lượng cho biết <b>có bao nhiêu người tham gia</b>; chiều nến (tăng hay giảm) mới cho biết bên nào thắng.</p>
       <p><b>Lớn hay nhỏ</b> so với trung bình 42 nến (7 ngày) trước đó: từ 2 lần là rất lớn, 1,3–2 lần là lớn, 0,8–1,3 lần là bình thường, 0,5–0,8 lần là nhỏ, dưới 0,5 lần là rất nhỏ.</p>
-      <p style="margin-bottom:0"><b>Đọc nhanh:</b> khối lượng lớn nghĩa là nhịp giá đó có nhiều người tham gia, nhỏ là ít người. Nhiều sách nói khối lượng lớn thì đáng tin hơn, nhưng bảng quá khứ ở trên không cho thấy điều đó rõ ràng. Khối lượng thường thấp vào sáng sớm giờ Việt Nam và cuối tuần, cao khi có tin lớn.</p></div></details>
+      <p style="margin-bottom:0"><b>Đọc nhanh:</b> khối lượng lớn nghĩa là nhịp giá đó có nhiều người tham gia, nhỏ là ít người. Khối lượng thường thấp vào sáng sớm giờ Việt Nam và cuối tuần, cao khi có tin lớn.</p></div></details>
     ${P.length>1?`<details><summary>Nhật ký các lần cập nhật</summary><div class="pl scroll"><table class="stack"><thead><tr><th>Lúc</th><th>Giá</th><th>Xu hướng 4H</th><th>RSI 4H</th><th>Khối lượng</th></tr></thead><tbody>
       ${(()=>{const rows=P.slice(-12).reverse();return rows.map((r,k)=>{const q=rows[k+1],c=q&&q.trend!==r.trend;return `<tr class="${c?'chg':''}"><td>${esc(r.time.slice(8,10)+'/'+r.time.slice(5,7)+' '+r.time.slice(11,16))}</td><td>${usd(r.price)}</td><td class="${r.kind}">${esc(r.trend)}${c?' (mới)':''}</td><td>${r.rsi}</td><td>${esc(r.vol_label)}${r.vol_ratio?' · '+num(r.vol_ratio)+'×':''}</td></tr>`}).join('')})()}
       </tbody></table></div></details>`:''}

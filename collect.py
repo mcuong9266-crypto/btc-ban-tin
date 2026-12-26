@@ -193,7 +193,7 @@ def vol_ratio(k, i):
 
 
 def events_at(x, i):
-    """Tin hieu o nen i, chi dung du lieu toi nen i. Dung chung cho hien tai va thong ke qua khu."""
+    """Tin hieu o nen i, chi dung du lieu toi nen i."""
     k, c, a, b, h, r, j = x["k"], x["c"], x["e20"], x["e50"], x["hist"], x["rsi"], i - 1
     prev = k[i - 42:i]
     on = {
@@ -246,51 +246,6 @@ def votes(x, i, d):
          f"{f(vr)} lần trung bình" + ("" if vr >= 1.3 else ", chưa đủ lớn")],
         ["Khung ngày (MA50)", ud(c > s50), "Giá trên MA50 ngày" if c > s50 else "Giá dưới MA50 ngày"],
     ]
-
-
-STAT_H = (6, 18, 42)  # so nen 4H tuong ung 1, 3, 7 ngay
-
-
-def history4(years=5):
-    """Nen 4H da dong trong `years` nam gan nhat, tai theo trang 1000 nen."""
-    now = int(time.time() * 1000)
-    start, step, rows = now - int(years * 365.25 * 864e5), 4 * 3600 * 1000, []
-    while start < now:
-        page = get(f"https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=1000&startTime={start}")
-        if not page:
-            break
-        rows += page
-        start = page[-1][0] + step
-    k = [{"t": r[0], "o": float(r[1]), "h": float(r[2]), "l": float(r[3]), "c": float(r[4]),
-          "v": float(r[5]), "q": float(r[7])} for r in rows]
-    return k[:last_closed(k) + 1]
-
-
-def stats_from(k):
-    """Sau moi tin hieu, gia 1/3/7 ngay sau thay doi the nao, so voi moi nen bat ky (base)."""
-    x, c = series4(k), [b["c"] for b in k]
-    first, last = 250, len(k) - 1 - max(STAT_H)  # bo doan EMA200 chua on dinh va doan chua du 7 ngay sau
-    hits, seen = {}, {}
-    for i in range(first, last + 1):
-        for s in events_at(x, i):
-            if i - seen.get(s, -99) >= 6:  # cung mot tin hieu trong 24 gio chi dem mot lan
-                hits.setdefault(s, []).append(i)
-                seen[s] = i
-
-    def cells(idx):
-        out = []
-        for n in STAT_H:
-            r = sorted((c[i + n] / c[i] - 1) * 100 for i in idx)
-            m = len(r) // 2
-            med = r[m] if len(r) % 2 else (r[m - 1] + r[m]) / 2
-            out.append([round(sum(v > 0 for v in r) / len(r) * 100, 1), round(med, 2)])
-        return out
-
-    names = {**{s: (v[0], v[1]) for s, v in SIG.items()}, **{s: (v[1], v[2]) for s, v in COMBO.items()}}
-    return {"from": k[first]["t"], "to": k[last]["t"], "n": last - first + 1,
-            "base": cells(range(first, last + 1)),
-            "rows": [{"key": s, "kind": names[s][0], "name": names[s][1], "n": len(hits[s]), "r": cells(hits[s])}
-                     for s in names if hits.get(s)]}
 
 
 def h4_block(k, price, d):
@@ -427,12 +382,7 @@ def merge(entry_path):
            "signals": len(h.get("signals") or [])}
     pulse = [r for r in data.get("pulse", []) if r["time"][:13] != row["time"][:13]]
     data["pulse"] = (pulse + [row])[-42:]
-    # thong ke qua khu: tinh lai moi ngay mot lan; loi mang thi giu ban cu
-    if (data.get("stats") or {}).get("date") != sn["time"][:10]:
-        try:
-            data["stats"] = {**stats_from(history4()), "date": sn["time"][:10]}
-        except Exception as e:
-            print(f"Bo qua thong ke lan nay: {e}")
+    data.pop("stats", None)  # phan thong ke qua khu da bo
     data["updated"] = entry["snapshot"]["time"]
     os.makedirs(os.path.dirname(DATA), exist_ok=True)
     with open(DATA, "w", encoding="utf-8") as f:
