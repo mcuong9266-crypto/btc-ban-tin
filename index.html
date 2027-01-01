@@ -117,6 +117,24 @@ details>div{padding-bottom:14px;font-size:15.5px}
 .votes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .votes b{color:var(--c);white-space:nowrap}
 .votes small{grid-column:1/-1;font-size:13.5px;color:var(--mute)}
+.ls-alert{border:2px solid var(--c);border-left-width:6px;background:var(--soft);padding:12px 15px;margin:0 0 18px}
+.ls-alert .ls-hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ls-alert b{font-family:var(--serif);font-size:20px;color:var(--c);line-height:1.25}
+.ls-alert p{margin:5px 0 0;font-size:15.5px}
+.ls-alert button{margin-top:8px;font:600 14px var(--sans);min-height:36px;padding:0 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.ls-row{margin:0 0 12px}
+.ls-row .ls-lb{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;margin-bottom:4px;flex-wrap:wrap}
+.ls-bar{display:flex;height:10px;overflow:hidden;border-radius:2px;background:var(--line)}
+.ls-bar i.l{background:var(--up)}.ls-bar i.s{background:var(--down)}
+.sigs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.sigs li{padding:11px 0;border-bottom:1px solid var(--line)}
+.sigs .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sigs .sn{font-weight:700;font-size:15.5px}
+.sigs .sb{font-size:13px;font-weight:700;padding:1px 9px;border-radius:12px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+.sigs .sm{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 5px;font-size:12.5px;color:var(--mute)}
+.sigs .sm span{border:1px solid var(--line);border-radius:10px;padding:0 8px;background:#fff}
+.sigs .sm span.z{color:var(--ink);font-weight:600;background:var(--soft)}
+.sigs p{margin:0;font-size:15px;line-height:1.5}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--btc);margin-left:6px;vertical-align:middle}
 .note{font-size:14px;color:var(--mute);margin:12px 0 0}
 .empty{padding:60px 0;text-align:center;color:var(--mute)}
@@ -146,7 +164,7 @@ details>div{padding-bottom:14px;font-size:15.5px}
   <div id="p-tong" role="tabpanel" aria-labelledby="t-tong"><div class="empty">Đang tải bản tin…</div></div>
   <div id="p-4h" role="tabpanel" aria-labelledby="t-4h" hidden></div>
   <div id="p-tin" role="tabpanel" aria-labelledby="t-tin" hidden></div>
-  <p class="note" style="margin-bottom:28px"><b>Lưu ý:</b> Thông tin tham khảo, không phải lời khuyên đầu tư hay lệnh mua/bán. Bitcoin biến động rất mạnh, có thể mất phần lớn số tiền trong thời gian ngắn. Quyết định và rủi ro là của anh/chị.</p>
+  <p class="note" style="margin-bottom:28px"><b>Lưu ý:</b> Tổng hợp dữ liệu thị trường, phái sinh Binance, các nhóm Telegram và nguồn chuyên gia để theo dõi nhanh mỗi 4 giờ. Bitcoin biến động rất mạnh — quyết định vào lệnh và quản trị rủi ro là của bạn.</p>
 </main>
 
 <script>
@@ -230,12 +248,31 @@ function levels(s){
   L.sort((a,b)=>b.p-a.p);return L;
 }
 
+function consensusMeta(b){
+  const c=b.consensus;if(!c||!(c.items||[]).length)return null;
+  const items=c.items,L=items.filter(x=>x.side==='Long').length,S=items.filter(x=>x.side==='Short').length,N=items.length-L-S;
+  const dir=c.direction||(L>S?'Long':S>L?'Short':'Trung lập');
+  const cnt=dir==='Long'?L:dir==='Short'?S:Math.max(L,S);
+  const alert=Boolean(c.alert||Math.max(L,S)>=3);
+  return {c,items,L,S,N,dir,cnt,alert};
+}
+function lsAlertBox(b,compact){
+  const m=consensusMeta(b);if(!m||!m.alert)return '';
+  const k=m.dir==='Long'?'up':m.dir==='Short'?'down':'side';
+  const tag=m.dir==='Long'?'ĐỒNG THUẬN LONG':m.dir==='Short'?'ĐỒNG THUẬN SHORT':'CẢNH BÁO ĐỒNG THUẬN';
+  return `<div class="ls-alert" style="--c:${C[k]}">
+    <div class="ls-hd"><b>${m.dir==='Long'?'▲':'▼'} ${tag} (${m.cnt} nguồn đồng điệu)</b><span class="kick" style="margin:0">${esc(m.c.window||'12 giờ qua')} · ${m.L} Long · ${m.S} Short · ${m.N} trung lập</span></div>
+    ${m.c.summary?`<p>${esc(m.c.summary)}</p>`:''}
+    ${compact?'<button type="button" data-go="tin-hieu-ls">Xem chi tiết từng nhóm &amp; phái sinh →</button>':''}
+  </div>`;
+}
 function panelTong(b,s){
   const i=s.ind,ch=s.change,f=s.fear,dv=s.deriv,[tT,tK,tX]=trendD(s),macdUp=i.macd_hist>=0;
   const L=levels(s),idx=L.findIndex(x=>x.p<s.price);
   const rows=[...L.slice(0,idx<0?L.length:idx),{p:s.price,l:'Giá hiện tại',t:'now'},...(idx<0?[]:L.slice(idx))];
   const st=(k,v,p,c)=>`<div><div class="k">${k}</div><div class="v"${c?` style="color:${c}"`:''}>${v}</div><p>${p}</p></div>`;
-  return `<section><div class="lead">
+  const tp=dv?.top_pos;
+  return `<section>${lsAlertBox(b,true)}<div class="lead">
     <div>
       <h2 class="headline">${esc(b.headline)}</h2>
       <p class="sum">${esc(b.summary)}</p>
@@ -253,7 +290,7 @@ function panelTong(b,s){
     :''}
     ${st('RSI ngày',i.rsi_d.toFixed(0),i.rsi_d<30?'Quá bán: hay có nhịp hồi, nhưng có thể giảm tiếp':i.rsi_d>70?'Quá mua: dễ có nhịp điều chỉnh':'Trung tính')}
     ${st('Biên độ ngày',`± ${usd(i.atr)}`,`Khoảng ${num(i.atr_pct)}%/ngày · 24 giờ: ${usd(s.range24.low)}–${usd(s.range24.high)}`)}
-    ${st('Động lượng MACD',macdUp?'Nghiêng tăng':'Nghiêng giảm',macdUp===(i.macd_hist_prev>=0)?(Math.abs(i.macd_hist)>Math.abs(i.macd_hist_prev)?'Đà đang mạnh lên':'Đà đang yếu dần'):'Vừa đổi chiều',macdUp?C.up:C.down)}
+    ${tp?st('Top Trader Binance',`Long ${num(tp.long_pct)}%`,`Tỷ lệ ${num(tp.ratio,2)}× · Short ${num(tp.short_pct)}%`,tp.long_pct>=55?C.up:tp.short_pct>=55?C.down:''):''}
     ${dv?st('Funding rate',num(dv.funding_pct,4)+'%',dv.funding_pct>0.03?'Phe đặt cược tăng quá đông':dv.funding_pct<0?'Phe đặt cược giảm đông':'Đòn bẩy bình thường'):''}
   </div></section>
   <section><div class="two">
@@ -297,6 +334,57 @@ function votesHtml(h){const V=h.votes;if(!V)return'';const n=k=>V.filter(v=>v[1]
     <div class="vbar" aria-hidden="true">${['up','side','down'].flatMap(k=>V.filter(v=>v[1]===k)).map(v=>`<i style="--c:${v[1]==='side'?'#c9ccd4':C[v[1]]}"></i>`).join('')}</div>
     <p class="why">Bảng này mô tả thị trường đang nghiêng về đâu, không dự báo giá sẽ đi đâu. Các chỉ báo đều tính từ cùng một chuỗi giá nên hay nghiêng cùng nhau: ${V.length} phiếu không phải là ${V.length} bằng chứng độc lập.</p></div>
     <ul class="votes">${V.map(v=>`<li style="--c:${v[1]==='side'?'var(--mute)':C[v[1]]}"><span>${esc(v[0])}</span><b>${VT[v[1]]}</b><small>${esc(v[2])}</small></li>`).join('')}</ul></div></section>`}
+function derivHtml(dv){
+  if(!dv||(!dv.top_pos&&!dv.global_acc&&!dv.taker))return '';
+  const row=(label,obj,extra='')=>{
+    if(!obj)return '';
+    return `<div class="ls-row"><div class="ls-lb"><span><b>${esc(label)}</b>${extra?` <span style="color:var(--mute);font-size:13px">${esc(extra)}</span>`:''}</span><span><b class="up">Long ${num(obj.long_pct)}%</b> · <b class="down">Short ${num(obj.short_pct)}%</b></span></div>
+      <div class="ls-bar" role="img" aria-label="${esc(label)}: Long ${num(obj.long_pct)}%, Short ${num(obj.short_pct)}%"><i class="l" style="width:${obj.long_pct}%"></i><i class="s" style="width:${obj.short_pct}%"></i></div></div>`;
+  };
+  const tp=dv.top_pos,ga=dv.global_acc,tk=dv.taker;
+  const tpDelta=tp&&tp.prev_long_pct!=null?tp.long_pct-tp.prev_long_pct:null;
+  let note='Dữ liệu hợp đồng vĩnh cửu BTC/USDT trên Binance (khung 4 giờ).';
+  if(tp&&ga&&tp.long_pct>=65&&ga.long_pct>=65)note='Cả Top Trader và nhỏ lẻ đều nghiêng Long rất đông (>65%): thuận xu hướng hồi nhưng dễ có cú rũ thanh khoản nếu giá mất hỗ trợ gần.';
+  else if(tp&&ga&&tp.short_pct>=60&&ga.short_pct>=60)note='Cả Top Trader và nhỏ lẻ đều nghiêng Short đông (>60%): cẩn thận rủi ro Short Squeeze nếu giá bật mạnh qua kháng cự.';
+  else if(dv.funding_pct<0)note='Funding rate đang âm: phe Short trả phí cho phe Long, thị trường nghiêng phòng thủ/bán khống.';
+  const st=(k,val,sub,c)=>`<div><div class="k">${k}</div><div class="v"${c?` style="color:${c}"`:''}>${val}</div><p>${sub}</p></div>`;
+  return `<section id="phai-sinh"><div class="two">
+    <div>
+      <h2>Phái sinh Binance Futures</h2>
+      <p class="kick">Tỷ lệ vị thế Long / Short (khung 4H) · cập nhật trực tiếp từ Binance</p>
+      ${row('Top Trader (vị thế — top 20% vốn lớn)',tp,tp?`(${num(tp.ratio,2)}×${tpDelta!=null?', 4H: '+(tpDelta>=0?'+':'')+num(tpDelta)+'đ%':''})`:'')}
+      ${row('Top Trader (tài khoản)',dv.top_acc,dv.top_acc?`(${num(dv.top_acc.ratio,2)}×)`:'')}
+      ${row('Toàn thị trường (tài khoản nhỏ lẻ)',ga,ga?`(${num(ga.ratio,2)}×)`:'')}
+      <p class="note">${esc(note)}</p>
+    </div>
+    <div class="stats" style="margin-top:0">
+      ${dv.open_interest_usd?st('Open Interest',usdM(dv.open_interest_usd),`${Math.round(dv.open_interest_btc||0).toLocaleString('vi-VN')} BTC`+(dv.oi_chg_4h_pct!=null?` · 4H ${pct(dv.oi_chg_4h_pct)}`:'')+(dv.oi_chg_24h_pct!=null?` · 24H ${pct(dv.oi_chg_24h_pct)}`:'')):''}
+      ${st('Funding rate',num(dv.funding_pct,4)+'%',dv.funding_pct>0.03?'Long trả phí cao':dv.funding_pct<0?'Short đang trả phí cho Long':'Mức cân bằng',dv.funding_pct>0.03?C.down:dv.funding_pct<0?C.up:'')}
+      ${tk?st('Mua / Bán chủ động',num(tk.ratio,2)+'×',`Mua ${Math.round(tk.buy_vol).toLocaleString('vi-VN')} · Bán ${Math.round(tk.sell_vol).toLocaleString('vi-VN')} BTC`,tk.ratio>=1.05?C.up:tk.ratio<=0.95?C.down:''):''}
+    </div>
+  </div></section>`;
+}
+function consensusHtml(b){
+  const m=consensusMeta(b);if(!m)return '';
+  const {c,items,L,S,N}=m;
+  const sideCol=x=>x==='Long'?'var(--up)':x==='Short'?'var(--down)':'var(--mute)';
+  const order={Long:0,Short:1,'Trung lập':2};
+  const sorted=[...items].sort((a,b)=>(order[a.side]??3)-(order[b.side]??3));
+  return `<section id="tin-hieu-ls"><div class="two">
+    <div>
+      <h2>Đồng thuận Long / Short: <span class="up">${L} Long</span> · <span class="down">${S} Short</span>${N?` · ${N} trung lập`:''}</h2>
+      <p class="kick">Telegram · Tổ chức on-chain · Chuyên gia (${esc(c.window||'12 giờ qua')}) · Cảnh báo khi ≥ 3 nguồn cùng chiều</p>
+      <div class="vbar" aria-hidden="true">${sorted.map(x=>`<i style="--c:${x.side==='Long'?C.up:x.side==='Short'?C.down:'#c9ccd4'}"></i>`).join('')}</div>
+      ${c.summary?`<p class="why">${esc(c.summary)}</p>`:''}
+      <p class="note">Tách rõ <b>Kèo ngắn hạn</b> với <b>Nhận định xu hướng / On-chain</b> để tránh nhầm lẫn khung thời gian. Luôn đối chiếu thêm bảng Phái sinh Binance bên dưới trước khi hành động.</p>
+    </div>
+    <ul class="sigs">${items.map(x=>`<li>
+      <div class="sh"><span class="sn">${esc(x.source)}</span><span class="sb" style="--c:${sideCol(x.side)}">${esc(x.side)}</span></div>
+      <div class="sm">${x.tier?`<span>${esc(x.tier)}</span>`:''}${x.kind?`<span>${esc(x.kind)}</span>`:''}${x.zone?`<span class="z">Vùng: ${esc(x.zone)}</span>`:''}${x.time?`<span>${esc(x.time)}</span>`:''}</div>
+      <p>${esc(x.note)}</p>
+    </li>`).join('')}</ul>
+  </div></section>`;
+}
 function panel4h(b,s){
   const h=s.h4;if(!h)return '<div class="empty">Bản tin này chưa có dữ liệu khung 4 giờ.</div>';
   const p=s.price,v=h.vol,P=cur===0?(data.pulse||[]):[],prev=P.at(-2);
@@ -310,7 +398,7 @@ function panel4h(b,s){
   cond.push(['down',`Nến 4H đóng dưới ${usd(sL)}`,'cấu trúc giảm tiếp diễn, các kịch bản hồi mất hiệu lực.']);
   const ema=(n,x)=>`<span class="pill">${p>=x?'Trên':'Dưới'} ${n} ${usd(x)}</span>`;
   const st=(k,val,sub,c)=>`<div><div class="k">${k}</div><div class="v"${c?` style="color:${c}"`:''}>${val}</div><p>${sub}</p></div>`;
-  let o=`<section>${hotBox(h)}<div class="lead">
+  let o=`<section>${lsAlertBox(b,false)}${hotBox(h)}<div class="lead">
     <div>
       <div class="kick" style="margin:0">Xu hướng 4 giờ · lúc ${esc((s.time||'').slice(11,16))}</div>
       <div class="trend" style="--c:${C[tk]}">${tt}</div>
@@ -334,6 +422,8 @@ function panel4h(b,s){
     ${st('Kháng cự gần',r0?usd(r0):'—',r0?pct((r0/p-1)*100):'',C.down)}
     ${st('Hỗ trợ gần',s0?usd(s0):'—',s0?pct((s0/p-1)*100):'',C.up)}
   </div></section>`;
+  o+=consensusHtml(b);
+  o+=derivHtml(s.deriv);
   o+=votesHtml(h);
   if(v){const x=num(v.ratio),pos=Math.min(100,v.ratio/2.5*100);
     o+=`<section><div class="two">
@@ -388,7 +478,9 @@ function render(){
   $('#p-tong').innerHTML=panelTong(b,s);
   $('#p-4h').innerHTML=panel4h(b,s);
   $('#p-tin').innerHTML=panelTin(b);
-  $('#t-4h').innerHTML='4 giờ'+(cur===0&&s.h4?.highlight?'<span class="dot" role="img" aria-label="có tín hiệu nổi bật"></span>':'');
+  const cm=consensusMeta(b);
+  $('#t-4h').innerHTML='4 giờ'+(cur===0&&(s.h4?.highlight||cm?.alert)?'<span class="dot" role="img" aria-label="có tín hiệu nổi bật"></span>':'');
+  document.querySelectorAll('[data-go]').forEach(btn=>{btn.onclick=()=>{showTab('4h');setTimeout(()=>$('#'+btn.dataset.go)?.scrollIntoView({behavior:'smooth'}),40)}});
   const dm=d=>`${d.getUTCDate()}/${d.getUTCMonth()+1}`;
   if(s.closes)chart({id:'chart',pts:s.closes,series:[[s.sma200_series,'#9aa0ab','2 4'],[s.sma50_series,'var(--blue)','']],
     zones:[...(s.resistance||[]).slice(0,1).map(p=>[p,'down','KC']),...(s.support||[]).slice(0,1).map(p=>[p,'up','HT'])],zh:0,

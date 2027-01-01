@@ -306,8 +306,72 @@ def snapshot():
     try:
         prem = get("https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT")
         oi = get("https://fapi.binance.com/fapi/v1/openInterest?symbol=BTCUSDT")
-        deriv = {"funding_pct": float(prem["lastFundingRate"]) * 100,
-                 "open_interest_btc": float(oi["openInterest"])}
+        oi_btc = float(oi["openInterest"])
+        deriv = {
+            "funding_pct": float(prem["lastFundingRate"]) * 100,
+            "open_interest_btc": oi_btc,
+            "open_interest_usd": round(oi_btc * price),
+        }
+        try:
+            oih = get("https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=4h&limit=7")
+            if oih:
+                cur_oi = float(oih[-1]["sumOpenInterest"])
+                deriv["open_interest_usd"] = round(float(oih[-1]["sumOpenInterestValue"]))
+                if len(oih) >= 2:
+                    p4 = float(oih[-2]["sumOpenInterest"])
+                    if p4:
+                        deriv["oi_chg_4h_pct"] = round((cur_oi / p4 - 1) * 100, 2)
+                if len(oih) >= 7:
+                    p24 = float(oih[0]["sumOpenInterest"])
+                    if p24:
+                        deriv["oi_chg_24h_pct"] = round((cur_oi / p24 - 1) * 100, 2)
+        except Exception:
+            pass
+        try:
+            tp = get("https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=BTCUSDT&period=4h&limit=2")
+            if tp:
+                last = tp[-1]
+                deriv["top_pos"] = {
+                    "long_pct": round(float(last["longAccount"]) * 100, 2),
+                    "short_pct": round(float(last["shortAccount"]) * 100, 2),
+                    "ratio": round(float(last["longShortRatio"]), 2),
+                    "prev_long_pct": round(float(tp[-2]["longAccount"]) * 100, 2) if len(tp) >= 2 else None,
+                }
+        except Exception:
+            pass
+        try:
+            ta = get("https://fapi.binance.com/futures/data/topLongShortAccountRatio?symbol=BTCUSDT&period=4h&limit=2")
+            if ta:
+                last = ta[-1]
+                deriv["top_acc"] = {
+                    "long_pct": round(float(last["longAccount"]) * 100, 2),
+                    "short_pct": round(float(last["shortAccount"]) * 100, 2),
+                    "ratio": round(float(last["longShortRatio"]), 2),
+                }
+        except Exception:
+            pass
+        try:
+            ga = get("https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=4h&limit=2")
+            if ga:
+                last = ga[-1]
+                deriv["global_acc"] = {
+                    "long_pct": round(float(last["longAccount"]) * 100, 2),
+                    "short_pct": round(float(last["shortAccount"]) * 100, 2),
+                    "ratio": round(float(last["longShortRatio"]), 2),
+                }
+        except Exception:
+            pass
+        try:
+            tk = get("https://fapi.binance.com/futures/data/takerlongshortRatio?symbol=BTCUSDT&period=4h&limit=2")
+            if tk:
+                last = tk[-1]
+                deriv["taker"] = {
+                    "ratio": round(float(last["buySellRatio"]), 2),
+                    "buy_vol": round(float(last["buyVol"]), 1),
+                    "sell_vol": round(float(last["sellVol"]), 1),
+                }
+        except Exception:
+            pass
     except Exception:
         deriv = None
     try:
