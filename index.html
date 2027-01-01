@@ -10,145 +10,145 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Bản tin</title>
-<meta name="claude:search" content="Bản tin Bitcoin tiếng Việt cập nhật sau mỗi nến 4 giờ, trình bày sáng và gọn như một tờ báo. Ba tab ngang: Tổng quan (giá, biểu đồ, chỉ số, kịch bản, vùng giá), 4 giờ (xu hướng, đồng thuận chỉ báo, khối lượng) và Tin tức (tin, nhận định). Giống một trang báo tài chính buổi sáng.">
+<title>Bản tin Bitcoin</title>
+<meta name="claude:search" content="Bản tin Bitcoin tiếng Việt tối giản cập nhật sau mỗi nến 4 giờ. Hai tab ngang: Tổng quan (giá, cảnh báo đồng thuận Long/Short, biểu đồ 4H/120 ngày, phái sinh Binance Futures, kịch bản, vùng giá) và Thông tin (tin tức, nhận định).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Kiểu báo sáng: nền trắng, chữ mực, tiêu đề Literata, đỏ son cho giảm, xanh lá đậm cho tăng, xanh phổ cho đường phụ. Chia 3 tab ngang. */
 :root{color-scheme:light;--bg:#fff;--ink:#10131a;--mute:#5b6070;--line:#e3e3e0;--rule:#10131a;--soft:#f5f5f2;
 --down:#c1121f;--up:#13794a;--blue:#0b4f8a;--btc:#e8820c;--serif:"Literata",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:110px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip}
+html{scroll-padding-top:105px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--sans);overflow-x:clip}
 a{color:var(--blue)}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--serif);line-height:1.1;margin:0;text-wrap:balance;font-weight:700}
-h2{font-size:clamp(24px,3vw,30px);margin:0 0 4px}
-h3{font-size:19px;font-weight:600;margin:0 0 10px}
-.kick{font-size:13.5px;font-weight:600;color:var(--mute);margin:0 0 14px}
-.mast{padding-top:18px;text-align:center;border-bottom:1px solid var(--line)}
-.mast h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.01em}
-.mast .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:3px double var(--rule);margin-top:10px;padding:7px 0;font-size:13.5px;color:var(--mute)}
-.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px;margin:0 auto}
-.tabs button{font:600 16px var(--sans);min-height:50px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);cursor:pointer;padding:0 6px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(4.5vw,14px,env(safe-area-inset-left,0px));padding-right:max(4.5vw,14px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(21px,2.8vw,27px);margin:0 0 3px}
+h3{font-size:17.5px;font-weight:600;margin:0 0 6px}
+.kick{font-size:13px;font-weight:500;color:var(--mute);margin:0 0 10px}
+.sec-tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.mast{padding-top:12px;text-align:center}
+.mast h1{font-size:clamp(26px,5vw,40px);letter-spacing:-.01em}
+.mast .meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;border-top:2px solid var(--rule);margin-top:8px;padding:6px 0;font-size:13px;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;margin:0 auto}
+.tabs button{font:600 15.5px var(--sans);min-height:46px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);cursor:pointer;padding:0 6px}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
-.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0;border-top:1px solid var(--line)}
-.days button{flex:none;font:500 14px var(--sans);min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px 0;border-top:1px solid var(--line)}
+.days button{flex:none;font:500 13.5px var(--sans);min-height:32px;padding:0 11px;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .days button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-section{padding-block:clamp(20px,3vw,36px)}
+section{padding-block:clamp(16px,2.5vw,26px)}
 section+section{border-top:1px solid var(--line)}
-.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:start}
-.headline{font-family:var(--serif);font-size:clamp(28px,4vw,42px);line-height:1.12;font-weight:700;margin:0 0 12px;text-wrap:balance}
-.sum{margin:0 0 16px;font-size:17px}
-.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:12px}
-.price b{font-family:var(--serif);font-size:clamp(36px,6vw,48px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.price span{color:var(--mute);font-size:14.5px}
-.chg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-weight:600;font-size:15px}
+.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.8vw,34px);align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,2.8vw,34px);align-items:start}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font-family:var(--serif);font-size:clamp(34px,6vw,44px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price span{color:var(--mute);font-size:14px}
+.chg{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 12px;font-weight:600;font-size:14px}
 .up{color:var(--up)}.down{color:var(--down)}
-.fig{position:relative;min-height:290px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig.md{min-height:320px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
-.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;transform:translate(-50%,-125%)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--line);margin-top:22px}
-.stats>div{padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
-.stats>div+div{padding-left:14px;border-left:1px solid var(--line)}
-.stats .k{font-size:13.5px;color:var(--mute);font-weight:500}
-.stats .v{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.25;white-space:nowrap}
-.stats p{margin:2px 0 0;font-size:14px;color:var(--mute);line-height:1.45}
-.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:start}
-.sc{border-top:1px solid var(--line);padding:12px 0}
+.headline{font-family:var(--serif);font-size:clamp(21px,3vw,28px);line-height:1.2;font-weight:700;margin:0 0 10px;text-wrap:balance}
+.newbox{border-left:3px solid var(--ink);padding:2px 0 2px 12px;margin:10px 0 0;font-size:14.5px}
+.newbox p{margin:0}
+.chart-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft)}
+.seg button{font:600 12.5px var(--sans);padding:5px 11px;border:0;background:none;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.fig{position:relative;min-height:245px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:5px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;transform:translate(-50%,-125%)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--line);margin-top:16px}
+.stats>div{padding:10px 10px 10px 0}
+.stats>div+div{padding-left:12px;border-left:1px solid var(--line)}
+.stats .k{font-size:12.5px;color:var(--mute);font-weight:500}
+.stats .v{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.2;white-space:nowrap;margin-top:1px}
+.stats p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.35}
+.ls-alert{border:2px solid var(--c);border-left-width:5px;background:var(--soft);padding:10px 13px;margin:0 0 14px}
+.ls-alert .ls-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ls-alert b{font-family:var(--serif);font-size:18px;color:var(--c);line-height:1.2}
+.ls-alert p{margin:4px 0 0;font-size:14.5px;line-height:1.45}
+.ls-alert button{margin-top:7px;font:600 13px var(--sans);min-height:32px;padding:0 10px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.hot{border:1.5px solid var(--c);padding:9px 12px;margin:0 0 12px;font-size:14.5px}
+.hot b{color:var(--c)}
+.vbar{display:flex;gap:3px;height:9px;margin:8px 0 8px}
+.vbar i{flex:1;background:var(--c)}
+.sigs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.sigs li{padding:9px 0;border-bottom:1px solid var(--line)}
+.sigs .sh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sigs .sn{font-weight:700;font-size:14.5px}
+.sigs .sb{font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+.sigs .sm{font-size:12.5px;color:var(--mute);margin:2px 0 3px}
+.sigs .sm b{color:var(--ink);font-weight:600}
+.sigs p{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
+.ls-row{margin:0 0 10px}
+.ls-row .ls-lb{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin-bottom:3px;flex-wrap:wrap}
+.ls-bar{display:flex;height:9px;overflow:hidden;border-radius:2px;background:var(--line)}
+.ls-bar i.l{background:var(--up)}.ls-bar i.s{background:var(--down)}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.dgrid .k{font-size:12px;color:var(--mute)}
+.dgrid .v{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.2}
+.dgrid small{display:block;font-size:12px;color:var(--mute)}
+.sc{border-top:1px solid var(--line);padding:9px 0}
 .sc:first-of-type{border-top:0;padding-top:0}
-.sc h3{display:flex;gap:8px;align-items:baseline;margin:0 0 4px;color:var(--c)}
-.sc p{margin:0;font-size:15.5px}.sc b{font-weight:600}
-ul.plain{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px}
-.ev{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px}
-.ev dt{font-weight:700;white-space:nowrap}.ev dd{margin:0}
+.sc h3{font-size:16.5px;color:var(--c);margin:0 0 3px}
+.sc p{margin:0;font-size:14.5px;line-height:1.45}
 .ladder{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.ladder li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
+.ladder li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:baseline}
 .ladder .lv{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--c)}
-.ladder small{color:var(--mute);font-size:13.5px;margin-left:8px}
-.ladder .ds{color:var(--mute);font-size:13.5px;white-space:nowrap}
-.ladder li.now{background:var(--ink);color:#fff;padding-inline:10px}
+.ladder small{color:var(--mute);font-size:12.5px;margin-left:6px}
+.ladder .ds{color:var(--mute);font-size:12.5px;white-space:nowrap}
+.ladder li.now{background:var(--ink);color:#fff;padding-inline:8px}
 .ladder li.now .lv,.ladder li.now small,.ladder li.now .ds{color:#fff}
-.trend{font-family:var(--serif);font-size:clamp(30px,4.5vw,40px);font-weight:700;line-height:1.1;color:var(--c);margin:2px 0 6px}
-.pill{display:inline-block;font-size:13.5px;font-weight:600;border:1px solid var(--line);border-radius:14px;padding:1px 10px;margin:0 6px 6px 0;white-space:nowrap}
-.pill.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
-.newbox{border-left:3px solid var(--ink);padding:2px 0 2px 14px;margin:16px 0}
-.newbox .lab{font-size:13.5px;font-weight:700}
-.newbox p{margin:4px 0 0}
-.sig{margin:8px 0 0;padding-left:20px;font-size:15px}
-.sig li{color:var(--c)}
-.meter{position:relative;height:8px;margin:12px 0 4px;background:linear-gradient(90deg,#c9ccd4 0 25%,#dfe1e6 25% 40%,#eceae4 40% 65%,#f2c79a 65% 100%)}
-.meter b{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
-.scale{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
-.bars{display:block;width:100%;height:130px}
-.why{margin:10px 0 0;font-size:15.5px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:1px 8px;margin:0 5px 5px 0;white-space:nowrap}
+.votes{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.votes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.votes b{color:var(--c);white-space:nowrap}
+.votes small{grid-column:1/-1;font-size:12.5px;color:var(--mute)}
+.bars{display:block;width:100%;height:110px}
+ul.plain{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14.5px}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:14.5px}
+.ev dt{font-weight:700;white-space:nowrap}.ev dd{margin:0}
 details{border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;min-height:46px;display:flex;align-items:center}
-details>div{padding-bottom:14px;font-size:15.5px}
-.cond{margin:0;padding-left:20px;display:grid;gap:8px}
-.cond b{color:var(--c)}
+summary{cursor:pointer;font-weight:600;font-size:14.5px;min-height:44px;display:flex;align-items:center}
+details>div{padding-bottom:12px;font-size:14.5px}
 .pl table{border-collapse:collapse;width:100%}
-.pl td,.pl th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px;white-space:nowrap}
+.pl td,.pl th{padding:6px 5px;border-bottom:1px solid var(--line);text-align:left;font-size:13.5px;white-space:nowrap}
 .pl tr.chg td{background:var(--soft);font-weight:700}
 .scroll{overflow-x:auto}
 .news{list-style:none;margin:0;padding:0}
-.news li{padding:12px 0;border-bottom:1px solid var(--line)}
+.news li{padding:10px 0;border-bottom:1px solid var(--line)}
 .news li:first-child{padding-top:0}
-.news b{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.3;display:block}
-.news p{margin:4px 0 0;font-size:15.5px}
-.news .src{font-size:13.5px;color:var(--mute);margin-top:4px}
-.stance{font-size:13px;font-weight:700;margin-left:6px;color:var(--c)}
-.learn{background:var(--soft);padding:16px 18px}
-.learn .term{font-family:var(--serif);font-size:22px;font-weight:700;margin:2px 0 4px}
-.learn p{margin:0}
-.learn button{margin-top:10px;font:600 15px var(--sans);min-height:44px;padding:0 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
-.hot{border:2px solid var(--c);padding:12px 14px;margin:0 0 18px}
-.hot b{font-family:var(--serif);font-size:20px;color:var(--c);display:block;line-height:1.25}
-.hot p{margin:4px 0 0;font-size:15.5px}
-.vbar{display:flex;gap:3px;height:12px;margin:12px 0 6px}
-.vbar i{flex:1;background:var(--c)}
-.votes{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.votes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.votes b{color:var(--c);white-space:nowrap}
-.votes small{grid-column:1/-1;font-size:13.5px;color:var(--mute)}
-.ls-alert{border:2px solid var(--c);border-left-width:6px;background:var(--soft);padding:12px 15px;margin:0 0 18px}
-.ls-alert .ls-hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.ls-alert b{font-family:var(--serif);font-size:20px;color:var(--c);line-height:1.25}
-.ls-alert p{margin:5px 0 0;font-size:15.5px}
-.ls-alert button{margin-top:8px;font:600 14px var(--sans);min-height:36px;padding:0 12px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
-.ls-row{margin:0 0 12px}
-.ls-row .ls-lb{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;margin-bottom:4px;flex-wrap:wrap}
-.ls-bar{display:flex;height:10px;overflow:hidden;border-radius:2px;background:var(--line)}
-.ls-bar i.l{background:var(--up)}.ls-bar i.s{background:var(--down)}
-.sigs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.sigs li{padding:11px 0;border-bottom:1px solid var(--line)}
-.sigs .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.sigs .sn{font-weight:700;font-size:15.5px}
-.sigs .sb{font-size:13px;font-weight:700;padding:1px 9px;border-radius:12px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
-.sigs .sm{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 5px;font-size:12.5px;color:var(--mute)}
-.sigs .sm span{border:1px solid var(--line);border-radius:10px;padding:0 8px;background:#fff}
-.sigs .sm span.z{color:var(--ink);font-weight:600;background:var(--soft)}
-.sigs p{margin:0;font-size:15px;line-height:1.5}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--btc);margin-left:6px;vertical-align:middle}
-.note{font-size:14px;color:var(--mute);margin:12px 0 0}
-.empty{padding:60px 0;text-align:center;color:var(--mute)}
+.news b{font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.3;display:block}
+.news p{margin:3px 0 0;font-size:14.5px}
+.news .src{font-size:12.5px;color:var(--mute);margin-top:3px}
+.stance{font-size:12.5px;font-weight:700;margin-left:6px;color:var(--c)}
+.learn{background:var(--soft);padding:14px 16px}
+.learn .term{font-family:var(--serif);font-size:20px;font-weight:700;margin:2px 0 4px}
+.learn p{margin:0;font-size:14.5px}
+.learn button{margin-top:9px;font:600 14px var(--sans);min-height:38px;padding:0 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--btc);margin-left:6px;vertical-align:middle}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.empty{padding:48px 0;text-align:center;color:var(--mute)}
 [hidden]{display:none!important}
-@media(max-width:760px){.lead,.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:240px}.fig.md{min-height:260px}.stats>div,.stats>div+div{border-left:0;padding:10px 10px 10px 0}.stats .v{font-size:21px}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(max-width:760px){
+  .lead,.two{grid-template-columns:minmax(0,1fr)}
+  .fig{min-height:220px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats>div{padding:9px 8px 9px 0;border-bottom:1px solid var(--line)}
+  .stats>div:nth-child(odd){border-left:0;padding-left:0}
+  .stats>div:nth-child(even){border-left:1px solid var(--line);padding-left:10px}
+  .stats>div:nth-last-child(-n+2){border-bottom:0}
+  .stats .v{font-size:17.5px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="mast wrap">
   <h1>Bản tin Bitcoin</h1>
-  <div class="meta"><span id="when">Đang tải…</span><span>Cập nhật sau mỗi nến 4 giờ: 3:05 · 7:05 · 11:05 · 15:05 · 19:05 · 23:05</span></div>
+  <div class="meta"><span id="when">Đang tải…</span><span>Cập nhật 4H: 3:05 · 7:05 · 11:05 · 15:05 · 19:05 · 23:05</span></div>
 </header>
 <div class="bar">
   <div class="wrap">
@@ -162,7 +162,7 @@ details>div{padding-bottom:14px;font-size:15.5px}
 <main class="wrap">
   <div id="p-tong" role="tabpanel" aria-labelledby="t-tong"><div class="empty">Đang tải bản tin…</div></div>
   <div id="p-tin" role="tabpanel" aria-labelledby="t-tin" hidden></div>
-  <p class="note" style="margin-bottom:28px"><b>Lưu ý:</b> Tổng hợp dữ liệu thị trường, phái sinh Binance, các nhóm Telegram và nguồn chuyên gia để theo dõi nhanh mỗi 4 giờ. Bitcoin biến động rất mạnh — quyết định vào lệnh và quản trị rủi ro là của bạn.</p>
+  <p class="note" style="margin-bottom:24px"><b>Lưu ý:</b> Tổng hợp dữ liệu thị trường, phái sinh Binance, Telegram và chuyên gia mỗi 4 giờ. Quyết định vào lệnh và quản trị rủi ro là của bạn.</p>
 </main>
 
 <script>
@@ -179,73 +179,52 @@ const usdM=n=>n>=1e9?'$'+(n/1e9).toFixed(2).replace('.',',')+' tỷ':'$'+Math.ro
 const num=(n,d=1)=>n.toFixed(d).replace('.',',');
 
 const GLOSS=[
- ['Pivot (điểm xoay)','Mức giá cân bằng tính từ đỉnh, đáy và giá đóng cửa hôm trước; R1, R2 phía trên và S1, S2 phía dưới là các mốc tham chiếu trong ngày.'],
- ['Đường MA200','Giá trung bình của 200 ngày gần nhất; giá nằm trên MA200 thường được xem là xu hướng dài hạn tăng, nằm dưới là giảm.'],
- ['Đường MA50','Giá trung bình 50 ngày gần nhất, cho biết xu hướng trung hạn (khoảng 2–3 tháng).'],
- ['Giao cắt tử thần / giao cắt vàng','Khi MA50 cắt xuống dưới MA200 gọi là giao cắt tử thần (tín hiệu yếu), cắt lên trên gọi là giao cắt vàng (tín hiệu mạnh); cả hai thường đến trễ so với giá.'],
- ['RSI','Chỉ số từ 0 đến 100 đo tốc độ tăng giảm của giá; dưới 30 là quá bán, trên 70 là quá mua.'],
- ['Quá bán','Giá giảm quá nhanh trong thời gian ngắn; thường hay có nhịp hồi, nhưng trong xu hướng giảm mạnh giá vẫn có thể quá bán rất lâu.'],
- ['MACD','Chỉ báo so sánh hai đường trung bình nhanh và chậm để xem đà tăng hay giảm đang mạnh lên hay yếu đi.'],
- ['Hỗ trợ','Vùng giá phía dưới, nơi trước đây giá thường dừng giảm và bật lên vì nhiều người mua vào.'],
- ['Kháng cự','Vùng giá phía trên, nơi trước đây giá thường bị chặn lại vì nhiều người bán ra.'],
- ['ATR (biên độ dao động)','Mức chênh trung bình giữa giá cao nhất và thấp nhất mỗi ngày, cho biết thị trường đang "sóng to" hay "sóng nhỏ".'],
- ['Funding rate','Khoản phí định kỳ giữa người đặt cược tăng và người đặt cược giảm trên hợp đồng vĩnh cửu; dương cao nghĩa là phe đặt cược tăng đang quá đông.'],
- ['Đòn bẩy','Vay thêm tiền để giao dịch lớn hơn số vốn có; lãi nhân lên nhưng lỗ cũng nhân lên, và có thể mất hết vốn rất nhanh.'],
- ['Thanh lý (liquidation)','Khi lỗ chạm mức ký quỹ, sàn tự động đóng lệnh đòn bẩy; thanh lý hàng loạt khiến giá rơi hoặc vọt rất nhanh.'],
- ['Short squeeze','Khi giá tăng bất ngờ, người đặt cược giảm buộc phải mua lại để cắt lỗ, càng đẩy giá lên nhanh hơn.'],
- ['Open interest','Tổng giá trị các hợp đồng phái sinh đang mở; tăng nghĩa là có thêm tiền đòn bẩy đổ vào thị trường.'],
- ['Chỉ số Sợ hãi & Tham lam','Thang 0–100 đo tâm lý thị trường crypto; gần 0 là sợ hãi tột độ, gần 100 là tham lam tột độ.'],
- ['ETF Bitcoin giao ngay','Quỹ niêm yết trên sàn chứng khoán Mỹ nắm giữ Bitcoin thật; dòng tiền vào/ra các quỹ này phản ánh sức mua của tổ chức.'],
- ['Halving','Sự kiện khoảng 4 năm một lần, phần thưởng đào Bitcoin giảm một nửa, làm lượng Bitcoin mới sinh ra chậm lại.'],
- ['Dữ liệu on-chain','Thông tin đọc trực tiếp từ blockchain như số ví, dòng tiền lên/xuống sàn, giúp thấy hành vi thật của người nắm giữ.'],
- ['Nến ngày','Một "cây nến" thể hiện giá mở, đóng, cao, thấp trong 24 giờ; trên Binance nến ngày đóng lúc 7:00 sáng giờ Việt Nam.'],
- ['Dải Bollinger','Hai đường bao quanh MA20 cách đều theo độ biến động; giá chạm dải dưới nghĩa là đang ở vùng thấp bất thường so với 20 ngày qua.'],
- ['Khối lượng giao dịch','Tổng lượng mua bán trong một khoảng thời gian; cho biết có bao nhiêu người tham gia nhịp tăng hoặc giảm đó.'],
- ['Vốn hóa thị trường','Giá một đồng nhân với tổng số đồng đang lưu hành, cho biết quy mô của một đồng tiền ảo.'],
- ['Stablecoin','Đồng tiền ảo được neo giá theo đô la Mỹ, như USDT hay USDC, thường dùng làm "tiền mặt" trên sàn.'],
- ['Ví lạnh','Ví lưu khóa Bitcoin ngoại tuyến (không kết nối mạng), an toàn hơn trước hacker so với để trên sàn.'],
- ['Lãi suất Fed','Khi Fed tăng lãi suất, tiền rẻ ít đi nên các tài sản rủi ro như Bitcoin thường chịu áp lực giảm.'],
- ['CPI (lạm phát)','Chỉ số giá tiêu dùng của Mỹ; lạm phát cao làm tăng khả năng Fed giữ hoặc tăng lãi suất.'],
- ['Thị trường bò / gấu','Thị trường bò là giai đoạn giá tăng kéo dài, thị trường gấu là giai đoạn giá giảm kéo dài (thường từ 20% trở lên).'],
- ['FOMO và FUD','FOMO là sợ bỏ lỡ nên mua đuổi; FUD là nỗi sợ, nghi ngờ lan truyền khiến người ta bán tháo.'],
- ['Satoshi','Đơn vị nhỏ nhất của Bitcoin: 1 BTC = 100 triệu satoshi, nên có thể mua một phần rất nhỏ của Bitcoin.'],
- ['Mật mã hậu lượng tử','Các thuật toán mã hóa mới được thiết kế để máy tính lượng tử tương lai không bẻ khóa được.'],
- ['Trung bình giá (DCA)','Cách mua đều đặn một số tiền cố định theo thời gian, không cố đoán đáy, để giảm ảnh hưởng của biến động.']
+ ['Pivot (điểm xoay)','Mức giá cân bằng tính từ đỉnh, đáy và giá đóng cửa hôm trước; R1/R2 phía trên và S1/S2 phía dưới là mốc tham chiếu trong ngày.'],
+ ['Đường MA200','Giá trung bình 200 ngày gần nhất; trên MA200 thường là xu hướng dài hạn tăng, dưới là giảm.'],
+ ['RSI','Chỉ số 0–100 đo tốc độ tăng giảm giá; dưới 30 là quá bán, trên 70 là quá mua.'],
+ ['MACD','So sánh hai đường trung bình nhanh và chậm để xem đà tăng hay giảm đang mạnh lên hay yếu đi.'],
+ ['Funding rate','Phí định kỳ giữa phe Long và Short trên hợp đồng vĩnh cửu; dương cao nghĩa là phe Long đông, âm nghĩa là phe Short đông.'],
+ ['Open Interest (OI)','Tổng giá trị các hợp đồng phái sinh đang mở; OI tăng mạnh nghĩa là đòn bẩy đang đổ thêm vào thị trường.'],
+ ['Top Trader Long/Short','Tỷ lệ vị thế của top 20% tài khoản có ký quỹ lớn nhất trên Binance Futures.'],
+ ['Short squeeze','Giá bật tăng khiến phe Short buộc mua lại cắt lỗ, đẩy giá vọt lên nhanh hơn.'],
+ ['Hỗ trợ & Kháng cự','Hỗ trợ là vùng giá từng bật lên; kháng cự là vùng giá từng bị đẩy xuống.'],
+ ['MVRV','Tỷ lệ vốn hóa thị trường so với giá vốn trung bình on-chain; dưới 1 thường là vùng định giá thấp lịch sử.'],
+ ['ETF Bitcoin giao ngay','Quỹ nắm giữ Bitcoin thật trên sàn Mỹ; dòng tiền vào/ra phản ánh lực mua của tổ chức.']
 ];
 let gi=0;
 function dayNo(d){const [y,m,dd]=String(d).split('-').map(Number);return Math.floor(Date.UTC(y,m-1,dd)/864e5)}
 function learn(){const [t,x]=GLOSS[((gi%GLOSS.length)+GLOSS.length)%GLOSS.length],el=$('#learn');if(!el)return;
-  el.innerHTML=`<div class="kick" style="margin:0">Mỗi ngày một khái niệm</div><div class="term">${esc(t)}</div><p>${esc(x)}</p><button type="button" id="more">Xem khái niệm khác</button>`;
+  el.innerHTML=`<div class="kick" style="margin:0">Khái niệm nhanh</div><div class="term">${esc(t)}</div><p>${esc(x)}</p><button type="button" id="more">Khái niệm khác</button>`;
   $('#more').onclick=()=>{gi++;learn()}}
 
-let data=null,cur=0,tab=localStorage.getItem('btc-tab')||'tong';
+let data=null,cur=0,tab=localStorage.getItem('btc-tab')||'tong',chartMode='4h';
 function trendD(s){const i=s.ind,p=s.price;
-  if(p<i.sma200&&i.sma50<i.sma200)return['Giảm','down',`Giá dưới MA50 và MA200`];
-  if(p>i.sma200&&i.sma50>i.sma200)return['Tăng','up','Giá trên MA50 và MA200'];
-  return['Chưa rõ','side','Giá giữa MA50 và MA200']}
-function fearTxt(v){return v<=24?'Sợ hãi tột độ':v<=44?'Sợ hãi':v<=55?'Trung lập':v<=75?'Tham lam':'Tham lam tột độ'}
+  if(p<i.sma200&&i.sma50<i.sma200)return['Giảm','down'];
+  if(p>i.sma200&&i.sma50>i.sma200)return['Tăng','up'];
+  return['Chưa rõ','side']}
 function trend4(h,p){
   const bear=h.ema20<h.ema50&&h.ema50<h.ema200,bull=h.ema20>h.ema50&&h.ema50>h.ema200;
   if(p<h.ema200){
-    if(p<h.ema20&&p<h.ema50&&bear)return['Giảm mạnh','down','▼','Giá nằm dưới cả EMA20, EMA50 và EMA200, các đường EMA xếp theo chiều giảm. Bên bán đang kiểm soát.'];
-    if(p>=h.ema20)return['Giảm, đang hồi','down','▼','Giá vẫn dưới EMA200 nhưng đã lên trên EMA20: đây là nhịp hồi trong xu hướng giảm.'];
-    return['Giảm','down','▼','Giá dưới EMA200 và EMA20. Bên bán vẫn chiếm ưu thế.'];
+    if(p<h.ema20&&p<h.ema50&&bear)return['Giảm mạnh','down'];
+    if(p>=h.ema20)return['Giảm, đang hồi','down'];
+    return['Giảm','down'];
   }
-  if(p>h.ema20&&p>h.ema50&&bull)return['Tăng mạnh','up','▲','Giá nằm trên cả EMA20, EMA50 và EMA200, các đường EMA xếp theo chiều tăng. Bên mua đang kiểm soát.'];
-  if(p<h.ema20)return['Tăng, đang điều chỉnh','up','▲','Giá vẫn trên EMA200 nhưng đã xuống dưới EMA20: đây là nhịp điều chỉnh trong xu hướng tăng.'];
-  return['Tăng','up','▲','Giá trên EMA200 và EMA20. Bên mua vẫn chiếm ưu thế.'];
+  if(p>h.ema20&&p>h.ema50&&bull)return['Tăng mạnh','up'];
+  if(p<h.ema20)return['Tăng, điều chỉnh','up'];
+  return['Tăng','up'];
 }
-
 function levels(s){
-  const L=[];const add=(p,l,t)=>{if(p&&!L.some(x=>Math.abs(x.p-p)/p<.006))L.push({p,l,t})};
+  const L=[];const add=(p,l,t)=>{if(p&&!L.some(x=>Math.abs(x.p-p)/p<.007))L.push({p,l,t})};
   const h=s.h4||{};
-  [...(s.resistance||[]),...(h.resistance||[])].forEach(p=>add(p,'Kháng cự','r'));
-  [...(s.support||[]),...(h.support||[])].forEach(p=>add(p,'Hỗ trợ','s'));
+  [...(h.resistance||[]),...(s.resistance||[])].forEach(p=>add(p,'Kháng cự','r'));
+  [...(h.support||[]),...(s.support||[])].forEach(p=>add(p,'Hỗ trợ','s'));
   const pv=s.pivots||{};
-  ['R2','R1','P','S1','S2'].forEach(k=>pv[k]&&add(pv[k],k==='P'?'Pivot (cân bằng)':'Pivot '+k,pv[k]>s.price?'r':'s'));
-  L.sort((a,b)=>b.p-a.p);return L;
+  ['R1','P','S1'].forEach(k=>pv[k]&&add(pv[k],k==='P'?'Pivot':'Pivot '+k,pv[k]>s.price?'r':'s'));
+  L.sort((a,b)=>b.p-a.p);
+  const above=L.filter(x=>x.p>=s.price).slice(-3);
+  const below=L.filter(x=>x.p<s.price).slice(0,3);
+  return [...above,{p:s.price,l:'Giá hiện tại',t:'now'},...below];
 }
-
 function consensusMeta(b){
   const c=b.consensus;if(!c||!(c.items||[]).length)return null;
   const items=c.items,L=items.filter(x=>x.side==='Long').length,S=items.filter(x=>x.side==='Short').length,N=items.length-L-S;
@@ -254,239 +233,179 @@ function consensusMeta(b){
   const alert=Boolean(c.alert||Math.max(L,S)>=3);
   return {c,items,L,S,N,dir,cnt,alert};
 }
-function lsAlertBox(b,compact){
+function lsAlertBox(b){
   const m=consensusMeta(b);if(!m||!m.alert)return '';
   const k=m.dir==='Long'?'up':m.dir==='Short'?'down':'side';
-  const tag=m.dir==='Long'?'ĐỒNG THUẬN LONG':m.dir==='Short'?'ĐỒNG THUẬN SHORT':'CẢNH BÁO ĐỒNG THUẬN';
+  const tag=m.dir==='Long'?'ĐỒNG THUẬN LONG':m.dir==='Short'?'ĐỒNG THUẬN SHORT':'ĐỒNG THUẬN';
   return `<div class="ls-alert" style="--c:${C[k]}">
-    <div class="ls-hd"><b>${m.dir==='Long'?'▲':'▼'} ${tag} (${m.cnt} nguồn đồng điệu)</b><span class="kick" style="margin:0">${esc(m.c.window||'12 giờ qua')} · ${m.L} Long · ${m.S} Short · ${m.N} trung lập</span></div>
+    <div class="ls-hd"><b>${m.dir==='Long'?'▲':'▼'} ${tag} (${m.cnt} nguồn)</b><span class="kick" style="margin:0">${m.L} Long · ${m.S} Short${m.N?' · '+m.N+' trung lập':''}</span></div>
     ${m.c.summary?`<p>${esc(m.c.summary)}</p>`:''}
-    ${compact?'<button type="button" data-go="tin-hieu-ls">Xem chi tiết từng nhóm &amp; phái sinh ↓</button>':''}
+    <button type="button" data-go="bang-chung">Xem phái sinh &amp; từng nguồn ↓</button>
   </div>`;
 }
-function panelTong(b,s){
-  const i=s.ind,ch=s.change,f=s.fear,dv=s.deriv,[tT,tK,tX]=trendD(s),macdUp=i.macd_hist>=0;
-  const L=levels(s),idx=L.findIndex(x=>x.p<s.price);
-  const rows=[...L.slice(0,idx<0?L.length:idx),{p:s.price,l:'Giá hiện tại',t:'now'},...(idx<0?[]:L.slice(idx))];
-  const st=(k,v,p,c)=>`<div><div class="k">${k}</div><div class="v"${c?` style="color:${c}"`:''}>${v}</div><p>${p}</p></div>`;
-  const tp=dv?.top_pos;
-  const scenSec=`<section><div class="two">
-    <div>
-      <h2>Kịch bản</h2><p class="kick">Các khả năng có điều kiện, không phải dự đoán chắc chắn</p>
-      ${(b.scenarios||[]).map(x=>`<div class="sc" style="--c:${C[x.kind]||C.side}"><h3>${x.kind==='up'?'▲':x.kind==='down'?'▼':'◆'} ${esc(x.title)}</h3><p><b>Nếu</b> ${esc(x.cond)}</p><p><b>Thì</b> ${esc(x.then)}</p></div>`).join('')}
-      ${(b.watch||[]).length?`<h3 style="margin-top:18px">Cần theo dõi</h3><ul class="plain">${b.watch.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
-      ${(b.events||[]).length?`<h3 style="margin-top:18px">Lịch sự kiện</h3><dl class="ev">${b.events.map(e=>`<dt>${esc(e.date)}</dt><dd>${esc(e.text)}</dd>`).join('')}</dl>`:''}
-    </div>
-    <div>
-      <h2>Vùng giá</h2><p class="kick">Đỏ: phía trên, giá từng bị đẩy xuống. Xanh: phía dưới, giá từng bật lên.</p>
-      <ul class="ladder">${rows.map(r=>`<li class="${r.t==='now'?'now':''}" style="--c:${r.t==='r'?'var(--down)':r.t==='s'?'var(--up)':'#fff'}"><span><span class="lv">${usd(r.p)}</span><small>${esc(r.l)}</small></span><span class="ds">${r.t==='now'?'':pct((r.p/s.price-1)*100)}</span></li>`).join('')}</ul>
-      <p class="note">Nến ngày trên Binance đóng lúc 7:00 sáng giờ Việt Nam.</p>
-    </div>
-  </div></section>`;
-  const h4Sec=panel4h(b,s,scenSec);
-  return `<section>${lsAlertBox(b,true)}<div class="lead">
-    <div>
-      <h2 class="headline">${esc(b.headline)}</h2>
-      <p class="sum">${esc(b.summary)}</p>
-      <div class="price"><b>${usd(s.price)}</b><span>${s.price_vnd?'≈ '+Math.round(s.price_vnd/1e6).toLocaleString('vi-VN')+' triệu đồng':''}</span></div>
-      <div class="chg">${[['24 giờ',ch.h24],['7 ngày',ch.d7],['30 ngày',ch.d30]].map(([k,v])=>`<span class="${v>=0?'up':'down'}">${k} ${v>=0?'▲':'▼'} ${pct(v)}</span>`).join('')}</div>
-    </div>
-    <div>
-      ${s.closes?`<div class="fig"><svg id="chart" role="img" aria-label="Biểu đồ giá Bitcoin 120 ngày"></svg><div class="tip" id="chart-tip"></div></div>
-      <div class="legend"><span><i style="background:var(--ink)"></i>Giá đóng cửa ngày (120 ngày)</span><span><i style="background:var(--blue)"></i>MA50</span><span><i style="background:#9aa0ab"></i>MA200</span></div>`:'<p class="note">Biểu đồ chỉ có ở bản tin mới nhất.</p>'}
-    </div>
-  </div>
-  <div class="stats">
-    ${st('Xu hướng ngày',tT,tX+(i.cross==='death'?'; vừa có giao cắt tử thần':i.cross==='golden'?'; vừa có giao cắt vàng':''),C[tK])}
-    ${f?st('Tâm lý thị trường',`${f.value}/100`,`${fearTxt(f.value)} · tuần trước ${f.week_ago}`,f.value<45?C.down:f.value>55?C.up:'')
-    :''}
-    ${st('RSI ngày',i.rsi_d.toFixed(0),i.rsi_d<30?'Quá bán: hay có nhịp hồi, nhưng có thể giảm tiếp':i.rsi_d>70?'Quá mua: dễ có nhịp điều chỉnh':'Trung tính')}
-    ${st('Biên độ ngày',`± ${usd(i.atr)}`,`Khoảng ${num(i.atr_pct)}%/ngày · 24 giờ: ${usd(s.range24.low)}–${usd(s.range24.high)}`)}
-    ${tp?st('Top Trader Binance',`Long ${num(tp.long_pct)}%`,`Tỷ lệ ${num(tp.ratio,2)}× · Short ${num(tp.short_pct)}%`,tp.long_pct>=55?C.up:tp.short_pct>=55?C.down:''):''}
-    ${dv?st('Funding rate',num(dv.funding_pct,4)+'%',dv.funding_pct>0.03?'Phe đặt cược tăng quá đông':dv.funding_pct<0?'Phe đặt cược giảm đông':'Đòn bẩy bình thường'):''}
-  </div></section>${consensusHtml(b)}${derivHtml(s.deriv)}${h4Sec}`;
-}
-
-const VC={'Rất lớn':'#b35500','Lớn':'#c96a00','Bình thường':'var(--blue)','Nhỏ':'#5b6070','Rất nhỏ':'#5b6070'};
-function volWhy(v){
-  const big=v.ratio>=1.3,small=v.ratio<0.8,up=v.dir==='up';
-  if(big&&up)return 'Giá tăng kèm khối lượng lớn: nhiều người tham gia nhịp tăng này hơn bình thường.';
-  if(big)return 'Giá giảm kèm khối lượng lớn: bên bán ra mạnh, có thể là bán tháo. Nếu các nến sau giá giữ được, đôi khi đó là dấu hiệu người muốn bán đã bán gần hết.';
-  if(small&&up)return 'Giá tăng nhưng khối lượng nhỏ: ít người tham gia nhịp tăng này.';
-  if(small)return 'Giá giảm với khối lượng nhỏ: lực bán không mạnh, giá trôi xuống chủ yếu vì thiếu người mua.';
-  return 'Khối lượng ở mức bình thường: chưa có tín hiệu đặc biệt, thị trường giao dịch như mọi ngày.';
-}
-function bars(v){
-  const B=v.bars||[];if(!B.length)return'';const W=300,H=100,mx=Math.max(...B.map(b=>b[1]),v.avg_usd)*1.05,bw=W/B.length,y=q=>H-q/mx*H;
-  return `<svg class="bars" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Khối lượng 30 nến 4 giờ gần nhất">
-   ${B.map((b,k)=>`<rect x="${(k*bw+bw*.12).toFixed(1)}" y="${y(b[1]).toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${(H-y(b[1])).toFixed(1)}" fill="${b[2]?'var(--up)':'var(--down)'}" opacity="${k===B.length-1?1:.4}"><title>${new Date(b[0]).getDate()}/${new Date(b[0]).getMonth()+1} ${hm(b[0])}: ${usdM(b[1])}</title></rect>`).join('')}
-   <line x1="0" x2="${W}" y1="${y(v.avg_usd)}" y2="${y(v.avg_usd)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/></svg>`;
-}
-const VT={up:'Nghiêng tăng',down:'Nghiêng giảm',side:'Trung lập'};
-function hotBox(h){const x=h.highlight;if(!x)return'';
-  const t={up:'Tín hiệu nổi bật, nghiêng tăng',down:'Tín hiệu nổi bật, nghiêng giảm',side:'Tín hiệu nổi bật, trái chiều nhau'}[x.kind];
-  return `<div class="hot" style="--c:${C[x.kind]}"><b>${t}</b><p>Cùng một nến 4H: ${esc(x.why.join(' · '))}.</p><p class="note" style="margin-top:4px">Nổi bật nghĩa là nhiều tín hiệu cùng lúc hoặc có khối lượng lớn, không có nghĩa là nên mua hay bán.</p></div>`}
-function votesHtml(h){const V=h.votes;if(!V)return'';const n=k=>V.filter(v=>v[1]===k).length,u=n('up'),d=n('down'),m=n('side');
-  return `<section id="dong-thuan"><div class="two"><div>
-    <h2>Đồng thuận: <span class="up">${u} tăng</span>, <span class="down">${d} giảm</span>, ${m} trung lập</h2>
-    <p class="kick">${V.length} chỉ báo tại nến 4H vừa đóng</p>
-    <div class="vbar" aria-hidden="true">${['up','side','down'].flatMap(k=>V.filter(v=>v[1]===k)).map(v=>`<i style="--c:${v[1]==='side'?'#c9ccd4':C[v[1]]}"></i>`).join('')}</div>
-    <p class="why">Bảng này mô tả thị trường đang nghiêng về đâu, không dự báo giá sẽ đi đâu. Các chỉ báo đều tính từ cùng một chuỗi giá nên hay nghiêng cùng nhau: ${V.length} phiếu không phải là ${V.length} bằng chứng độc lập.</p></div>
-    <ul class="votes">${V.map(v=>`<li style="--c:${v[1]==='side'?'var(--mute)':C[v[1]]}"><span>${esc(v[0])}</span><b>${VT[v[1]]}</b><small>${esc(v[2])}</small></li>`).join('')}</ul></div></section>`}
-function derivHtml(dv){
-  if(!dv||(!dv.top_pos&&!dv.global_acc&&!dv.taker))return '';
-  const row=(label,obj,extra='')=>{
-    if(!obj)return '';
-    return `<div class="ls-row"><div class="ls-lb"><span><b>${esc(label)}</b>${extra?` <span style="color:var(--mute);font-size:13px">${esc(extra)}</span>`:''}</span><span><b class="up">Long ${num(obj.long_pct)}%</b> · <b class="down">Short ${num(obj.short_pct)}%</b></span></div>
-      <div class="ls-bar" role="img" aria-label="${esc(label)}: Long ${num(obj.long_pct)}%, Short ${num(obj.short_pct)}%"><i class="l" style="width:${obj.long_pct}%"></i><i class="s" style="width:${obj.short_pct}%"></i></div></div>`;
-  };
-  const tp=dv.top_pos,ga=dv.global_acc,tk=dv.taker;
-  const tpDelta=tp&&tp.prev_long_pct!=null?tp.long_pct-tp.prev_long_pct:null;
-  let note='Dữ liệu hợp đồng vĩnh cửu BTC/USDT trên Binance (khung 4 giờ).';
-  if(tp&&ga&&tp.long_pct>=65&&ga.long_pct>=65)note='Cả Top Trader và nhỏ lẻ đều nghiêng Long rất đông (>65%): thuận xu hướng hồi nhưng dễ có cú rũ thanh khoản nếu giá mất hỗ trợ gần.';
-  else if(tp&&ga&&tp.short_pct>=60&&ga.short_pct>=60)note='Cả Top Trader và nhỏ lẻ đều nghiêng Short đông (>60%): cẩn thận rủi ro Short Squeeze nếu giá bật mạnh qua kháng cự.';
-  else if(dv.funding_pct<0)note='Funding rate đang âm: phe Short trả phí cho phe Long, thị trường nghiêng phòng thủ/bán khống.';
-  const st=(k,val,sub,c)=>`<div><div class="k">${k}</div><div class="v"${c?` style="color:${c}"`:''}>${val}</div><p>${sub}</p></div>`;
-  return `<section id="phai-sinh"><div class="two">
-    <div>
-      <h2>Phái sinh Binance Futures</h2>
-      <p class="kick">Tỷ lệ vị thế Long / Short (khung 4H) · cập nhật trực tiếp từ Binance</p>
-      ${row('Top Trader (vị thế — top 20% vốn lớn)',tp,tp?`(${num(tp.ratio,2)}×${tpDelta!=null?', 4H: '+(tpDelta>=0?'+':'')+num(tpDelta)+'đ%':''})`:'')}
-      ${row('Top Trader (tài khoản)',dv.top_acc,dv.top_acc?`(${num(dv.top_acc.ratio,2)}×)`:'')}
-      ${row('Toàn thị trường (tài khoản nhỏ lẻ)',ga,ga?`(${num(ga.ratio,2)}×)`:'')}
-      <p class="note">${esc(note)}</p>
-    </div>
-    <div class="stats" style="margin-top:0">
-      ${dv.open_interest_usd?st('Open Interest',usdM(dv.open_interest_usd),`${Math.round(dv.open_interest_btc||0).toLocaleString('vi-VN')} BTC`+(dv.oi_chg_4h_pct!=null?` · 4H ${pct(dv.oi_chg_4h_pct)}`:'')+(dv.oi_chg_24h_pct!=null?` · 24H ${pct(dv.oi_chg_24h_pct)}`:'')):''}
-      ${st('Funding rate',num(dv.funding_pct,4)+'%',dv.funding_pct>0.03?'Long trả phí cao':dv.funding_pct<0?'Short đang trả phí cho Long':'Mức cân bằng',dv.funding_pct>0.03?C.down:dv.funding_pct<0?C.up:'')}
-      ${tk?st('Mua / Bán chủ động',num(tk.ratio,2)+'×',`Mua ${Math.round(tk.buy_vol).toLocaleString('vi-VN')} · Bán ${Math.round(tk.sell_vol).toLocaleString('vi-VN')} BTC`,tk.ratio>=1.05?C.up:tk.ratio<=0.95?C.down:''):''}
-    </div>
-  </div></section>`;
-}
-function consensusHtml(b){
+function consensusInner(b){
   const m=consensusMeta(b);if(!m)return '';
   const {c,items,L,S,N}=m;
   const sideCol=x=>x==='Long'?'var(--up)':x==='Short'?'var(--down)':'var(--mute)';
   const order={Long:0,Short:1,'Trung lập':2};
   const sorted=[...items].sort((a,b)=>(order[a.side]??3)-(order[b.side]??3));
-  return `<section id="tin-hieu-ls"><div class="two">
-    <div>
-      <h2>Đồng thuận Long / Short: <span class="up">${L} Long</span> · <span class="down">${S} Short</span>${N?` · ${N} trung lập`:''}</h2>
-      <p class="kick">Telegram · Tổ chức on-chain · Chuyên gia (${esc(c.window||'12 giờ qua')}) · Cảnh báo khi ≥ 3 nguồn cùng chiều</p>
-      <div class="vbar" aria-hidden="true">${sorted.map(x=>`<i style="--c:${x.side==='Long'?C.up:x.side==='Short'?C.down:'#c9ccd4'}"></i>`).join('')}</div>
-      ${c.summary?`<p class="why">${esc(c.summary)}</p>`:''}
-      <p class="note">Tách rõ <b>Kèo ngắn hạn</b> với <b>Nhận định xu hướng / On-chain</b> để tránh nhầm lẫn khung thời gian. Luôn đối chiếu thêm bảng Phái sinh Binance bên dưới trước khi hành động.</p>
-    </div>
-    <ul class="sigs">${items.map(x=>`<li>
+  return `<div id="tin-hieu-ls">
+    <h2>Đồng thuận: <span class="up">${L} Long</span> · <span class="down">${S} Short</span>${N?` · ${N} trung lập`:''}</h2>
+    <p class="kick">${esc(c.window||'12 giờ qua')} · Cảnh báo khi ≥ 3 nguồn cùng chiều</p>
+    <div class="vbar" aria-hidden="true">${sorted.map(x=>`<i style="--c:${x.side==='Long'?C.up:x.side==='Short'?C.down:'#c9ccd4'}"></i>`).join('')}</div>
+    <ul class="sigs">${sorted.map(x=>`<li>
       <div class="sh"><span class="sn">${esc(x.source)}</span><span class="sb" style="--c:${sideCol(x.side)}">${esc(x.side)}</span></div>
-      <div class="sm">${x.tier?`<span>${esc(x.tier)}</span>`:''}${x.kind?`<span>${esc(x.kind)}</span>`:''}${x.zone?`<span class="z">Vùng: ${esc(x.zone)}</span>`:''}${x.time?`<span>${esc(x.time)}</span>`:''}</div>
+      <div class="sm">${[x.kind,x.zone?`<b>${esc(x.zone)}</b>`:'',x.time].filter(Boolean).join(' · ')}</div>
       <p>${esc(x.note)}</p>
     </li>`).join('')}</ul>
-  </div></section>`;
+  </div>`;
 }
-function panel4h(b,s,scenSec=''){
-  const h=s.h4;if(!h)return scenSec;
-  const p=s.price,v=h.vol,P=cur===0?(data.pulse||[]):[],prev=P.at(-2);
-  const [tt,tk,,tx]=trend4(h,p),chg=prev&&prev.trend&&prev.trend!==tt,sig=h.signals||[];
-  const hist=h.macd_hist||[],hn=hist.at(-1),hp=hist.at(-2);
-  const macd=hn>=0?['Nghiêng tăng',Math.abs(hn)>Math.abs(hp)?'Đà tăng mạnh lên':'Đà tăng yếu dần',C.up]:['Nghiêng giảm',Math.abs(hn)>Math.abs(hp)?'Đà giảm mạnh lên':'Đà giảm yếu dần',C.down];
-  const R=h.resistance||[],S=h.support||[],r0=R[0],s0=S[0],sL=S.at(-1)||h.low7d,cond=[];
-  cond.push(p<h.ema20?['up',`Nến 4H đóng trên EMA20 (${usd(h.ema20)}) và giữ được khi giá quay lại kiểm tra`,'nhịp hồi ngắn hạn mạnh lên.']:['down',`Nến 4H đóng lại dưới EMA20 (${usd(h.ema20)})`,'đà tăng ngắn hạn yếu đi.']);
-  if(r0)cond.push(['up',`Giá vượt kháng cự gần nhất ${usd(r0)} với khối lượng tăng`,`cấu trúc ngắn hạn cải thiện, vùng tiếp theo ${R[1]?usd(R[1]):'phía trên'}.`]);
-  if(s0)cond.push(['side',`Giá lùi về hỗ trợ ${usd(s0)} nhưng không thủng, RSI tạo đáy cao hơn`,'bên bán đang yếu dần.']);
-  cond.push(['down',`Nến 4H đóng dưới ${usd(sL)}`,'cấu trúc giảm tiếp diễn, các kịch bản hồi mất hiệu lực.']);
-  const ema=(n,x)=>`<span class="pill">${p>=x?'Trên':'Dưới'} ${n} ${usd(x)}</span>`;
+function derivInner(dv){
+  if(!dv||(!dv.top_pos&&!dv.global_acc&&!dv.taker))return '';
+  const row=(label,obj)=>{
+    if(!obj)return '';
+    return `<div class="ls-row"><div class="ls-lb"><span><b>${esc(label)}</b> (${num(obj.ratio,2)}×)</span><span><b class="up">Long ${num(obj.long_pct)}%</b> · <b class="down">Short ${num(obj.short_pct)}%</b></span></div>
+      <div class="ls-bar"><i class="l" style="width:${obj.long_pct}%"></i><i class="s" style="width:${obj.short_pct}%"></i></div></div>`;
+  };
+  const tk=dv.taker;
+  return `<div id="phai-sinh">
+    <h2>Phái sinh Binance Futures</h2>
+    <p class="kick">Dữ liệu khách quan khung 4 giờ · đối chiếu trước khi vào lệnh</p>
+    ${row('Top Trader (20% vốn lớn)',dv.top_pos)}
+    ${row('Toàn thị trường (nhỏ lẻ)',dv.global_acc)}
+    <div class="dgrid">
+      ${dv.open_interest_usd?`<div><div class="k">Open Interest</div><div class="v">${usdM(dv.open_interest_usd)}</div><small>${dv.oi_chg_4h_pct!=null?'4H '+pct(dv.oi_chg_4h_pct):''}${dv.oi_chg_24h_pct!=null?' · 24H '+pct(dv.oi_chg_24h_pct):''}</small></div>`:''}
+      <div><div class="k">Funding rate</div><div class="v" style="color:${dv.funding_pct>0.03?C.down:dv.funding_pct<0?C.up:'inherit'}">${num(dv.funding_pct,4)}%</div><small>${dv.funding_pct<0?'Short trả phí':dv.funding_pct>0.03?'Long quá đông':'Cân bằng'}</small></div>
+      ${tk?`<div><div class="k">Mua / Bán chủ động</div><div class="v" style="color:${tk.ratio>=1.05?C.up:tk.ratio<=0.95?C.down:'inherit'}">${num(tk.ratio,2)}×</div><small>${Math.round(tk.buy_vol).toLocaleString('vi-VN')} / ${Math.round(tk.sell_vol).toLocaleString('vi-VN')} BTC</small></div>`:''}
+    </div>
+  </div>`;
+}
+function bars(v){
+  const B=v.bars||[];if(!B.length)return'';const W=300,H=90,mx=Math.max(...B.map(b=>b[1]),v.avg_usd)*1.05,bw=W/B.length,y=q=>H-q/mx*H;
+  return `<svg class="bars" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Khối lượng 30 nến 4 giờ gần nhất">
+   ${B.map((b,k)=>`<rect x="${(k*bw+bw*.12).toFixed(1)}" y="${y(b[1]).toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${(H-y(b[1])).toFixed(1)}" fill="${b[2]?'var(--up)':'var(--down)'}" opacity="${k===B.length-1?1:.4}"></rect>`).join('')}
+   <line x1="0" x2="${W}" y1="${y(v.avg_usd)}" y2="${y(v.avg_usd)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/></svg>`;
+}
+const VT={up:'Tăng',down:'Giảm',side:'Trung lập'};
+
+function panelTong(b,s){
+  const i=s.ind,ch=s.change,f=s.fear,dv=s.deriv,h=s.h4,v=h?.vol;
+  const [tD]=trendD(s);
+  const [t4,t4k]=h?trend4(h,s.price):['—','side'];
+  const tp=dv?.top_pos,ga=dv?.global_acc;
+  const rows=levels(s);
+  const P=cur===0?(data.pulse||[]):[];
+  const V=h?.votes||[];
+  const vu=V.filter(x=>x[1]==='up').length,vd=V.filter(x=>x[1]==='down').length,vm=V.length-vu-vd;
+  const has4=Boolean(h?.closes),has120=Boolean(s.closes);
   const st=(k,val,sub,c)=>`<div><div class="k">${k}</div><div class="v"${c?` style="color:${c}"`:''}>${val}</div><p>${sub}</p></div>`;
-  let o=`<section id="khung-4h">${hotBox(h)}<div class="lead">
-    <div>
-      <div class="kick" style="margin:0">Xu hướng 4 giờ · lúc ${esc((s.time||'').slice(11,16))}</div>
-      <div class="trend" style="--c:${C[tk]}">${tt}</div>
-      ${prev?`<span class="pill ${chg?'hot':''}">${chg?`Vừa đổi từ “${esc(prev.trend)}”`:'Không đổi so với 4 giờ trước'}</span>`:''}
-      <p style="margin:6px 0 8px">${tx}</p>
-      <div>${ema('EMA20',h.ema20)}${ema('EMA50',h.ema50)}${ema('EMA200',h.ema200)}</div>
-      <div class="newbox"><div class="lab">Điều mới trong 4 giờ qua</div>
-        ${b.update?`<p>${esc(b.update)}</p>`:''}
-        ${sig.length?`<ul class="sig">${sig.map(([k,t])=>`<li style="--c:${C[k]}">${esc(t)}</li>`).join('')}</ul>`:`<p class="note" style="margin-top:4px">Nến vừa đóng chưa tạo tín hiệu kỹ thuật mới (cắt EMA, đổi chiều MACD, RSI vào/ra vùng quá mua – quá bán, đỉnh/đáy 7 ngày).</p>`}
-      </div>
+  const hot=h?.highlight?`<div class="hot" style="--c:${C[h.highlight.kind]}"><b>Tín hiệu 4H nổi bật:</b> ${esc(h.highlight.why.join(' · '))}</div>`:'';
+  const dHtml=derivInner(dv),cHtml=consensusInner(b);
+
+  return `<section>
+    <div class="sec-tag">01 · Tổng quan nhanh</div>
+    <div class="price"><b>${usd(s.price)}</b><span>${s.price_vnd?'≈ '+Math.round(s.price_vnd/1e6).toLocaleString('vi-VN')+' tr₫':''}</span></div>
+    <div class="chg">${[['24h',ch.h24],['7d',ch.d7],['30d',ch.d30]].map(([k,val])=>`<span class="${val>=0?'up':'down'}">${k} ${val>=0?'▲':'▼'} ${pct(val)}</span>`).join('')}</div>
+    ${lsAlertBox(b)}
+    ${hot}
+    <h2 class="headline">${esc(b.headline)}</h2>
+    ${b.update?`<div class="newbox"><p><b>Mới 4H qua:</b> ${esc(b.update)}</p></div>`:''}
+    <div class="stats">
+      ${st('Xu hướng 4H',t4,`Ngày: ${tD}`,C[t4k])}
+      ${tp?st('Top Trader',`Long ${num(tp.long_pct)}%`,ga?`Nhỏ lẻ ${num(ga.long_pct)}%`:`${num(tp.ratio,2)}×`,tp.long_pct>=55?C.up:tp.short_pct>=55?C.down:''):st('RSI ngày',i.rsi_d.toFixed(0),'Khung ngày')}
+      ${dv?st('Đòn bẩy (OI)',dv.open_interest_usd?usdM(dv.open_interest_usd):num(dv.funding_pct,4)+'%',`Funding ${num(dv.funding_pct,4)}%`):st('Biên độ ngày',`± ${usd(i.atr)}`,`${num(i.atr_pct)}%/ngày`)}
+      ${st('Động lượng · Tâm lý',h?`RSI ${h.rsi.toFixed(0)}`+(v?` · KL ${num(v.ratio)}×`:''):`RSI ${i.rsi_d.toFixed(0)}`,f?`Sợ hãi/Tham lam: ${f.value}/100`:'')}
     </div>
-    <div>
-      ${h.closes?`<div class="fig md"><svg id="chart4" role="img" aria-label="Biểu đồ giá Bitcoin khung 4 giờ với kháng cự và hỗ trợ"></svg><div class="tip" id="chart4-tip"></div></div>
-      <div class="legend"><span><i style="background:var(--ink)"></i>Giá nến 4H (10 ngày)</span><span><i style="background:var(--blue)"></i>EMA20</span><span><i style="background:#9aa0ab"></i>EMA50</span><span><i style="background:var(--down);height:8px;opacity:.4"></i>Kháng cự</span><span><i style="background:var(--up);height:8px;opacity:.4"></i>Hỗ trợ</span></div>`:''}
-    </div>
-  </div>
-  <div class="stats">
-    ${st('RSI 4H',`${h.rsi.toFixed(0)} ${h.rsi>=h.rsi_prev?'↑':'↓'}`,`3 nến trước: ${h.rsi_prev.toFixed(0)}`)}
-    ${st('MACD 4H',macd[0],macd[1],macd[2])}
-    ${st('Biên độ 1 nến',`± ${usd(h.atr)}`,`7 ngày: ${usd(h.low7d)}–${usd(h.high7d)}`)}
-    ${st('Kháng cự gần',r0?usd(r0):'—',r0?pct((r0/p-1)*100):'',C.down)}
-    ${st('Hỗ trợ gần',s0?usd(s0):'—',s0?pct((s0/p-1)*100):'',C.up)}
-  </div></section>`;
-  o+=votesHtml(h);
-  if(v){const x=num(v.ratio),pos=Math.min(100,v.ratio/2.5*100);
-    o+=`<section><div class="two">
+  </section>
+  <section>
+    <div class="sec-tag">02 · Biểu đồ &amp; Vùng giá</div>
+    <div class="two">
       <div>
-        <h2>Khối lượng: <span style="color:${VC[v.label]||'inherit'}">${esc(v.label)}</span></h2>
-        <p class="kick">Nến 4H ${hm(v.t)}–${hm(v.t+144e5)} · ${usdM(v.usd)} (${Math.round(v.btc).toLocaleString('vi-VN')} BTC)</p>
-        <div class="meter"><b style="left:${pos}%"></b></div>
-        <div class="scale"><span>Rất nhỏ</span><span>Bình thường</span><span>Rất lớn</span></div>
-        <p class="why">Bằng <b>${x} lần</b> trung bình một nến 4H trong 7 ngày (${usdM(v.avg_usd)}). Nến này <b class="${v.dir}">${v.dir==='up'?'tăng':'giảm'} ${pct(v.move_pct)}</b>.</p>
-        <p class="why"><b>Nghĩa là:</b> ${esc(volWhy(v))}</p>
+        ${(has4||has120)?`<div class="chart-hd"><span class="kick" style="margin:0" id="chart-title"></span>${(has4&&has120)?`<div class="seg"><button type="button" data-cm="4h" aria-pressed="${chartMode==='4h'}">4 giờ</button><button type="button" data-cm="120d" aria-pressed="${chartMode==='120d'}">120 ngày</button></div>`:''}</div>
+        <div class="fig"><svg id="chart" role="img" aria-label="Biểu đồ giá Bitcoin"></svg><div class="tip" id="chart-tip"></div></div>
+        <div class="legend" id="chart-leg"></div>`:'<p class="note">Biểu đồ chỉ có ở bản tin mới nhất.</p>'}
       </div>
       <div>
-        <div class="kick" style="margin:0 0 6px">30 nến 4H gần nhất · vạch đứt là trung bình 7 ngày</div>
-        ${bars(v)}
-        <p class="note">24 giờ qua: ${usdM(v.d24_usd)}, bằng ${num(v.d24_ratio)} lần trung bình một ngày tuần trước. Số liệu sàn Binance (BTC/USDT), đại diện cho thị trường, không phải tổng mọi sàn.</p>
+        <h3>Vùng giá trọng yếu</h3>
+        <p class="kick">Đỏ: kháng cự · Xanh: hỗ trợ</p>
+        <ul class="ladder">${rows.map(r=>`<li class="${r.t==='now'?'now':''}" style="--c:${r.t==='r'?'var(--down)':r.t==='s'?'var(--up)':'#fff'}"><span><span class="lv">${usd(r.p)}</span><small>${esc(r.l)}</small></span><span class="ds">${r.t==='now'?'':pct((r.p/s.price-1)*100)}</span></li>`).join('')}</ul>
       </div>
-    </div></section>`}
-  o+=scenSec;
-  o+=`<section style="padding-top:0;border-top:0">
-    <details><summary>Điều kiện cần theo dõi (4H)</summary><div><ul class="cond">${cond.map(([k,a,c])=>`<li style="--c:${C[k]}"><b>Nếu</b> ${esc(a)}, <b>thì</b> ${esc(c)}</li>`).join('')}</ul>
-      <p class="note">Tạo tự động từ chỉ báo, không phải tín hiệu vào lệnh. Quanh tin lớn như Fed hay CPI, nến 4H có thể quét mạnh cả hai chiều.</p></div></details>
-    <details><summary>Khối lượng giao dịch là gì, đọc thế nào?</summary><div>
-      <p style="margin-top:0"><b>Khối lượng</b> là tổng số tiền được mua bán trong một nến 4 giờ. Mỗi giao dịch có một người mua và một người bán, nên khối lượng cho biết <b>có bao nhiêu người tham gia</b>; chiều nến (tăng hay giảm) mới cho biết bên nào thắng.</p>
-      <p><b>Lớn hay nhỏ</b> so với trung bình 42 nến (7 ngày) trước đó: từ 2 lần là rất lớn, 1,3–2 lần là lớn, 0,8–1,3 lần là bình thường, 0,5–0,8 lần là nhỏ, dưới 0,5 lần là rất nhỏ.</p>
-      <p style="margin-bottom:0"><b>Đọc nhanh:</b> khối lượng lớn nghĩa là nhịp giá đó có nhiều người tham gia, nhỏ là ít người. Khối lượng thường thấp vào sáng sớm giờ Việt Nam và cuối tuần, cao khi có tin lớn.</p></div></details>
-    ${P.length>1?`<details><summary>Nhật ký các lần cập nhật</summary><div class="pl scroll"><table class="stack"><thead><tr><th>Lúc</th><th>Giá</th><th>Xu hướng 4H</th><th>RSI 4H</th><th>Khối lượng</th></tr></thead><tbody>
-      ${(()=>{const rows=P.slice(-12).reverse();return rows.map((r,k)=>{const q=rows[k+1],c=q&&q.trend!==r.trend;return `<tr class="${c?'chg':''}"><td>${esc(r.time.slice(8,10)+'/'+r.time.slice(5,7)+' '+r.time.slice(11,16))}</td><td>${usd(r.price)}</td><td class="${r.kind}">${esc(r.trend)}${c?' (mới)':''}</td><td>${r.rsi}</td><td>${esc(r.vol_label)}${r.vol_ratio?' · '+num(r.vol_ratio)+'×':''}</td></tr>`}).join('')})()}
-      </tbody></table></div></details>`:''}
+    </div>
+  </section>
+  ${(dHtml||cHtml)?`<section id="bang-chung">
+    <div class="sec-tag">03 · Phái sinh &amp; Đồng thuận</div>
+    <div class="two">${dHtml}${cHtml}</div>
+  </section>`:''}
+  <section>
+    <div class="sec-tag">04 · Kịch bản hành động</div>
+    ${(b.scenarios||[]).map(x=>`<div class="sc" style="--c:${C[x.kind]||C.side}"><h3>${x.kind==='up'?'▲':x.kind==='down'?'▼':'◆'} ${esc(x.title)}</h3><p><b>Nếu</b> ${esc(x.cond)} → ${esc(x.then)}</p></div>`).join('')}
+  </section>
+  <section style="padding-top:12px">
+    <div class="sec-tag">05 · Chi tiết kỹ thuật</div>
+    ${V.length?`<details><summary>Chỉ báo 4H (${vu} tăng · ${vd} giảm · ${vm} trung lập)</summary><div>
+      <div style="margin-bottom:8px"><span class="pill">EMA20 ${usd(h.ema20)}</span><span class="pill">EMA50 ${usd(h.ema50)}</span><span class="pill">EMA200 ${usd(h.ema200)}</span><span class="pill">Biên độ 4H ±${usd(h.atr)}</span></div>
+      ${(h.signals||[]).length?`<ul class="plain" style="margin-bottom:8px">${h.signals.map(([k,t])=>`<li style="color:${C[k]}">${esc(t)}</li>`).join('')}</ul>`:''}
+      <ul class="votes">${V.map(x=>`<li style="--c:${x[1]==='side'?'var(--mute)':C[x[1]]}"><span>${esc(x[0])}</span><b>${VT[x[1]]}</b><small>${esc(x[2])}</small></li>`).join('')}</ul>
+    </div></details>`:''}
+    ${(v||P.length>1)?`<details><summary>Khối lượng 30 nến 4H &amp; Nhật ký cập nhật</summary><div>
+      ${v?`<p style="margin:0 0 6px">Nến ${hm(v.t)}–${hm(v.t+144e5)}: <b>${usdM(v.usd)}</b> (${num(v.ratio)}× TB 7 ngày) · 24h: ${usdM(v.d24_usd)}.</p>${bars(v)}`:''}
+      ${P.length>1?`<div class="pl scroll" style="margin-top:10px"><table><thead><tr><th>Lúc</th><th>Giá</th><th>4H</th><th>RSI</th><th>KL</th></tr></thead><tbody>
+        ${(()=>{const rr=P.slice(-8).reverse();return rr.map((r,k)=>{const q=rr[k+1],cc=q&&q.trend!==r.trend;return `<tr class="${cc?'chg':''}"><td>${esc(r.time.slice(8,10)+'/'+r.time.slice(5,7)+' '+r.time.slice(11,16))}</td><td>${usd(r.price)}</td><td class="${r.kind}">${esc(r.trend)}</td><td>${r.rsi}</td><td>${r.vol_ratio?num(r.vol_ratio)+'×':esc(r.vol_label)}</td></tr>`}).join('')})()}
+      </tbody></table></div>`:''}
+    </div></details>`:''}
+    ${((b.watch||[]).length||(b.events||[]).length)?`<details><summary>Cần theo dõi &amp; Lịch sự kiện</summary><div>
+      ${(b.watch||[]).length?`<ul class="plain">${b.watch.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+      ${(b.events||[]).length?`<dl class="ev">${b.events.map(e=>`<dt>${esc(e.date)}</dt><dd>${esc(e.text)}</dd>`).join('')}</dl>`:''}
+    </div></details>`:''}
   </section>`;
-  return o;
 }
 
 function panelTin(b){
   return `<section><div class="two">
-    <div><h2>Tin đáng chú ý</h2><p class="kick">Tổng hợp từ các trang tin, có đường dẫn bài gốc</p>
+    <div><h2>Tin đáng chú ý</h2><p class="kick">Tổng hợp tin mới kèm nguồn gốc</p>
       <ul class="news">${(b.news||[]).map(n=>`<li><b>${esc(n.title)}</b>${n.note?`<p>${esc(n.note)}</p>`:''}<div class="src">Nguồn: <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.source)}</a></div></li>`).join('')}</ul></div>
-    <div><h2>Các nguồn nói gì</h2><p class="kick">Nhận định từ nhiều phía, ghi đúng ai nói gì</p>
-      <ul class="news">${(b.views||[]).map(v=>{const k=v.stance==='Tăng'?'up':v.stance==='Giảm'?'down':'side';return `<li><b>${esc(v.source)}<span class="stance" style="--c:${C[k]}">${esc(v.stance)}</span></b><p>${esc(v.text)}</p>${v.url?`<div class="src"><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">Đọc bài gốc</a></div>`:''}</li>`}).join('')}</ul></div>
+    <div><h2>Các nguồn nói gì</h2><p class="kick">Nhận định tổ chức &amp; chuyên gia</p>
+      <ul class="news">${(b.views||[]).map(v=>{const k=v.stance==='Tăng'?'up':v.stance==='Giảm'?'down':'side';return `<li><b>${esc(v.source)}<span class="stance" style="--c:${C[k]}">${esc(v.stance)}</span></b><p>${esc(v.text)}</p>${v.url?`<div class="src"><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">Nguồn gốc</a></div>`:''}</li>`}).join('')}</ul></div>
   </div></section>
   <section><div class="two">
     <div class="learn" id="learn" aria-live="polite"></div>
-    <details style="border-top:0"><summary>Cách cài bản tin lên điện thoại</summary><div>
-      Địa chỉ app: <b>mcuong9266-crypto.github.io/btc-ban-tin</b><br>
-      <b>iPhone (Safari):</b> bấm nút Chia sẻ, chọn <b>Thêm vào MH chính</b>.<br>
-      <b>Android (Chrome):</b> bấm dấu ⋮, chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.<br>
-      App mở toàn màn hình, không cần đăng nhập, vẫn xem được bản gần nhất khi mất mạng.</div></details>
+    <details style="border-top:0"><summary>Cài bản tin lên màn hình chính</summary><div>
+      <b>iPhone (Safari):</b> Chia sẻ → <b>Thêm vào MH chính</b>.<br>
+      <b>Android (Chrome):</b> Dấu ⋮ → <b>Cài đặt ứng dụng</b>.</div></details>
   </div></section>`;
+}
+
+function drawMainChart(s){
+  const h=s.h4,dm=d=>`${d.getUTCDate()}/${d.getUTCMonth()+1}`;
+  const use4=chartMode==='4h'&&h?.closes;
+  const title=$('#chart-title'),leg=$('#chart-leg');
+  if(use4){
+    if(title)title.textContent='Biểu đồ 4 giờ (10 ngày)';
+    if(leg)leg.innerHTML='<span><i style="background:var(--ink)"></i>Giá 4H</span><span><i style="background:var(--blue)"></i>EMA20</span><span><i style="background:#9aa0ab"></i>EMA50</span><span><i style="background:var(--down)"></i>KC</span><span><i style="background:var(--up)"></i>HT</span>';
+    chart({id:'chart',pts:h.closes,series:[[h.ema50_series,'#9aa0ab','2 4'],[h.ema20_series,'var(--blue)','']],
+      zones:[...(h.resistance||[]).slice(0,2).map(p=>[p,'down','KC']),...(h.support||[]).slice(0,2).map(p=>[p,'up','HT'])],zh:(h.atr||0)*.15,
+      tick:d=>d.getUTCHours()===0&&Math.floor(d.getTime()/864e5)%2===0?dm(d):'',
+      fmt:d=>`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,'0')}h`});
+  }else if(s.closes){
+    if(title)title.textContent='Biểu đồ ngày (120 ngày)';
+    if(leg)leg.innerHTML='<span><i style="background:var(--ink)"></i>Giá đóng cửa</span><span><i style="background:var(--blue)"></i>MA50</span><span><i style="background:#9aa0ab"></i>MA200</span>';
+    chart({id:'chart',pts:s.closes,series:[[s.sma200_series,'#9aa0ab','2 4'],[s.sma50_series,'var(--blue)','']],
+      zones:[...(s.resistance||[]).slice(0,1).map(p=>[p,'down','KC']),...(s.support||[]).slice(0,1).map(p=>[p,'up','HT'])],zh:0,
+      tick:d=>d.getUTCDate()===1?'Th'+(d.getUTCMonth()+1):'',fmt:dm});
+  }
 }
 
 function render(){
   const b=data.bulletins[cur],s=b.snapshot;
-  $('#when').textContent=`Bản tin ${ddmm(b.date)} · cập nhật lúc ${(s.time||'').slice(11,16)}`;
+  if(chartMode==='4h'&&!s.h4?.closes&&s.closes)chartMode='120d';
+  $('#when').textContent=`${ddmm(b.date)} · lúc ${(s.time||'').slice(11,16)}`;
   $('#p-tong').innerHTML=panelTong(b,s);
   $('#p-tin').innerHTML=panelTin(b);
   const cm=consensusMeta(b);
   $('#t-tong').innerHTML='Tổng quan'+(cur===0&&(s.h4?.highlight||cm?.alert)?'<span class="dot" role="img" aria-label="có tín hiệu nổi bật"></span>':'');
   document.querySelectorAll('[data-go]').forEach(btn=>{btn.onclick=()=>{$('#'+btn.dataset.go)?.scrollIntoView({behavior:'smooth'})}});
-  const dm=d=>`${d.getUTCDate()}/${d.getUTCMonth()+1}`;
-  if(s.closes)chart({id:'chart',pts:s.closes,series:[[s.sma200_series,'#9aa0ab','2 4'],[s.sma50_series,'var(--blue)','']],
-    zones:[...(s.resistance||[]).slice(0,1).map(p=>[p,'down','KC']),...(s.support||[]).slice(0,1).map(p=>[p,'up','HT'])],zh:0,
-    tick:d=>d.getUTCDate()===1?'Th'+(d.getUTCMonth()+1):'',fmt:dm});
-  const h=s.h4;
-  if(h&&h.closes)chart({id:'chart4',pts:h.closes,series:[[h.ema50_series,'#9aa0ab','2 4'],[h.ema20_series,'var(--blue)','']],
-    zones:[...(h.resistance||[]).map(p=>[p,'down','KC']),...(h.support||[]).map(p=>[p,'up','HT'])],zh:(h.atr||0)*.15,
-    tick:d=>d.getUTCHours()===0&&Math.floor(d.getTime()/864e5)%2===0?dm(d):'',
-    fmt:d=>`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,'0')}h`});
+  document.querySelectorAll('[data-cm]').forEach(btn=>{btn.onclick=()=>{chartMode=btn.dataset.cm;document.querySelectorAll('[data-cm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cm===chartMode));drawMainChart(s)}});
+  drawMainChart(s);
   gi=dayNo(b.date);learn();
 }
 
@@ -495,7 +414,7 @@ function chart({id,pts,series,zones=[],zh=0,tick,fmt}){
   const svg=$('#'+id),tip=$('#'+id+'-tip');if(!svg)return;
   const draw=()=>{
     const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
-    const pad={l:6,r:W<520?50:62,t:12,b:24},ref=pts.at(-1)[1];
+    const pad={l:6,r:W<520?48:58,t:10,b:22},ref=pts.at(-1)[1];
     const all=[...pts.map(p=>p[1]),...series.flatMap(x=>x[0]),...zones.map(z=>z[0]).filter(v=>Math.abs(v/ref-1)<.15)];
     const lo=Math.min(...all)*.985,hi=Math.max(...all)*1.015;
     const x=k=>pad.l+k/(pts.length-1)*(W-pad.l-pad.r),y=v=>pad.t+(hi-v)/(hi-lo)*(H-pad.t-pad.b);
@@ -505,15 +424,15 @@ function chart({id,pts,series,zones=[],zh=0,tick,fmt}){
     const lx=x(pts.length-1),ly=y(pts.at(-1)[1]);
     const used=[],zs=zones.filter(([v])=>v>lo&&v<hi);
     const band=zs.map(([v,c])=>{const col=`var(--${c})`,y0=y(Math.min(hi,v+zh)),y1=y(Math.max(lo,v-zh));
-      return `${zh?`<rect x="${pad.l}" y="${y0}" width="${W-pad.l-pad.r}" height="${Math.max(4,y1-y0)}" fill="${col}" opacity=".1"/>`:''}<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="5 4"/>`}).join('');
+      return `${zh?`<rect x="${pad.l}" y="${y0}" width="${W-pad.l-pad.r}" height="${Math.max(4,y1-y0)}" fill="${col}" opacity=".09"/>`:''}<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="5 4"/>`}).join('');
     const labs=zs.map(([v,c,l])=>{const yc=y(v);if(!used.every(u=>Math.abs(u-yc)>16))return'';used.push(yc);
-      return `<text x="${pad.l+4}" y="${yc-4}" font-size="11.5" font-weight="700" fill="var(--${c})" paint-order="stroke" stroke="#fff" stroke-width="3">${l} ${usd(v)}</text>`}).join('');
-    svg.innerHTML=`${ticks.map(t=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${W-pad.r+6}" y="${y(t)+4}" font-size="11" fill="var(--mute)">${(t/1000).toFixed(hi-lo<12000?1:0)}k</text>`).join('')}
-    ${tk.map(([k,l])=>`<text x="${x(k)}" y="${H-6}" font-size="11" fill="var(--mute)" text-anchor="middle">${l}</text>`).join('')}
+      return `<text x="${pad.l+4}" y="${yc-4}" font-size="11" font-weight="700" fill="var(--${c})" paint-order="stroke" stroke="#fff" stroke-width="3">${l} ${usd(v)}</text>`}).join('');
+    svg.innerHTML=`${ticks.map(t=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${W-pad.r+5}" y="${y(t)+4}" font-size="10.5" fill="var(--mute)">${(t/1000).toFixed(hi-lo<12000?1:0)}k</text>`).join('')}
+    ${tk.map(([k,l])=>`<text x="${x(k)}" y="${H-5}" font-size="10.5" fill="var(--mute)" text-anchor="middle">${l}</text>`).join('')}
     ${band}
-    ${series.map(([a,col,dash])=>`<path d="${line(a)}" fill="none" stroke="${col}" stroke-width="1.8" ${dash?`stroke-dasharray="${dash}"`:''}/>`).join('')}
-    <path d="${pl}" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${lx}" cy="${ly}" r="5" fill="var(--btc)" stroke="#fff" stroke-width="2.5"/>
+    ${series.map(([a,col,dash])=>`<path d="${line(a)}" fill="none" stroke="${col}" stroke-width="1.7" ${dash?`stroke-dasharray="${dash}"`:''}/>`).join('')}
+    <path d="${pl}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${lx}" cy="${ly}" r="4.5" fill="var(--btc)" stroke="#fff" stroke-width="2"/>
     ${labs}
     <line class="hl" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--ink)" stroke-opacity=".3" visibility="hidden"/>`;
     const hl=svg.querySelector('.hl');
