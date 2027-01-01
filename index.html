@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f4f6f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bản tin BTC">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -11,158 +11,227 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Bản tin Bitcoin</title>
-<meta name="claude:search" content="Bản tin Bitcoin tiếng Việt tối giản cập nhật sau mỗi nến 4 giờ. Hai tab ngang: Tổng quan (giá, cảnh báo đồng thuận Long/Short, biểu đồ 4H/120 ngày, phái sinh Binance Futures, kịch bản, vùng giá) và Thông tin (tin tức, nhận định).">
+<meta name="claude:search" content="Bản tin Bitcoin tiếng Việt tối giản, hiện đại dạng thẻ mượt mà, cập nhật mỗi 4 giờ với cảnh báo đồng thuận Long/Short và phái sinh Binance Futures.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#10131a;--mute:#5b6070;--line:#e3e3e0;--rule:#10131a;--soft:#f5f5f2;
---down:#c1121f;--up:#13794a;--blue:#0b4f8a;--btc:#e8820c;--serif:"Literata",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:105px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--sans);overflow-x:clip}
-a{color:var(--blue)}
-.wrap{max-width:1100px;margin:0 auto;padding-left:max(4.5vw,14px,env(safe-area-inset-left,0px));padding-right:max(4.5vw,14px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;text-wrap:balance;font-weight:700}
-h2{font-size:clamp(21px,2.8vw,27px);margin:0 0 3px}
-h3{font-size:17.5px;font-weight:600;margin:0 0 6px}
-.kick{font-size:13px;font-weight:500;color:var(--mute);margin:0 0 10px}
-.sec-tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
-.mast{padding-top:12px;text-align:center}
-.mast h1{font-size:clamp(26px,5vw,40px);letter-spacing:-.01em}
-.mast .meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;border-top:2px solid var(--rule);margin-top:8px;padding:6px 0;font-size:13px;color:var(--mute)}
-.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;margin:0 auto}
-.tabs button{font:600 15.5px var(--sans);min-height:46px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);cursor:pointer;padding:0 6px}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
-.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px 0;border-top:1px solid var(--line)}
-.days button{flex:none;font:500 13.5px var(--sans);min-height:32px;padding:0 11px;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-.days button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-section{padding-block:clamp(16px,2.5vw,26px)}
-section+section{border-top:1px solid var(--line)}
-.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.8vw,34px);align-items:start}
-.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,2.8vw,34px);align-items:start}
-.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.price b{font-family:var(--serif);font-size:clamp(34px,6vw,44px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.price span{color:var(--mute);font-size:14px}
-.chg{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 12px;font-weight:600;font-size:14px}
-.up{color:var(--up)}.down{color:var(--down)}
-.headline{font-family:var(--serif);font-size:clamp(21px,3vw,28px);line-height:1.2;font-weight:700;margin:0 0 10px;text-wrap:balance}
-.newbox{border-left:3px solid var(--ink);padding:2px 0 2px 12px;margin:10px 0 0;font-size:14.5px}
-.newbox p{margin:0}
-.chart-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft)}
-.seg button{font:600 12.5px var(--sans);padding:5px 11px;border:0;background:none;color:var(--mute);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.fig{position:relative;min-height:245px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:5px}
-.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:3px 8px;border-radius:4px;white-space:nowrap;opacity:0;transform:translate(-50%,-125%)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--line);margin-top:16px}
-.stats>div{padding:10px 10px 10px 0}
-.stats>div+div{padding-left:12px;border-left:1px solid var(--line)}
-.stats .k{font-size:12.5px;color:var(--mute);font-weight:500}
-.stats .v{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.2;white-space:nowrap;margin-top:1px}
-.stats p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.35}
-.ls-alert{border:2px solid var(--c);border-left-width:5px;background:var(--soft);padding:10px 13px;margin:0 0 14px}
-.ls-alert .ls-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.ls-alert b{font-family:var(--serif);font-size:18px;color:var(--c);line-height:1.2}
-.ls-alert p{margin:4px 0 0;font-size:14.5px;line-height:1.45}
-.ls-alert button{margin-top:7px;font:600 13px var(--sans);min-height:32px;padding:0 10px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
-.hot{border:1.5px solid var(--c);padding:9px 12px;margin:0 0 12px;font-size:14.5px}
-.hot b{color:var(--c)}
-.vbar{display:flex;gap:3px;height:9px;margin:8px 0 8px}
-.vbar i{flex:1;background:var(--c)}
-.sigs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.sigs li{padding:9px 0;border-bottom:1px solid var(--line)}
-.sigs .sh{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.sigs .sn{font-weight:700;font-size:14.5px}
-.sigs .sb{font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
-.sigs .sm{font-size:12.5px;color:var(--mute);margin:2px 0 3px}
-.sigs .sm b{color:var(--ink);font-weight:600}
-.sigs p{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
-.ls-row{margin:0 0 10px}
-.ls-row .ls-lb{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin-bottom:3px;flex-wrap:wrap}
-.ls-bar{display:flex;height:9px;overflow:hidden;border-radius:2px;background:var(--line)}
-.ls-bar i.l{background:var(--up)}.ls-bar i.s{background:var(--down)}
-.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
-.dgrid .k{font-size:12px;color:var(--mute)}
-.dgrid .v{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.2}
-.dgrid small{display:block;font-size:12px;color:var(--mute)}
-.sc{border-top:1px solid var(--line);padding:9px 0}
-.sc:first-of-type{border-top:0;padding-top:0}
-.sc h3{font-size:16.5px;color:var(--c);margin:0 0 3px}
-.sc p{margin:0;font-size:14.5px;line-height:1.45}
-.ladder{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.ladder li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:baseline}
-.ladder .lv{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--c)}
-.ladder small{color:var(--mute);font-size:12.5px;margin-left:6px}
-.ladder .ds{color:var(--mute);font-size:12.5px;white-space:nowrap}
-.ladder li.now{background:var(--ink);color:#fff;padding-inline:8px}
-.ladder li.now .lv,.ladder li.now small,.ladder li.now .ds{color:#fff}
-.pill{display:inline-block;font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:1px 8px;margin:0 5px 5px 0;white-space:nowrap}
-.votes{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
-.votes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
-.votes b{color:var(--c);white-space:nowrap}
-.votes small{grid-column:1/-1;font-size:12.5px;color:var(--mute)}
-.bars{display:block;width:100%;height:110px}
-ul.plain{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14.5px}
-.ev{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:14.5px}
-.ev dt{font-weight:700;white-space:nowrap}.ev dd{margin:0}
-details{border-top:1px solid var(--line)}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;font-size:14.5px;min-height:44px;display:flex;align-items:center}
-details>div{padding-bottom:12px;font-size:14.5px}
-.pl table{border-collapse:collapse;width:100%}
-.pl td,.pl th{padding:6px 5px;border-bottom:1px solid var(--line);text-align:left;font-size:13.5px;white-space:nowrap}
-.pl tr.chg td{background:var(--soft);font-weight:700}
-.scroll{overflow-x:auto}
-.news{list-style:none;margin:0;padding:0}
-.news li{padding:10px 0;border-bottom:1px solid var(--line)}
-.news li:first-child{padding-top:0}
-.news b{font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.3;display:block}
-.news p{margin:3px 0 0;font-size:14.5px}
-.news .src{font-size:12.5px;color:var(--mute);margin-top:3px}
-.stance{font-size:12.5px;font-weight:700;margin-left:6px;color:var(--c)}
-.learn{background:var(--soft);padding:14px 16px}
-.learn .term{font-family:var(--serif);font-size:20px;font-weight:700;margin:2px 0 4px}
-.learn p{margin:0;font-size:14.5px}
-.learn button{margin-top:9px;font:600 14px var(--sans);min-height:38px;padding:0 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--btc);margin-left:6px;vertical-align:middle}
-.note{font-size:13px;color:var(--mute);margin:8px 0 0}
-.empty{padding:48px 0;text-align:center;color:var(--mute)}
-[hidden]{display:none!important}
-@media(max-width:760px){
-  .lead,.two{grid-template-columns:minmax(0,1fr)}
-  .fig{min-height:220px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stats>div{padding:9px 8px 9px 0;border-bottom:1px solid var(--line)}
-  .stats>div:nth-child(odd){border-left:0;padding-left:0}
-  .stats>div:nth-child(even){border-left:1px solid var(--line);padding-left:10px}
-  .stats>div:nth-last-child(-n+2){border-bottom:0}
-  .stats .v{font-size:17.5px}
+:root{
+  color-scheme:light;
+  --bg:#f2f5f9;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --sub:#475569;
+  --mute:#64748b;
+  --line:#e2e8f0;
+  --soft:#f8fafc;
+  --up:#059669;
+  --up-bg:#ecfdf5;
+  --up-bd:#a7f3d0;
+  --down:#dc2626;
+  --down-bg:#fef2f2;
+  --down-bd:#fecaca;
+  --blue:#2563eb;
+  --blue-bg:#eff6ff;
+  --btc:#f59e0b;
+  --btc-bg:#fffbeb;
+  --radius:20px;
+  --shadow:0 2px 12px rgba(15,23,42,.045),0 1px 2px rgba(15,23,42,.03);
+  --sans:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip;padding-bottom:32px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:780px;margin:0 auto;padding-inline:max(14px,env(safe-area-inset-left,0px))}
+
+/* Sticky Top Header */
+.top{position:sticky;top:0;z-index:20;background:rgba(242,245,249,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,232,240,.8)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 8px}
+.brand{display:flex;align-items:center;gap:9px}
+.btc-ico{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-weight:800;font-size:17px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(245,158,11,.28)}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.live{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);font-weight:500}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--up);position:relative;flex:none}
+.pulse-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--up);animation:pulseRing 2s var(--ease) infinite}
+
+/* Main Tabs (Segmented Pill) */
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#e6ebf2;padding:3px;border-radius:13px;position:relative}
+.tabs button{font:600 14px var(--sans);min-height:38px;border:0;background:none;color:var(--sub);cursor:pointer;border-radius:10px;transition:color .22s,background .22s,box-shadow .22s,transform .15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs button:active{transform:scale(.97)}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.tab-dot{width:7px;height:7px;border-radius:50%;background:var(--btc);animation:pulseSoft 1.8s ease-in-out infinite}
+
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0 9px}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;font:600 12.5px var(--sans);padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;transition:all .2s var(--ease)}
+.days button:active{transform:scale(.95)}
+.days button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 2px 6px rgba(15,23,42,.18)}
+
+/* Cards & Animations */
+.stack{display:grid;gap:12px;padding-top:12px}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:1px solid rgba(226,232,240,.7);opacity:0;transform:translateY(14px);animation:cardIn .48s var(--ease) forwards;animation-delay:calc(var(--i,0) * 65ms)}
+.card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.card-title{font-size:15px;font-weight:700;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
+.card-sub{font-size:12px;color:var(--mute);font-weight:500}
+
+/* Hero Price Card */
+.price-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price-val{font-size:clamp(32px,8vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.price-vnd{font-size:13px;color:var(--mute);font-weight:500;margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;font-variant-numeric:tabular-nums}
+.badge.up{background:var(--up-bg);color:var(--up)}
+.badge.down{background:var(--down-bg);color:var(--down)}
+.badge.side{background:var(--blue-bg);color:var(--blue)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:8px;background:var(--soft);border:1px solid var(--line);color:var(--sub);font-variant-numeric:tabular-nums}
+.chip.up{color:var(--up);background:var(--up-bg);border-color:var(--up-bd)}
+.chip.down{color:var(--down);background:var(--down-bg);border-color:var(--down-bd)}
+.headline{font-size:15.5px;font-weight:600;line-height:1.45;margin:12px 0 0;color:var(--ink)}
+
+/* Chart */
+.chart-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px}
+.seg{display:inline-flex;background:var(--bg);padding:3px;border-radius:10px;gap:2px}
+.seg button{font:600 12px var(--sans);padding:5px 11px;border:0;border-radius:8px;background:none;color:var(--mute);cursor:pointer;transition:all .2s var(--ease)}
+.seg button:active{transform:scale(.95)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(15,23,42,.08)}
+.fig{position:relative;height:215px;margin-inline:-4px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-130%);transition:opacity .15s;box-shadow:0 4px 12px rgba(15,23,42,.2)}
+.draw-line{stroke-dasharray:1400;stroke-dashoffset:1400;animation:drawLine .95s var(--ease) forwards}
+.fade-area{opacity:0;animation:fadeIn .7s ease .25s forwards}
+.chart-pulse{transform-box:fill-box;transform-origin:center;animation:svgPulse 2s var(--ease) infinite}
+
+/* 4 Mini KPI Tiles */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+@media(min-width:600px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;transition:transform .2s var(--ease)}
+.kpi:hover{transform:translateY(-1px)}
+.kpi .k{font-size:11.5px;color:var(--mute);font-weight:600}
+.kpi .v{font-size:15.5px;font-weight:800;margin-top:2px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Consensus Alert Card */
+.alert-banner{position:relative;overflow:hidden;border-radius:15px;padding:12px 14px;margin-bottom:12px;border:1.5px solid var(--c-bd);background:var(--c-bg)}
+.alert-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:shimmer 3.6s ease-in-out infinite}
+.alert-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.alert-top b{font-size:14.5px;font-weight:800;color:var(--c)}
+.alert-banner p{margin:5px 0 0;font-size:13.5px;color:var(--ink);line-height:1.45;position:relative;z-index:1}
+
+/* Meter / Split Bar */
+.meter-wrap{margin:6px 0 12px}
+.meter-lbl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.meter-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#e2e8f0;gap:2px}
+.meter-bar i{display:block;height:100%;width:0;transition:width .85s var(--ease);border-radius:99px}
+.meter-bar i.l{background:linear-gradient(90deg,#10b981,#059669)}
+.meter-bar i.n{background:#cbd5e1}
+.meter-bar i.s{background:linear-gradient(90deg,#ef4444,#dc2626)}
+
+/* Expandable Source Accordion List */
+.src-list{display:grid;gap:6px}
+.src-item{border:1px solid var(--line);border-radius:13px;background:var(--soft);overflow:hidden;transition:border-color .2s,background .2s}
+.src-item[data-open=true]{background:#fff;border-color:#cbd5e1;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.src-btn{width:100%;border:0;background:none;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left;font-family:var(--sans)}
+.src-left{display:flex;align-items:center;gap:8px;min-width:0}
+.tag-side{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;flex:none;letter-spacing:.02em}
+.tag-side.up{background:var(--up-bg);color:var(--up)}
+.tag-side.down{background:var(--down-bg);color:var(--down)}
+.tag-side.side{background:#e2e8f0;color:var(--sub)}
+.src-name{font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src-meta{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src-right{display:flex;align-items:center;gap:6px;flex:none}
+.zone-pill{font-size:11.5px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);padding:2px 7px;border-radius:7px;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{width:16px;height:16px;color:var(--mute);transition:transform .25s var(--ease);flex:none}
+.src-item[data-open=true] .chev{transform:rotate(180deg)}
+.src-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s var(--ease)}
+.src-item[data-open=true] .src-body{grid-template-rows:1fr}
+.src-body>div{overflow:hidden}
+.src-body p{margin:0;padding:0 12px 11px;font-size:13.5px;color:var(--sub);line-height:1.5;border-top:1px dashed var(--line);padding-top:8px}
+
+/* Derivatives Mini Grid */
+.d-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.d-box{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 10px;text-align:center}
+.d-box .k{font-size:11px;color:var(--mute);font-weight:600}
+.d-box .v{font-size:14.5px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.d-box small{display:block;font-size:11px;color:var(--mute);margin-top:1px}
+
+/* Interactive Multi-Mode Panel */
+.panel-body{animation:fadeUp .28s var(--ease)}
+.ladder{display:grid;gap:6px}
+.lv-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13.5px}
+.lv-row.now{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 4px 12px rgba(15,23,42,.16)}
+.lv-row .p{font-weight:800;font-variant-numeric:tabular-nums;color:var(--c)}
+.lv-row.now .p,.lv-row.now small,.lv-row.now .ds{color:#fff}
+.lv-row small{color:var(--mute);margin-left:6px;font-weight:500}
+.lv-row .ds{font-size:12px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+
+.sc-list{display:grid;gap:8px}
+.sc-card{border-radius:13px;padding:11px 13px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--c)}
+.sc-card h3{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--c)}
+.sc-card p{margin:0;font-size:13.5px;color:var(--sub);line-height:1.45}
+
+.vote-list{display:grid;gap:6px;margin-top:8px}
+.vote-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:11px;background:var(--soft);font-size:13px}
+.vote-row b{color:var(--c);font-weight:700}
+.vote-row small{display:block;color:var(--mute);font-size:11.5px}
+.vol-svg{display:block;width:100%;height:96px;margin-top:8px}
+.vol-bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:growBar .55s var(--ease) forwards;animation-delay:calc(var(--k,0) * 14ms)}
+.pulse-tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+.pulse-tbl th,.pulse-tbl td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.pulse-tbl th{color:var(--mute);font-weight:600}
+
+/* News / Info Tab */
+.news-list{display:grid;gap:10px}
+.news-item{padding:12px 13px;border-radius:14px;background:var(--soft);border:1px solid var(--line);transition:transform .2s var(--ease)}
+.news-item:hover{transform:translateY(-1px)}
+.news-item b{display:block;font-size:14.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+.news-item p{margin:4px 0 0;font-size:13.5px;color:var(--sub);line-height:1.45}
+.news-item .src{margin-top:6px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.learn-btn{margin-top:10px;font:600 13px var(--sans);padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:all .15s}
+.learn-btn:active{transform:scale(.96)}
+
+.foot{text-align:center;font-size:12px;color:var(--mute);padding:16px 8px 0;line-height:1.5}
+.empty{padding:48px 16px;text-align:center;color:var(--mute)}
+[hidden]{display:none!important}
+.up-t{color:var(--up)}.down-t{color:var(--down)}.side-t{color:var(--blue)}
+
+@keyframes cardIn{to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+@keyframes growBar{to{transform:scaleY(1)}}
+@keyframes pulseRing{0%{transform:scale(.8);opacity:.85}100%{transform:scale(2.1);opacity:0}}
+@keyframes svgPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
+@keyframes pulseSoft{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+@keyframes shimmer{0%,60%{transform:translateX(-120%)}100%{transform:translateX(140%)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
 </style>
 </head>
 <body>
-<header class="mast wrap">
-  <h1>Bản tin Bitcoin</h1>
-  <div class="meta"><span id="when">Đang tải…</span><span>Cập nhật 4H: 3:05 · 7:05 · 11:05 · 15:05 · 19:05 · 23:05</span></div>
-</header>
-<div class="bar">
+<header class="top">
   <div class="wrap">
-    <div class="tabs" role="tablist" aria-label="Chọn mục">
-      <button type="button" role="tab" id="t-tong" aria-controls="p-tong" aria-selected="true">Tổng quan</button>
-      <button type="button" role="tab" id="t-tin" aria-controls="p-tin" aria-selected="false">Thông tin</button>
+    <div class="top-in">
+      <div class="brand">
+        <div class="btc-ico" aria-hidden="true">₿</div>
+        <div>
+          <h1>Bản tin Bitcoin</h1>
+          <div class="live"><span class="pulse-dot"></span><span id="when">Đang tải…</span></div>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Chọn mục" style="min-width:190px">
+        <button type="button" role="tab" id="t-tong" aria-controls="p-tong" aria-selected="true">Tổng quan</button>
+        <button type="button" role="tab" id="t-tin" aria-controls="p-tin" aria-selected="false">Thông tin</button>
+      </div>
     </div>
     <nav class="days" id="days" aria-label="Chọn ngày"></nav>
   </div>
-</div>
+</header>
+
 <main class="wrap">
-  <div id="p-tong" role="tabpanel" aria-labelledby="t-tong"><div class="empty">Đang tải bản tin…</div></div>
+  <div id="p-tong" role="tabpanel" aria-labelledby="t-tong"><div class="empty">Đang tải dữ liệu…</div></div>
   <div id="p-tin" role="tabpanel" aria-labelledby="t-tin" hidden></div>
-  <p class="note" style="margin-bottom:24px"><b>Lưu ý:</b> Tổng hợp dữ liệu thị trường, phái sinh Binance, Telegram và chuyên gia mỗi 4 giờ. Quyết định vào lệnh và quản trị rủi ro là của bạn.</p>
+  <p class="foot">Cập nhật tự động sau mỗi nến 4H (3:05 · 7:05 · 11:05 · 15:05 · 19:05 · 23:05).<br>Tổng hợp dữ liệu thị trường để tham khảo — quyết định giao dịch thuộc về bạn.</p>
 </main>
 
 <script>
@@ -171,47 +240,31 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
 const pct=n=>(n>0?'+':'')+n.toFixed(1).replace('.',',')+'%';
-const ddmm=d=>{const [y,m,dd]=String(d).split('-');return `${dd}/${m}/${y}`};
+const ddmm=d=>{const [y,m,dd]=String(d).split('-');return `${dd}/${m}`};
 const safeUrl=u=>/^https?:\/\//.test(u||'')?u:'#';
 const C={up:'var(--up)',down:'var(--down)',side:'var(--blue)'};
 const hm=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
-const usdM=n=>n>=1e9?'$'+(n/1e9).toFixed(2).replace('.',',')+' tỷ':'$'+Math.round(n/1e6).toLocaleString('vi-VN')+' triệu';
+const usdM=n=>n>=1e9?'$'+(n/1e9).toFixed(2).replace('.',',')+' tỷ':'$'+Math.round(n/1e6).toLocaleString('vi-VN')+' tr';
 const num=(n,d=1)=>n.toFixed(d).replace('.',',');
 
 const GLOSS=[
- ['Pivot (điểm xoay)','Mức giá cân bằng tính từ đỉnh, đáy và giá đóng cửa hôm trước; R1/R2 phía trên và S1/S2 phía dưới là mốc tham chiếu trong ngày.'],
- ['Đường MA200','Giá trung bình 200 ngày gần nhất; trên MA200 thường là xu hướng dài hạn tăng, dưới là giảm.'],
- ['RSI','Chỉ số 0–100 đo tốc độ tăng giảm giá; dưới 30 là quá bán, trên 70 là quá mua.'],
- ['MACD','So sánh hai đường trung bình nhanh và chậm để xem đà tăng hay giảm đang mạnh lên hay yếu đi.'],
- ['Funding rate','Phí định kỳ giữa phe Long và Short trên hợp đồng vĩnh cửu; dương cao nghĩa là phe Long đông, âm nghĩa là phe Short đông.'],
- ['Open Interest (OI)','Tổng giá trị các hợp đồng phái sinh đang mở; OI tăng mạnh nghĩa là đòn bẩy đang đổ thêm vào thị trường.'],
+ ['Funding rate','Phí định kỳ giữa phe Long và Short trên hợp đồng vĩnh cửu. Dương cao = Long đông; âm = Short đông.'],
+ ['Open Interest (OI)','Tổng giá trị các hợp đồng phái sinh đang mở. OI tăng mạnh báo hiệu đòn bẩy mới đổ vào thị trường.'],
  ['Top Trader Long/Short','Tỷ lệ vị thế của top 20% tài khoản có ký quỹ lớn nhất trên Binance Futures.'],
- ['Short squeeze','Giá bật tăng khiến phe Short buộc mua lại cắt lỗ, đẩy giá vọt lên nhanh hơn.'],
+ ['Short squeeze','Giá bật tăng buộc phe Short mua lại cắt lỗ, đẩy giá tăng vọt nhanh hơn.'],
+ ['MVRV','Tỷ lệ vốn hóa thị trường so với giá vốn trung bình on-chain; dưới 1 là vùng định giá thấp lịch sử.'],
+ ['RSI','Chỉ số 0–100 đo sức mạnh giá; dưới 30 là quá bán, trên 70 là quá mua.'],
  ['Hỗ trợ & Kháng cự','Hỗ trợ là vùng giá từng bật lên; kháng cự là vùng giá từng bị đẩy xuống.'],
- ['MVRV','Tỷ lệ vốn hóa thị trường so với giá vốn trung bình on-chain; dưới 1 thường là vùng định giá thấp lịch sử.'],
- ['ETF Bitcoin giao ngay','Quỹ nắm giữ Bitcoin thật trên sàn Mỹ; dòng tiền vào/ra phản ánh lực mua của tổ chức.']
+ ['Pivot','Mức giá cân bằng tính từ phiên hôm trước, làm mốc tham chiếu trong ngày.']
 ];
-let gi=0;
-function dayNo(d){const [y,m,dd]=String(d).split('-').map(Number);return Math.floor(Date.UTC(y,m-1,dd)/864e5)}
-function learn(){const [t,x]=GLOSS[((gi%GLOSS.length)+GLOSS.length)%GLOSS.length],el=$('#learn');if(!el)return;
-  el.innerHTML=`<div class="kick" style="margin:0">Khái niệm nhanh</div><div class="term">${esc(t)}</div><p>${esc(x)}</p><button type="button" id="more">Khái niệm khác</button>`;
-  $('#more').onclick=()=>{gi++;learn()}}
 
-let data=null,cur=0,tab=localStorage.getItem('btc-tab')||'tong',chartMode='4h';
-function trendD(s){const i=s.ind,p=s.price;
-  if(p<i.sma200&&i.sma50<i.sma200)return['Giảm','down'];
-  if(p>i.sma200&&i.sma50>i.sma200)return['Tăng','up'];
-  return['Chưa rõ','side']}
+let data=null,cur=0,tab=localStorage.getItem('btc-tab')||'tong',chartMode='4h',subTab='levels',gi=0;
+function dayNo(d){const [y,m,dd]=String(d).split('-').map(Number);return Math.floor(Date.UTC(y,m-1,dd)/864e5)}
+function trendD(s){const i=s.ind,p=s.price;if(p<i.sma200&&i.sma50<i.sma200)return['Giảm','down'];if(p>i.sma200&&i.sma50>i.sma200)return['Tăng','up'];return['Đi ngang','side']}
 function trend4(h,p){
   const bear=h.ema20<h.ema50&&h.ema50<h.ema200,bull=h.ema20>h.ema50&&h.ema50>h.ema200;
-  if(p<h.ema200){
-    if(p<h.ema20&&p<h.ema50&&bear)return['Giảm mạnh','down'];
-    if(p>=h.ema20)return['Giảm, đang hồi','down'];
-    return['Giảm','down'];
-  }
-  if(p>h.ema20&&p>h.ema50&&bull)return['Tăng mạnh','up'];
-  if(p<h.ema20)return['Tăng, điều chỉnh','up'];
-  return['Tăng','up'];
+  if(p<h.ema200){if(p<h.ema20&&p<h.ema50&&bear)return['Giảm mạnh','down'];if(p>=h.ema20)return['Giảm, đang hồi','down'];return['Giảm','down']}
+  if(p>h.ema20&&p>h.ema50&&bull)return['Tăng mạnh','up'];if(p<h.ema20)return['Tăng, chỉnh','up'];return['Tăng','up']
 }
 function levels(s){
   const L=[];const add=(p,l,t)=>{if(p&&!L.some(x=>Math.abs(x.p-p)/p<.007))L.push({p,l,t})};
@@ -221,9 +274,7 @@ function levels(s){
   const pv=s.pivots||{};
   ['R1','P','S1'].forEach(k=>pv[k]&&add(pv[k],k==='P'?'Pivot':'Pivot '+k,pv[k]>s.price?'r':'s'));
   L.sort((a,b)=>b.p-a.p);
-  const above=L.filter(x=>x.p>=s.price).slice(-3);
-  const below=L.filter(x=>x.p<s.price).slice(0,3);
-  return [...above,{p:s.price,l:'Giá hiện tại',t:'now'},...below];
+  return [...L.filter(x=>x.p>=s.price).slice(-2),{p:s.price,l:'Giá hiện tại',t:'now'},...L.filter(x=>x.p<s.price).slice(0,2)];
 }
 function consensusMeta(b){
   const c=b.consensus;if(!c||!(c.items||[]).length)return null;
@@ -233,230 +284,323 @@ function consensusMeta(b){
   const alert=Boolean(c.alert||Math.max(L,S)>=3);
   return {c,items,L,S,N,dir,cnt,alert};
 }
-function lsAlertBox(b){
-  const m=consensusMeta(b);if(!m||!m.alert)return '';
-  const k=m.dir==='Long'?'up':m.dir==='Short'?'down':'side';
-  const tag=m.dir==='Long'?'ĐỒNG THUẬN LONG':m.dir==='Short'?'ĐỒNG THUẬN SHORT':'ĐỒNG THUẬN';
-  return `<div class="ls-alert" style="--c:${C[k]}">
-    <div class="ls-hd"><b>${m.dir==='Long'?'▲':'▼'} ${tag} (${m.cnt} nguồn)</b><span class="kick" style="margin:0">${m.L} Long · ${m.S} Short${m.N?' · '+m.N+' trung lập':''}</span></div>
-    ${m.c.summary?`<p>${esc(m.c.summary)}</p>`:''}
-    <button type="button" data-go="bang-chung">Xem phái sinh &amp; từng nguồn ↓</button>
-  </div>`;
+
+function animatePrice(el,target){
+  if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches){if(el)el.textContent=usd(target);return}
+  const start=target*0.985,dur=520,t0=performance.now();
+  const step=now=>{
+    const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=usd(start+(target-start)*e);
+    if(p<1)requestAnimationFrame(step);else el.textContent=usd(target);
+  };
+  requestAnimationFrame(step);
 }
-function consensusInner(b){
+function animateMeters(){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll('.meter-bar i[data-w]').forEach(el=>{el.style.width=el.dataset.w+'%'});
+  }));
+}
+
+function renderConsensusCard(b){
   const m=consensusMeta(b);if(!m)return '';
-  const {c,items,L,S,N}=m;
-  const sideCol=x=>x==='Long'?'var(--up)':x==='Short'?'var(--down)':'var(--mute)';
+  const {c,items,L,S,N,dir,cnt,alert}=m;
+  const tot=items.length||1;
+  const k=dir==='Long'?'up':dir==='Short'?'down':'side';
   const order={Long:0,Short:1,'Trung lập':2};
   const sorted=[...items].sort((a,b)=>(order[a.side]??3)-(order[b.side]??3));
-  return `<div id="tin-hieu-ls">
-    <h2>Đồng thuận: <span class="up">${L} Long</span> · <span class="down">${S} Short</span>${N?` · ${N} trung lập`:''}</h2>
-    <p class="kick">${esc(c.window||'12 giờ qua')} · Cảnh báo khi ≥ 3 nguồn cùng chiều</p>
-    <div class="vbar" aria-hidden="true">${sorted.map(x=>`<i style="--c:${x.side==='Long'?C.up:x.side==='Short'?C.down:'#c9ccd4'}"></i>`).join('')}</div>
-    <ul class="sigs">${sorted.map(x=>`<li>
-      <div class="sh"><span class="sn">${esc(x.source)}</span><span class="sb" style="--c:${sideCol(x.side)}">${esc(x.side)}</span></div>
-      <div class="sm">${[x.kind,x.zone?`<b>${esc(x.zone)}</b>`:'',x.time].filter(Boolean).join(' · ')}</div>
-      <p>${esc(x.note)}</p>
-    </li>`).join('')}</ul>
-  </div>`;
+  const bgVar=k==='up'?'var(--up-bg)':k==='down'?'var(--down-bg)':'var(--blue-bg)';
+  const bdVar=k==='up'?'var(--up-bd)':k==='down'?'var(--down-bd)':'#bfdbfe';
+  const chev='<svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  return `<article class="card" style="--i:1" id="tin-hieu-ls">
+    <div class="card-hd">
+      <h2 class="card-title">Đồng thuận Long / Short</h2>
+      <span class="card-sub">${esc(c.window||'12 giờ qua')}</span>
+    </div>
+    ${alert?`<div class="alert-banner" style="--c:${C[k]};--c-bg:${bgVar};--c-bd:${bdVar}">
+      <div class="alert-top"><b>${dir==='Long'?'▲':'▼'} ĐỒNG THUẬN ${dir.toUpperCase()} (${cnt}/${tot} nguồn)</b><span class="card-sub">≥ 3 nguồn cùng chiều</span></div>
+      ${c.summary?`<p>${esc(c.summary)}</p>`:''}
+    </div>`:(c.summary?`<p style="margin:0 0 10px;font-size:13.5px;color:var(--sub)">${esc(c.summary)}</p>`:'')}
+    <div class="meter-wrap">
+      <div class="meter-lbl"><span class="up-t">Long ${L}</span><span class="card-sub">${N?`Trung lập ${N}`:''}</span><span class="down-t">Short ${S}</span></div>
+      <div class="meter-bar">
+        ${L?`<i class="l" data-w="${(L/tot*100).toFixed(1)}"></i>`:''}
+        ${N?`<i class="n" data-w="${(N/tot*100).toFixed(1)}"></i>`:''}
+        ${S?`<i class="s" data-w="${(S/tot*100).toFixed(1)}"></i>`:''}
+      </div>
+    </div>
+    <div class="src-list">${sorted.map((x,idx)=>{
+      const sk=x.side==='Long'?'up':x.side==='Short'?'down':'side';
+      const sl=x.side==='Long'?'LONG':x.side==='Short'?'SHORT':'TRUNG LẬP';
+      return `<div class="src-item" data-open="false">
+        <button type="button" class="src-btn" aria-expanded="false">
+          <div class="src-left">
+            <span class="tag-side ${sk}">${sl}</span>
+            <div style="min-width:0">
+              <div class="src-name">${esc(x.source)}</div>
+              <div class="src-meta">${[x.kind,x.time].filter(Boolean).join(' · ')}</div>
+            </div>
+          </div>
+          <div class="src-right">
+            ${x.zone?`<span class="zone-pill">${esc(x.zone)}</span>`:''}
+            ${chev}
+          </div>
+        </button>
+        <div class="src-body"><div><p>${esc(x.note)}</p></div></div>
+      </div>`;
+    }).join('')}</div>
+  </article>`;
 }
-function derivInner(dv){
+
+function renderDerivCard(dv){
   if(!dv||(!dv.top_pos&&!dv.global_acc&&!dv.taker))return '';
   const row=(label,obj)=>{
     if(!obj)return '';
-    return `<div class="ls-row"><div class="ls-lb"><span><b>${esc(label)}</b> (${num(obj.ratio,2)}×)</span><span><b class="up">Long ${num(obj.long_pct)}%</b> · <b class="down">Short ${num(obj.short_pct)}%</b></span></div>
-      <div class="ls-bar"><i class="l" style="width:${obj.long_pct}%"></i><i class="s" style="width:${obj.short_pct}%"></i></div></div>`;
+    return `<div class="meter-wrap">
+      <div class="meter-lbl"><span>${esc(label)} <span class="card-sub">(${num(obj.ratio,2)}×)</span></span><span><span class="up-t">${num(obj.long_pct)}%</span> / <span class="down-t">${num(obj.short_pct)}%</span></span></div>
+      <div class="meter-bar"><i class="l" data-w="${obj.long_pct}"></i><i class="s" data-w="${obj.short_pct}"></i></div>
+    </div>`;
   };
   const tk=dv.taker;
-  return `<div id="phai-sinh">
-    <h2>Phái sinh Binance Futures</h2>
-    <p class="kick">Dữ liệu khách quan khung 4 giờ · đối chiếu trước khi vào lệnh</p>
+  return `<article class="card" style="--i:2">
+    <div class="card-hd">
+      <h2 class="card-title">Phái sinh Binance Futures</h2>
+      <span class="card-sub">Khung 4 giờ</span>
+    </div>
     ${row('Top Trader (20% vốn lớn)',dv.top_pos)}
     ${row('Toàn thị trường (nhỏ lẻ)',dv.global_acc)}
-    <div class="dgrid">
-      ${dv.open_interest_usd?`<div><div class="k">Open Interest</div><div class="v">${usdM(dv.open_interest_usd)}</div><small>${dv.oi_chg_4h_pct!=null?'4H '+pct(dv.oi_chg_4h_pct):''}${dv.oi_chg_24h_pct!=null?' · 24H '+pct(dv.oi_chg_24h_pct):''}</small></div>`:''}
-      <div><div class="k">Funding rate</div><div class="v" style="color:${dv.funding_pct>0.03?C.down:dv.funding_pct<0?C.up:'inherit'}">${num(dv.funding_pct,4)}%</div><small>${dv.funding_pct<0?'Short trả phí':dv.funding_pct>0.03?'Long quá đông':'Cân bằng'}</small></div>
-      ${tk?`<div><div class="k">Mua / Bán chủ động</div><div class="v" style="color:${tk.ratio>=1.05?C.up:tk.ratio<=0.95?C.down:'inherit'}">${num(tk.ratio,2)}×</div><small>${Math.round(tk.buy_vol).toLocaleString('vi-VN')} / ${Math.round(tk.sell_vol).toLocaleString('vi-VN')} BTC</small></div>`:''}
+    <div class="d-row">
+      ${dv.open_interest_usd?`<div class="d-box"><div class="k">Open Interest</div><div class="v">${usdM(dv.open_interest_usd)}</div><small>${dv.oi_chg_4h_pct!=null?'4H '+pct(dv.oi_chg_4h_pct):''}</small></div>`:''}
+      <div class="d-box"><div class="k">Funding</div><div class="v ${dv.funding_pct<0?'up-t':dv.funding_pct>0.03?'down-t':''}">${num(dv.funding_pct,4)}%</div><small>${dv.funding_pct<0?'Short trả phí':dv.funding_pct>0.03?'Long đông':'Cân bằng'}</small></div>
+      ${tk?`<div class="d-box"><div class="k">Mua / Bán</div><div class="v ${tk.ratio>=1.05?'up-t':tk.ratio<=0.95?'down-t':''}">${num(tk.ratio,2)}×</div><small>${tk.ratio>=1?'Mua nhỉnh hơn':'Bán nhỉnh hơn'}</small></div>`:''}
     </div>
+  </article>`;
+}
+
+function renderSubPanel(b,s){
+  const h=s.h4,v=h?.vol,P=cur===0?(data.pulse||[]):[];
+  if(subTab==='levels'){
+    const rows=levels(s);
+    return `<div class="panel-body"><div class="ladder">${rows.map(r=>`<div class="lv-row ${r.t==='now'?'now':''}" style="--c:${r.t==='r'?'var(--down)':r.t==='s'?'var(--up)':'#fff'}">
+      <span><span class="p">${usd(r.p)}</span><small>${esc(r.l)}</small></span>
+      <span class="ds">${r.t==='now'?'HIỆN TẠI':pct((r.p/s.price-1)*100)}</span>
+    </div>`).join('')}</div></div>`;
+  }
+  if(subTab==='scenarios'){
+    return `<div class="panel-body"><div class="sc-list">${(b.scenarios||[]).map(x=>`<div class="sc-card" style="--c:${C[x.kind]||C.side}">
+      <h3>${x.kind==='up'?'▲':x.kind==='down'?'▼':'◆'} ${esc(x.title)}</h3>
+      <p><b>Nếu</b> ${esc(x.cond)} → ${esc(x.then)}</p>
+    </div>`).join('')}</div></div>`;
+  }
+  // tech 4h
+  const V=h?.votes||[];
+  const vu=V.filter(x=>x[1]==='up').length,vd=V.filter(x=>x[1]==='down').length;
+  const B=v?.bars||[];
+  const mx=B.length?Math.max(...B.map(x=>x[1]),v.avg_usd)*1.06:1;
+  const bw=B.length?300/B.length:10;
+  return `<div class="panel-body">
+    ${b.update?`<p style="margin:0 0 10px;font-size:13.5px;color:var(--sub)"><b>Mới 4H qua:</b> ${esc(b.update)}</p>`:''}
+    ${h?`<div class="chips" style="margin:0 0 10px"><span class="chip">EMA20 ${usd(h.ema20)}</span><span class="chip">EMA50 ${usd(h.ema50)}</span><span class="chip">EMA200 ${usd(h.ema200)}</span><span class="chip">RSI ${h.rsi.toFixed(0)}</span></div>`:''}
+    ${V.length?`<div class="card-sub" style="margin-bottom:4px">7 chỉ báo 4H: <b class="up-t">${vu} tăng</b> · <b class="down-t">${vd} giảm</b></div>
+    <div class="vote-list">${V.map(x=>`<div class="vote-row" style="--c:${x[1]==='side'?'var(--mute)':C[x[1]]}"><div>${esc(x[0])}<small>${esc(x[2])}</small></div><b>${x[1]==='up'?'Tăng':x[1]==='down'?'Giảm':'Trung lập'}</b></div>`).join('')}</div>`:''}
+    ${B.length?`<div class="card-sub" style="margin-top:12px">Khối lượng 30 nến 4H (nến vừa đóng: <b>${num(v.ratio)}×</b> trung bình)</div>
+    <svg class="vol-svg" viewBox="0 0 300 90" preserveAspectRatio="none">
+      ${B.map((x,k)=>{const bh=Math.max(2,x[1]/mx*86);return `<rect class="vol-bar" style="--k:${k}" x="${(k*bw+bw*.14).toFixed(1)}" y="${(90-bh).toFixed(1)}" width="${(bw*.72).toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5" fill="${x[2]?'var(--up)':'var(--down)'}" opacity="${k===B.length-1?1:.45}"/>`}).join('')}
+      <line x1="0" x2="300" y1="${(90-v.avg_usd/mx*86).toFixed(1)}" y2="${(90-v.avg_usd/mx*86).toFixed(1)}" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+    </svg>`:''}
+    ${P.length>1?`<div style="overflow-x:auto"><table class="pulse-tbl"><thead><tr><th>Lúc</th><th>Giá</th><th>4H</th><th>RSI</th><th>KL</th></tr></thead><tbody>
+      ${P.slice(-6).reverse().map(r=>`<tr><td>${esc(r.time.slice(8,10)+'/'+r.time.slice(5,7)+' '+r.time.slice(11,16))}</td><td>${usd(r.price)}</td><td class="${r.kind}-t">${esc(r.trend)}</td><td>${r.rsi}</td><td>${r.vol_ratio?num(r.vol_ratio)+'×':''}</td></tr>`).join('')}
+    </tbody></table></div>`:''}
   </div>`;
 }
-function bars(v){
-  const B=v.bars||[];if(!B.length)return'';const W=300,H=90,mx=Math.max(...B.map(b=>b[1]),v.avg_usd)*1.05,bw=W/B.length,y=q=>H-q/mx*H;
-  return `<svg class="bars" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Khối lượng 30 nến 4 giờ gần nhất">
-   ${B.map((b,k)=>`<rect x="${(k*bw+bw*.12).toFixed(1)}" y="${y(b[1]).toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${(H-y(b[1])).toFixed(1)}" fill="${b[2]?'var(--up)':'var(--down)'}" opacity="${k===B.length-1?1:.4}"></rect>`).join('')}
-   <line x1="0" x2="${W}" y1="${y(v.avg_usd)}" y2="${y(v.avg_usd)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/></svg>`;
-}
-const VT={up:'Tăng',down:'Giảm',side:'Trung lập'};
 
 function panelTong(b,s){
-  const i=s.ind,ch=s.change,f=s.fear,dv=s.deriv,h=s.h4,v=h?.vol;
+  const ch=s.change,f=s.fear,dv=s.deriv,h=s.h4,v=h?.vol;
   const [tD]=trendD(s);
   const [t4,t4k]=h?trend4(h,s.price):['—','side'];
-  const tp=dv?.top_pos,ga=dv?.global_acc;
-  const rows=levels(s);
-  const P=cur===0?(data.pulse||[]):[];
-  const V=h?.votes||[];
-  const vu=V.filter(x=>x[1]==='up').length,vd=V.filter(x=>x[1]==='down').length,vm=V.length-vu-vd;
+  const tp=dv?.top_pos;
   const has4=Boolean(h?.closes),has120=Boolean(s.closes);
-  const st=(k,val,sub,c)=>`<div><div class="k">${k}</div><div class="v"${c?` style="color:${c}"`:''}>${val}</div><p>${sub}</p></div>`;
-  const hot=h?.highlight?`<div class="hot" style="--c:${C[h.highlight.kind]}"><b>Tín hiệu 4H nổi bật:</b> ${esc(h.highlight.why.join(' · '))}</div>`:'';
-  const dHtml=derivInner(dv),cHtml=consensusInner(b);
+  return `<div class="stack">
+    <article class="card" style="--i:0">
+      <div class="price-row">
+        <div>
+          <div class="price-val" id="live-price">${usd(s.price)}</div>
+          <div class="price-vnd">${s.price_vnd?'≈ '+Math.round(s.price_vnd/1e6).toLocaleString('vi-VN')+' triệu đồng':''}</div>
+        </div>
+        <span class="badge ${ch.h24>=0?'up':'down'}">${ch.h24>=0?'▲':'▼'} ${pct(ch.h24)} (24h)</span>
+      </div>
+      <div class="chips">
+        <span class="chip ${ch.d7>=0?'up':'down'}">7 ngày ${pct(ch.d7)}</span>
+        <span class="chip ${ch.d30>=0?'up':'down'}">30 ngày ${pct(ch.d30)}</span>
+        ${f?`<span class="chip ${f.value<40?'down':f.value>60?'up':''}">Tâm lý ${f.value}/100</span>`:''}
+      </div>
+      <p class="headline">${esc(b.headline)}</p>
+      ${(has4||has120)?`<div class="chart-bar">
+        <span class="card-sub" id="chart-title"></span>
+        ${(has4&&has120)?`<div class="seg"><button type="button" data-cm="4h" aria-pressed="${chartMode==='4h'}">4 giờ</button><button type="button" data-cm="120d" aria-pressed="${chartMode==='120d'}">120 ngày</button></div>`:''}
+      </div>
+      <div class="fig"><svg id="chart" role="img" aria-label="Biểu đồ giá Bitcoin"></svg><div class="tip" id="chart-tip"></div></div>`:''}
+      <div class="kpis">
+        <div class="kpi"><div class="k">Xu hướng 4H</div><div class="v ${t4k}-t">${t4}</div><div class="s">Khung ngày: ${tD}</div></div>
+        <div class="kpi"><div class="k">Top Trader</div><div class="v ${tp?(tp.long_pct>=55?'up-t':tp.short_pct>=55?'down-t':''):''}">${tp?'Long '+num(tp.long_pct)+'%':'—'}</div><div class="s">${dv?.global_acc?'Nhỏ lẻ '+num(dv.global_acc.long_pct)+'%':''}</div></div>
+        <div class="kpi"><div class="k">Open Interest</div><div class="v">${dv?.open_interest_usd?usdM(dv.open_interest_usd):'—'}</div><div class="s">${dv?'Funding '+num(dv.funding_pct,4)+'%':''}</div></div>
+        <div class="kpi"><div class="k">Khối lượng 4H</div><div class="v">${v?esc(v.label):'—'}</div><div class="s">${v?num(v.ratio)+'× TB 7 ngày':''}</div></div>
+      </div>
+    </article>
 
-  return `<section>
-    <div class="sec-tag">01 · Tổng quan nhanh</div>
-    <div class="price"><b>${usd(s.price)}</b><span>${s.price_vnd?'≈ '+Math.round(s.price_vnd/1e6).toLocaleString('vi-VN')+' tr₫':''}</span></div>
-    <div class="chg">${[['24h',ch.h24],['7d',ch.d7],['30d',ch.d30]].map(([k,val])=>`<span class="${val>=0?'up':'down'}">${k} ${val>=0?'▲':'▼'} ${pct(val)}</span>`).join('')}</div>
-    ${lsAlertBox(b)}
-    ${hot}
-    <h2 class="headline">${esc(b.headline)}</h2>
-    ${b.update?`<div class="newbox"><p><b>Mới 4H qua:</b> ${esc(b.update)}</p></div>`:''}
-    <div class="stats">
-      ${st('Xu hướng 4H',t4,`Ngày: ${tD}`,C[t4k])}
-      ${tp?st('Top Trader',`Long ${num(tp.long_pct)}%`,ga?`Nhỏ lẻ ${num(ga.long_pct)}%`:`${num(tp.ratio,2)}×`,tp.long_pct>=55?C.up:tp.short_pct>=55?C.down:''):st('RSI ngày',i.rsi_d.toFixed(0),'Khung ngày')}
-      ${dv?st('Đòn bẩy (OI)',dv.open_interest_usd?usdM(dv.open_interest_usd):num(dv.funding_pct,4)+'%',`Funding ${num(dv.funding_pct,4)}%`):st('Biên độ ngày',`± ${usd(i.atr)}`,`${num(i.atr_pct)}%/ngày`)}
-      ${st('Động lượng · Tâm lý',h?`RSI ${h.rsi.toFixed(0)}`+(v?` · KL ${num(v.ratio)}×`:''):`RSI ${i.rsi_d.toFixed(0)}`,f?`Sợ hãi/Tham lam: ${f.value}/100`:'')}
-    </div>
-  </section>
-  <section>
-    <div class="sec-tag">02 · Biểu đồ &amp; Vùng giá</div>
-    <div class="two">
-      <div>
-        ${(has4||has120)?`<div class="chart-hd"><span class="kick" style="margin:0" id="chart-title"></span>${(has4&&has120)?`<div class="seg"><button type="button" data-cm="4h" aria-pressed="${chartMode==='4h'}">4 giờ</button><button type="button" data-cm="120d" aria-pressed="${chartMode==='120d'}">120 ngày</button></div>`:''}</div>
-        <div class="fig"><svg id="chart" role="img" aria-label="Biểu đồ giá Bitcoin"></svg><div class="tip" id="chart-tip"></div></div>
-        <div class="legend" id="chart-leg"></div>`:'<p class="note">Biểu đồ chỉ có ở bản tin mới nhất.</p>'}
+    ${renderConsensusCard(b)}
+    ${renderDerivCard(dv)}
+
+    <article class="card" style="--i:3">
+      <div class="card-hd" style="margin-bottom:10px">
+        <div class="seg" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr)">
+          <button type="button" data-st="levels" aria-pressed="${subTab==='levels'}">Vùng giá</button>
+          <button type="button" data-st="scenarios" aria-pressed="${subTab==='scenarios'}">Kịch bản</button>
+          <button type="button" data-st="tech" aria-pressed="${subTab==='tech'}">Kỹ thuật 4H</button>
+        </div>
       </div>
-      <div>
-        <h3>Vùng giá trọng yếu</h3>
-        <p class="kick">Đỏ: kháng cự · Xanh: hỗ trợ</p>
-        <ul class="ladder">${rows.map(r=>`<li class="${r.t==='now'?'now':''}" style="--c:${r.t==='r'?'var(--down)':r.t==='s'?'var(--up)':'#fff'}"><span><span class="lv">${usd(r.p)}</span><small>${esc(r.l)}</small></span><span class="ds">${r.t==='now'?'':pct((r.p/s.price-1)*100)}</span></li>`).join('')}</ul>
-      </div>
-    </div>
-  </section>
-  ${(dHtml||cHtml)?`<section id="bang-chung">
-    <div class="sec-tag">03 · Phái sinh &amp; Đồng thuận</div>
-    <div class="two">${dHtml}${cHtml}</div>
-  </section>`:''}
-  <section>
-    <div class="sec-tag">04 · Kịch bản hành động</div>
-    ${(b.scenarios||[]).map(x=>`<div class="sc" style="--c:${C[x.kind]||C.side}"><h3>${x.kind==='up'?'▲':x.kind==='down'?'▼':'◆'} ${esc(x.title)}</h3><p><b>Nếu</b> ${esc(x.cond)} → ${esc(x.then)}</p></div>`).join('')}
-  </section>
-  <section style="padding-top:12px">
-    <div class="sec-tag">05 · Chi tiết kỹ thuật</div>
-    ${V.length?`<details><summary>Chỉ báo 4H (${vu} tăng · ${vd} giảm · ${vm} trung lập)</summary><div>
-      <div style="margin-bottom:8px"><span class="pill">EMA20 ${usd(h.ema20)}</span><span class="pill">EMA50 ${usd(h.ema50)}</span><span class="pill">EMA200 ${usd(h.ema200)}</span><span class="pill">Biên độ 4H ±${usd(h.atr)}</span></div>
-      ${(h.signals||[]).length?`<ul class="plain" style="margin-bottom:8px">${h.signals.map(([k,t])=>`<li style="color:${C[k]}">${esc(t)}</li>`).join('')}</ul>`:''}
-      <ul class="votes">${V.map(x=>`<li style="--c:${x[1]==='side'?'var(--mute)':C[x[1]]}"><span>${esc(x[0])}</span><b>${VT[x[1]]}</b><small>${esc(x[2])}</small></li>`).join('')}</ul>
-    </div></details>`:''}
-    ${(v||P.length>1)?`<details><summary>Khối lượng 30 nến 4H &amp; Nhật ký cập nhật</summary><div>
-      ${v?`<p style="margin:0 0 6px">Nến ${hm(v.t)}–${hm(v.t+144e5)}: <b>${usdM(v.usd)}</b> (${num(v.ratio)}× TB 7 ngày) · 24h: ${usdM(v.d24_usd)}.</p>${bars(v)}`:''}
-      ${P.length>1?`<div class="pl scroll" style="margin-top:10px"><table><thead><tr><th>Lúc</th><th>Giá</th><th>4H</th><th>RSI</th><th>KL</th></tr></thead><tbody>
-        ${(()=>{const rr=P.slice(-8).reverse();return rr.map((r,k)=>{const q=rr[k+1],cc=q&&q.trend!==r.trend;return `<tr class="${cc?'chg':''}"><td>${esc(r.time.slice(8,10)+'/'+r.time.slice(5,7)+' '+r.time.slice(11,16))}</td><td>${usd(r.price)}</td><td class="${r.kind}">${esc(r.trend)}</td><td>${r.rsi}</td><td>${r.vol_ratio?num(r.vol_ratio)+'×':esc(r.vol_label)}</td></tr>`}).join('')})()}
-      </tbody></table></div>`:''}
-    </div></details>`:''}
-    ${((b.watch||[]).length||(b.events||[]).length)?`<details><summary>Cần theo dõi &amp; Lịch sự kiện</summary><div>
-      ${(b.watch||[]).length?`<ul class="plain">${b.watch.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
-      ${(b.events||[]).length?`<dl class="ev">${b.events.map(e=>`<dt>${esc(e.date)}</dt><dd>${esc(e.text)}</dd>`).join('')}</dl>`:''}
-    </div></details>`:''}
-  </section>`;
+      <div id="sub-panel">${renderSubPanel(b,s)}</div>
+    </article>
+  </div>`;
 }
 
 function panelTin(b){
-  return `<section><div class="two">
-    <div><h2>Tin đáng chú ý</h2><p class="kick">Tổng hợp tin mới kèm nguồn gốc</p>
-      <ul class="news">${(b.news||[]).map(n=>`<li><b>${esc(n.title)}</b>${n.note?`<p>${esc(n.note)}</p>`:''}<div class="src">Nguồn: <a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.source)}</a></div></li>`).join('')}</ul></div>
-    <div><h2>Các nguồn nói gì</h2><p class="kick">Nhận định tổ chức &amp; chuyên gia</p>
-      <ul class="news">${(b.views||[]).map(v=>{const k=v.stance==='Tăng'?'up':v.stance==='Giảm'?'down':'side';return `<li><b>${esc(v.source)}<span class="stance" style="--c:${C[k]}">${esc(v.stance)}</span></b><p>${esc(v.text)}</p>${v.url?`<div class="src"><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">Nguồn gốc</a></div>`:''}</li>`}).join('')}</ul></div>
-  </div></section>
-  <section><div class="two">
-    <div class="learn" id="learn" aria-live="polite"></div>
-    <details style="border-top:0"><summary>Cài bản tin lên màn hình chính</summary><div>
-      <b>iPhone (Safari):</b> Chia sẻ → <b>Thêm vào MH chính</b>.<br>
-      <b>Android (Chrome):</b> Dấu ⋮ → <b>Cài đặt ứng dụng</b>.</div></details>
-  </div></section>`;
+  return `<div class="stack">
+    <article class="card" style="--i:0">
+      <div class="card-hd"><h2 class="card-title">Tin đáng chú ý</h2><span class="card-sub">${(b.news||[]).length} tin</span></div>
+      <div class="news-list">${(b.news||[]).map(n=>`<div class="news-item">
+        <b>${esc(n.title)}</b>
+        ${n.note?`<p>${esc(n.note)}</p>`:''}
+        <div class="src"><span>${esc(n.source)}</span><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">Xem nguồn →</a></div>
+      </div>`).join('')}</div>
+    </article>
+    <article class="card" style="--i:1">
+      <div class="card-hd"><h2 class="card-title">Tổ chức &amp; Chuyên gia</h2><span class="card-sub">Góc nhìn dài hạn</span></div>
+      <div class="news-list">${(b.views||[]).map(v=>{
+        const k=v.stance==='Tăng'?'up':v.stance==='Giảm'?'down':'side';
+        return `<div class="news-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+            <b style="margin:0">${esc(v.source)}</b><span class="tag-side ${k}">${esc(v.stance)}</span>
+          </div>
+          <p style="margin:0">${esc(v.text)}</p>
+          ${v.url?`<div class="src"><span></span><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">Bài gốc →</a></div>`:''}
+        </div>`;
+      }).join('')}</div>
+    </article>
+    <article class="card" style="--i:2" id="learn"></article>
+  </div>`;
+}
+
+function renderLearn(){
+  const [t,x]=GLOSS[((gi%GLOSS.length)+GLOSS.length)%GLOSS.length],el=$('#learn');
+  if(!el)return;
+  el.innerHTML=`<div class="card-hd"><h2 class="card-title">Khái niệm nhanh</h2><span class="card-sub">Kiến thức BTC</span></div>
+    <b style="font-size:16px;display:block;margin-bottom:4px">${esc(t)}</b>
+    <p style="margin:0;font-size:14px;color:var(--sub)">${esc(x)}</p>
+    <button type="button" class="learn-btn" id="more">Khái niệm khác ↻</button>`;
+  $('#more').onclick=()=>{gi++;renderLearn()};
 }
 
 function drawMainChart(s){
   const h=s.h4,dm=d=>`${d.getUTCDate()}/${d.getUTCMonth()+1}`;
   const use4=chartMode==='4h'&&h?.closes;
-  const title=$('#chart-title'),leg=$('#chart-leg');
+  const title=$('#chart-title');
   if(use4){
-    if(title)title.textContent='Biểu đồ 4 giờ (10 ngày)';
-    if(leg)leg.innerHTML='<span><i style="background:var(--ink)"></i>Giá 4H</span><span><i style="background:var(--blue)"></i>EMA20</span><span><i style="background:#9aa0ab"></i>EMA50</span><span><i style="background:var(--down)"></i>KC</span><span><i style="background:var(--up)"></i>HT</span>';
-    chart({id:'chart',pts:h.closes,series:[[h.ema50_series,'#9aa0ab','2 4'],[h.ema20_series,'var(--blue)','']],
-      zones:[...(h.resistance||[]).slice(0,2).map(p=>[p,'down','KC']),...(h.support||[]).slice(0,2).map(p=>[p,'up','HT'])],zh:(h.atr||0)*.15,
+    if(title)title.textContent='Biểu đồ 4 giờ · 10 ngày';
+    chart({id:'chart',pts:h.closes,ema:h.ema20_series,
+      zones:[...(h.resistance||[]).slice(0,1).map(p=>[p,'down','KC']),...(h.support||[]).slice(0,1).map(p=>[p,'up','HT'])],
       tick:d=>d.getUTCHours()===0&&Math.floor(d.getTime()/864e5)%2===0?dm(d):'',
       fmt:d=>`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,'0')}h`});
   }else if(s.closes){
-    if(title)title.textContent='Biểu đồ ngày (120 ngày)';
-    if(leg)leg.innerHTML='<span><i style="background:var(--ink)"></i>Giá đóng cửa</span><span><i style="background:var(--blue)"></i>MA50</span><span><i style="background:#9aa0ab"></i>MA200</span>';
-    chart({id:'chart',pts:s.closes,series:[[s.sma200_series,'#9aa0ab','2 4'],[s.sma50_series,'var(--blue)','']],
-      zones:[...(s.resistance||[]).slice(0,1).map(p=>[p,'down','KC']),...(s.support||[]).slice(0,1).map(p=>[p,'up','HT'])],zh:0,
+    if(title)title.textContent='Biểu đồ ngày · 120 ngày';
+    chart({id:'chart',pts:s.closes,ema:s.sma50_series,
+      zones:[...(s.resistance||[]).slice(0,1).map(p=>[p,'down','KC']),...(s.support||[]).slice(0,1).map(p=>[p,'up','HT'])],
       tick:d=>d.getUTCDate()===1?'Th'+(d.getUTCMonth()+1):'',fmt:dm});
   }
 }
 
-function render(){
-  const b=data.bulletins[cur],s=b.snapshot;
-  if(chartMode==='4h'&&!s.h4?.closes&&s.closes)chartMode='120d';
-  $('#when').textContent=`${ddmm(b.date)} · lúc ${(s.time||'').slice(11,16)}`;
-  $('#p-tong').innerHTML=panelTong(b,s);
-  $('#p-tin').innerHTML=panelTin(b);
-  const cm=consensusMeta(b);
-  $('#t-tong').innerHTML='Tổng quan'+(cur===0&&(s.h4?.highlight||cm?.alert)?'<span class="dot" role="img" aria-label="có tín hiệu nổi bật"></span>':'');
-  document.querySelectorAll('[data-go]').forEach(btn=>{btn.onclick=()=>{$('#'+btn.dataset.go)?.scrollIntoView({behavior:'smooth'})}});
-  document.querySelectorAll('[data-cm]').forEach(btn=>{btn.onclick=()=>{chartMode=btn.dataset.cm;document.querySelectorAll('[data-cm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cm===chartMode));drawMainChart(s)}});
-  drawMainChart(s);
-  gi=dayNo(b.date);learn();
-}
-
 const ROs={};
-function chart({id,pts,series,zones=[],zh=0,tick,fmt}){
+function chart({id,pts,ema,zones=[],tick,fmt}){
   const svg=$('#'+id),tip=$('#'+id+'-tip');if(!svg)return;
   const draw=()=>{
     const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
-    const pad={l:6,r:W<520?48:58,t:10,b:22},ref=pts.at(-1)[1];
-    const all=[...pts.map(p=>p[1]),...series.flatMap(x=>x[0]),...zones.map(z=>z[0]).filter(v=>Math.abs(v/ref-1)<.15)];
-    const lo=Math.min(...all)*.985,hi=Math.max(...all)*1.015;
+    const pad={l:6,r:48,t:12,b:22},ref=pts.at(-1)[1],first=pts[0][1];
+    const isUp=ref>=first,col=isUp?'#059669':'#dc2626';
+    const all=[...pts.map(p=>p[1]),...(ema||[]),...zones.map(z=>z[0]).filter(v=>Math.abs(v/ref-1)<.12)];
+    const lo=Math.min(...all)*.988,hi=Math.max(...all)*1.012;
     const x=k=>pad.l+k/(pts.length-1)*(W-pad.l-pad.r),y=v=>pad.t+(hi-v)/(hi-lo)*(H-pad.t-pad.b);
     const line=a=>a.map((v,k)=>(k?'L':'M')+x(k).toFixed(1)+' '+y(v).toFixed(1)).join('');
-    const pl=line(pts.map(p=>p[1])),ticks=[0,1,2,3].map(k=>lo+(hi-lo)*(k+.5)/4);
+    const pl=line(pts.map(p=>p[1]));
+    const area=`${pl} L${x(pts.length-1).toFixed(1)} ${(H-pad.b).toFixed(1)} L${x(0).toFixed(1)} ${(H-pad.b).toFixed(1)} Z`;
+    const ticks=[0,1,2].map(k=>lo+(hi-lo)*(k+.5)/3);
     const tk=[];pts.forEach((p,k)=>{const l=tick(new Date(p[0]),k);if(l)tk.push([k,l])});
-    const lx=x(pts.length-1),ly=y(pts.at(-1)[1]);
-    const used=[],zs=zones.filter(([v])=>v>lo&&v<hi);
-    const band=zs.map(([v,c])=>{const col=`var(--${c})`,y0=y(Math.min(hi,v+zh)),y1=y(Math.max(lo,v-zh));
-      return `${zh?`<rect x="${pad.l}" y="${y0}" width="${W-pad.l-pad.r}" height="${Math.max(4,y1-y0)}" fill="${col}" opacity=".09"/>`:''}<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="5 4"/>`}).join('');
-    const labs=zs.map(([v,c,l])=>{const yc=y(v);if(!used.every(u=>Math.abs(u-yc)>16))return'';used.push(yc);
-      return `<text x="${pad.l+4}" y="${yc-4}" font-size="11" font-weight="700" fill="var(--${c})" paint-order="stroke" stroke="#fff" stroke-width="3">${l} ${usd(v)}</text>`}).join('');
-    svg.innerHTML=`${ticks.map(t=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${W-pad.r+5}" y="${y(t)+4}" font-size="10.5" fill="var(--mute)">${(t/1000).toFixed(hi-lo<12000?1:0)}k</text>`).join('')}
-    ${tk.map(([k,l])=>`<text x="${x(k)}" y="${H-5}" font-size="10.5" fill="var(--mute)" text-anchor="middle">${l}</text>`).join('')}
-    ${band}
-    ${series.map(([a,col,dash])=>`<path d="${line(a)}" fill="none" stroke="${col}" stroke-width="1.7" ${dash?`stroke-dasharray="${dash}"`:''}/>`).join('')}
-    <path d="${pl}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${lx}" cy="${ly}" r="4.5" fill="var(--btc)" stroke="#fff" stroke-width="2"/>
-    ${labs}
-    <line class="hl" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--ink)" stroke-opacity=".3" visibility="hidden"/>`;
+    const lx=x(pts.length-1),ly=y(ref);
+    const zs=zones.filter(([v])=>v>lo&&v<hi);
+    svg.innerHTML=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity=".22"/><stop offset="100%" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    ${ticks.map(t=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="#e2e8f0" stroke-dasharray="2 3"/><text x="${W-pad.r+6}" y="${y(t)+4}" font-size="10.5" fill="#64748b">${(t/1000).toFixed(hi-lo<12000?1:0)}k</text>`).join('')}
+    ${tk.map(([k,l])=>`<text x="${x(k)}" y="${H-5}" font-size="10.5" fill="#64748b" text-anchor="middle">${l}</text>`).join('')}
+    ${zs.map(([v,c,l])=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${c})" stroke-width="1.2" stroke-dasharray="4 4" opacity=".8"/><text x="${pad.l+4}" y="${y(v)-4}" font-size="10.5" font-weight="700" fill="var(--${c})" paint-order="stroke" stroke="#fff" stroke-width="3">${l} ${usd(v)}</text>`).join('')}
+    <path class="fade-area" d="${area}" fill="url(#cg)"/>
+    ${ema?`<path d="${line(ema)}" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>`:''}
+    <path class="draw-line" d="${pl}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle class="chart-pulse" cx="${lx}" cy="${ly}" r="5" fill="${col}" opacity=".35"/>
+    <circle cx="${lx}" cy="${ly}" r="4.5" fill="${col}" stroke="#fff" stroke-width="2"/>
+    <line class="hl" y1="${pad.t}" y2="${H-pad.b}" stroke="#0f172a" stroke-opacity=".25" visibility="hidden"/>`;
     const hl=svg.querySelector('.hl');
     svg.onpointermove=e=>{const r=svg.getBoundingClientRect();let k=Math.round((e.clientX-r.left-pad.l)/(W-pad.l-pad.r)*(pts.length-1));k=Math.max(0,Math.min(pts.length-1,k));
-      tip.textContent=`${fmt(new Date(pts[k][0]))}: ${usd(pts[k][1])}`;tip.style.left=x(k)+'px';tip.style.top=y(pts[k][1])+'px';tip.style.opacity=1;
+      tip.textContent=`${fmt(new Date(pts[k][0]))} · ${usd(pts[k][1])}`;tip.style.left=x(k)+'px';tip.style.top=y(pts[k][1])+'px';tip.style.opacity=1;
       hl.setAttribute('x1',x(k));hl.setAttribute('x2',x(k));hl.setAttribute('visibility','visible')};
     svg.onpointerleave=()=>{tip.style.opacity=0;hl.setAttribute('visibility','hidden')};
   };
   ROs[id]?.disconnect();ROs[id]=new ResizeObserver(draw);ROs[id].observe(svg);
 }
 
+function bindEvents(b,s){
+  document.querySelectorAll('[data-cm]').forEach(btn=>{btn.onclick=()=>{
+    chartMode=btn.dataset.cm;
+    document.querySelectorAll('[data-cm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cm===chartMode));
+    drawMainChart(s);
+  }});
+  document.querySelectorAll('[data-st]').forEach(btn=>{btn.onclick=()=>{
+    subTab=btn.dataset.st;
+    document.querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.st===subTab));
+    $('#sub-panel').innerHTML=renderSubPanel(b,s);
+  }});
+  document.querySelectorAll('.src-btn').forEach(btn=>{btn.onclick=()=>{
+    const item=btn.closest('.src-item'),open=item.dataset.open==='true';
+    item.dataset.open=open?'false':'true';
+    btn.setAttribute('aria-expanded',open?'false':'true');
+  }});
+}
+
+function render(){
+  const b=data.bulletins[cur],s=b.snapshot;
+  if(chartMode==='4h'&&!s.h4?.closes&&s.closes)chartMode='120d';
+  $('#when').textContent=`${ddmm(b.date)} · ${(s.time||'').slice(11,16)}`;
+  $('#p-tong').innerHTML=panelTong(b,s);
+  $('#p-tin').innerHTML=panelTin(b);
+  const cm=consensusMeta(b);
+  $('#t-tong').innerHTML='Tổng quan'+(cur===0&&(s.h4?.highlight||cm?.alert)?'<span class="tab-dot" aria-label="có tín hiệu nổi bật"></span>':'');
+  animatePrice($('#live-price'),s.price);
+  animateMeters();
+  bindEvents(b,s);
+  drawMainChart(s);
+  gi=dayNo(b.date);renderLearn();
+}
+
 function showTab(t){tab=t;try{localStorage.setItem('btc-tab',t)}catch(e){}
-  for(const k of ['tong','tin']){const on=k===t;$('#t-'+k).setAttribute('aria-selected',on);$('#p-'+k).hidden=!on}}
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showTab(b.id.slice(2));window.scrollTo({top:0})});
-document.querySelector('.tabs').addEventListener('keydown',e=>{const K=['tong','tin'],i=K.indexOf(tab);
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=K[(i+1)%2];showTab(n);$('#t-'+n).focus()}});
-function renderDays(){$('#days').innerHTML=data.bulletins.map((b,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${i===0?'Hôm nay':esc(ddmm(b.date).slice(0,5))}</button>`).join('')}
+  for(const k of ['tong','tin']){const on=k===t;$('#t-'+k).setAttribute('aria-selected',on);$('#p-'+k).hidden=!on}
+  if(t==='tong')animateMeters();
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showTab(b.id.slice(2));window.scrollTo({top:0,behavior:'smooth'})});
+function renderDays(){$('#days').innerHTML=data.bulletins.map((b,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${i===0?'Hôm nay':esc(ddmm(b.date))}</button>`).join('')}
 function pick(){const m=location.hash.match(/^#ngay-(\d{4}-\d{2}-\d{2})$/);const k=m?data.bulletins.findIndex(b=>b.date===m[1]):0;cur=k<0?0:k;renderDays();render()}
-$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash='ngay-'+data.bulletins[+b.dataset.i].date;pick();window.scrollTo({top:0})});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash='ngay-'+data.bulletins[+b.dataset.i].date;pick();window.scrollTo({top:0,behavior:'smooth'})});
 window.addEventListener('hashchange',pick);
 if(!['tong','tin'].includes(tab))tab='tong';showTab(tab);
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{data=j;if(!data.bulletins?.length)throw 0;pick()})
-.catch(()=>{$('#p-tong').innerHTML='<div class="empty">Chưa có bản tin. Bản tiếp theo sẽ có sau khi nến 4 giờ đóng.</div>';$('#when').textContent='Chưa có bản tin'});
+.catch(()=>{$('#p-tong').innerHTML='<div class="empty">Chưa có bản tin.</div>';$('#when').textContent='Chưa có dữ liệu'});
 }
 </script>
 </body>
