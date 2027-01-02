@@ -1,0 +1,20 @@
+[
+  {"chat": "@vbmargin", "label": "VB MARGIN 🇻🇳", "tier": "vn"},
+  {"chat": "@signalvipvn", "label": "Signal VIP", "tier": "vn"},
+  {"chat": "@tradecoinundergroundchannel", "label": "Trade Coin Underground", "tier": "vn"},
+  {"chat": "@CoffeeCryptooo", "label": "Coffee Crypto Official", "tier": "vn"},
+  {"chat": "@coffeecryptotd", "label": "Coffee Crypto Insight", "tier": "vn"},
+  {"chat": "@ninjatrading1", "label": "Ninja Trading", "tier": "vn"},
+  {"chat": "@marginatm", "label": "MarginATM", "tier": "vn"},
+  {"chat": "@AITradingSignalUG", "label": "AI Trading Signal UG", "tier": "vn"},
+  {"chat": "@ThuanCapital", "label": "ThuanCapital", "tier": "vn"},
+  {"chat": "@Fivemincryptoann", "label": "5 Phút Crypto", "tier": "vn"},
+  {"chat": "@CryptoCapoTG", "label": "CryptoCapo", "tier": "analyst"},
+  {"chat": "@greekslive", "label": "Greeks.live (Options)", "tier": "research"},
+  {"chat": "@QCPbroadcast", "label": "QCP Capital", "tier": "research"},
+  {"chat": "@cryptoquant_official", "label": "CryptoQuant", "tier": "research"},
+  {"chat": "@cryptoquant_alert", "label": "CryptoQuant Alert", "tier": "research"},
+  {"chat": "@glassnode", "label": "Glassnode", "tier": "research"},
+  {"chat": "@wublockchainenglish", "label": "Wu Blockchain", "tier": "news"},
+  {"chat": "@unfolded", "label": "unfolded.", "tier": "news"}
+]

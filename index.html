@@ -364,7 +364,7 @@ function renderDerivCard(dv){
   const tk=dv.taker;
   return `<article class="card" style="--i:2">
     <div class="card-hd">
-      <h2 class="card-title">Phái sinh Binance Futures</h2>
+      <h2 class="card-title">Phái sinh ${esc(dv.source||'Binance')} Futures</h2>
       <span class="card-sub">Khung 4 giờ</span>
     </div>
     ${row('Top Trader (20% vốn lớn)',dv.top_pos)}

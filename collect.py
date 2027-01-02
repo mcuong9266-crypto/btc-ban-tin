@@ -275,6 +275,164 @@ def h4_block(k, price, d):
     return out
 
 
+def _ratio_obj(ratio, prev_ratio=None):
+    long_pct = round(ratio / (1 + ratio) * 100, 2)
+    out = {"long_pct": long_pct, "short_pct": round(100 - long_pct, 2), "ratio": round(ratio, 2)}
+    if prev_ratio is not None:
+        out["prev_long_pct"] = round(prev_ratio / (1 + prev_ratio) * 100, 2)
+    return out
+
+
+def fetch_deriv(price):
+    """Lay du lieu phai sinh: uu tien Binance Futures, tu chuyen sang OKX/Bybit neu may chu My bi chan 451."""
+    # 1. Binance Futures
+    try:
+        prem = get_once("https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT")
+        oi = get_once("https://fapi.binance.com/fapi/v1/openInterest?symbol=BTCUSDT")
+        oi_btc = float(oi["openInterest"])
+        deriv = {
+            "source": "Binance",
+            "funding_pct": float(prem["lastFundingRate"]) * 100,
+            "open_interest_btc": oi_btc,
+            "open_interest_usd": round(oi_btc * price),
+        }
+        try:
+            oih = get_once("https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=4h&limit=7")
+            if oih:
+                cur_oi = float(oih[-1]["sumOpenInterest"])
+                deriv["open_interest_usd"] = round(float(oih[-1]["sumOpenInterestValue"]))
+                if len(oih) >= 2 and float(oih[-2]["sumOpenInterest"]):
+                    deriv["oi_chg_4h_pct"] = round((cur_oi / float(oih[-2]["sumOpenInterest"]) - 1) * 100, 2)
+                if len(oih) >= 7 and float(oih[0]["sumOpenInterest"]):
+                    deriv["oi_chg_24h_pct"] = round((cur_oi / float(oih[0]["sumOpenInterest"]) - 1) * 100, 2)
+        except Exception:
+            pass
+        try:
+            tp = get_once("https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=BTCUSDT&period=4h&limit=2")
+            if tp:
+                last = tp[-1]
+                deriv["top_pos"] = {
+                    "long_pct": round(float(last["longAccount"]) * 100, 2),
+                    "short_pct": round(float(last["shortAccount"]) * 100, 2),
+                    "ratio": round(float(last["longShortRatio"]), 2),
+                    "prev_long_pct": round(float(tp[-2]["longAccount"]) * 100, 2) if len(tp) >= 2 else None,
+                }
+        except Exception:
+            pass
+        try:
+            ta = get_once("https://fapi.binance.com/futures/data/topLongShortAccountRatio?symbol=BTCUSDT&period=4h&limit=2")
+            if ta:
+                last = ta[-1]
+                deriv["top_acc"] = {
+                    "long_pct": round(float(last["longAccount"]) * 100, 2),
+                    "short_pct": round(float(last["shortAccount"]) * 100, 2),
+                    "ratio": round(float(last["longShortRatio"]), 2),
+                }
+        except Exception:
+            pass
+        try:
+            ga = get_once("https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=4h&limit=2")
+            if ga:
+                last = ga[-1]
+                deriv["global_acc"] = {
+                    "long_pct": round(float(last["longAccount"]) * 100, 2),
+                    "short_pct": round(float(last["shortAccount"]) * 100, 2),
+                    "ratio": round(float(last["longShortRatio"]), 2),
+                }
+        except Exception:
+            pass
+        try:
+            tk = get_once("https://fapi.binance.com/futures/data/takerlongshortRatio?symbol=BTCUSDT&period=4h&limit=2")
+            if tk:
+                last = tk[-1]
+                deriv["taker"] = {
+                    "ratio": round(float(last["buySellRatio"]), 2),
+                    "buy_vol": round(float(last["buyVol"]), 1),
+                    "sell_vol": round(float(last["sellVol"]), 1),
+                }
+        except Exception:
+            pass
+        return deriv
+    except Exception:
+        pass
+
+    # 2. OKX Futures fallback (hoat dong tot tu may chu GitHub Actions My)
+    try:
+        fr = get_once("https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP")["data"][0]
+        oi = get_once("https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP")["data"][0]
+        oi_btc = float(oi["oiCcy"])
+        deriv = {
+            "source": "OKX",
+            "funding_pct": float(fr["fundingRate"]) * 100,
+            "open_interest_btc": round(oi_btc, 2),
+            "open_interest_usd": round(float(oi.get("oiUsd") or oi_btc * price)),
+        }
+        try:
+            oih = get_once("https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-history?instId=BTC-USDT-SWAP&period=4H&limit=7")["data"]
+            if oih:
+                cur_oi = float(oih[0][2])
+                if len(oih) >= 2 and float(oih[1][2]):
+                    deriv["oi_chg_4h_pct"] = round((cur_oi / float(oih[1][2]) - 1) * 100, 2)
+                if len(oih) >= 7 and float(oih[-1][2]):
+                    deriv["oi_chg_24h_pct"] = round((cur_oi / float(oih[-1][2]) - 1) * 100, 2)
+        except Exception:
+            pass
+        try:
+            tp = get_once("https://www.okx.com/api/v5/rubik/stat/contracts/long-short-position-ratio-contract-top-trader?instId=BTC-USDT-SWAP&period=4H&limit=2")["data"]
+            if tp:
+                deriv["top_pos"] = _ratio_obj(float(tp[0][1]), float(tp[1][1]) if len(tp) >= 2 else None)
+        except Exception:
+            pass
+        try:
+            ta = get_once("https://www.okx.com/api/v5/rubik/stat/contracts/long-short-account-ratio-contract-top-trader?instId=BTC-USDT-SWAP&period=4H&limit=2")["data"]
+            if ta:
+                deriv["top_acc"] = _ratio_obj(float(ta[0][1]))
+        except Exception:
+            pass
+        try:
+            ga = get_once("https://www.okx.com/api/v5/rubik/stat/contracts/long-short-account-ratio-contract?instId=BTC-USDT-SWAP&period=4H&limit=2")["data"]
+            if ga:
+                deriv["global_acc"] = _ratio_obj(float(ga[0][1]))
+        except Exception:
+            pass
+        try:
+            tk = get_once("https://www.okx.com/api/v5/rubik/stat/taker-volume-contract?instId=BTC-USDT-SWAP&period=4H&unit=1&limit=2")["data"]
+            if tk:
+                sell_v, buy_v = float(tk[0][1]), float(tk[0][2])
+                if sell_v > 0:
+                    deriv["taker"] = {"ratio": round(buy_v / sell_v, 2), "buy_vol": round(buy_v, 1), "sell_vol": round(sell_v, 1)}
+        except Exception:
+            pass
+        return deriv
+    except Exception:
+        pass
+
+    # 3. Bybit V5 fallback
+    try:
+        oih = get_once("https://api.bybit.com/v5/market/open-interest?category=linear&symbol=BTCUSDT&intervalTime=4h&limit=2")["result"]["list"]
+        fr = get_once("https://api.bybit.com/v5/market/funding/history?category=linear&symbol=BTCUSDT&limit=1")["result"]["list"][0]
+        oi_btc = float(oih[0]["openInterest"])
+        deriv = {
+            "source": "Bybit",
+            "funding_pct": float(fr["fundingRate"]) * 100,
+            "open_interest_btc": round(oi_btc, 2),
+            "open_interest_usd": round(oi_btc * price),
+        }
+        if len(oih) >= 2 and float(oih[1]["openInterest"]):
+            deriv["oi_chg_4h_pct"] = round((oi_btc / float(oih[1]["openInterest"]) - 1) * 100, 2)
+        try:
+            ls = get_once("https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=BTCUSDT&period=4h&limit=2")["result"]["list"]
+            if ls:
+                b, s = float(ls[0]["buyRatio"]), float(ls[0]["sellRatio"])
+                deriv["global_acc"] = {"long_pct": round(b * 100, 2), "short_pct": round(s * 100, 2), "ratio": round(b / s, 2) if s else 0}
+                deriv["top_pos"] = deriv["global_acc"]
+        except Exception:
+            pass
+        return deriv
+    except Exception:
+        return None
+
+
 def snapshot():
     d = klines("1d", 400)
     h4 = klines("4h", 1000)  # du dai de EMA200 on dinh
@@ -303,77 +461,7 @@ def snapshot():
                 "week_ago": int(fng[-1]["value"])}
     except Exception:
         fear = None
-    try:
-        prem = get("https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT")
-        oi = get("https://fapi.binance.com/fapi/v1/openInterest?symbol=BTCUSDT")
-        oi_btc = float(oi["openInterest"])
-        deriv = {
-            "funding_pct": float(prem["lastFundingRate"]) * 100,
-            "open_interest_btc": oi_btc,
-            "open_interest_usd": round(oi_btc * price),
-        }
-        try:
-            oih = get("https://fapi.binance.com/futures/data/openInterestHist?symbol=BTCUSDT&period=4h&limit=7")
-            if oih:
-                cur_oi = float(oih[-1]["sumOpenInterest"])
-                deriv["open_interest_usd"] = round(float(oih[-1]["sumOpenInterestValue"]))
-                if len(oih) >= 2:
-                    p4 = float(oih[-2]["sumOpenInterest"])
-                    if p4:
-                        deriv["oi_chg_4h_pct"] = round((cur_oi / p4 - 1) * 100, 2)
-                if len(oih) >= 7:
-                    p24 = float(oih[0]["sumOpenInterest"])
-                    if p24:
-                        deriv["oi_chg_24h_pct"] = round((cur_oi / p24 - 1) * 100, 2)
-        except Exception:
-            pass
-        try:
-            tp = get("https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=BTCUSDT&period=4h&limit=2")
-            if tp:
-                last = tp[-1]
-                deriv["top_pos"] = {
-                    "long_pct": round(float(last["longAccount"]) * 100, 2),
-                    "short_pct": round(float(last["shortAccount"]) * 100, 2),
-                    "ratio": round(float(last["longShortRatio"]), 2),
-                    "prev_long_pct": round(float(tp[-2]["longAccount"]) * 100, 2) if len(tp) >= 2 else None,
-                }
-        except Exception:
-            pass
-        try:
-            ta = get("https://fapi.binance.com/futures/data/topLongShortAccountRatio?symbol=BTCUSDT&period=4h&limit=2")
-            if ta:
-                last = ta[-1]
-                deriv["top_acc"] = {
-                    "long_pct": round(float(last["longAccount"]) * 100, 2),
-                    "short_pct": round(float(last["shortAccount"]) * 100, 2),
-                    "ratio": round(float(last["longShortRatio"]), 2),
-                }
-        except Exception:
-            pass
-        try:
-            ga = get("https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=4h&limit=2")
-            if ga:
-                last = ga[-1]
-                deriv["global_acc"] = {
-                    "long_pct": round(float(last["longAccount"]) * 100, 2),
-                    "short_pct": round(float(last["shortAccount"]) * 100, 2),
-                    "ratio": round(float(last["longShortRatio"]), 2),
-                }
-        except Exception:
-            pass
-        try:
-            tk = get("https://fapi.binance.com/futures/data/takerlongshortRatio?symbol=BTCUSDT&period=4h&limit=2")
-            if tk:
-                last = tk[-1]
-                deriv["taker"] = {
-                    "ratio": round(float(last["buySellRatio"]), 2),
-                    "buy_vol": round(float(last["buyVol"]), 1),
-                    "sell_vol": round(float(last["sellVol"]), 1),
-                }
-        except Exception:
-            pass
-    except Exception:
-        deriv = None
+    deriv = fetch_deriv(price)
     try:
         vnd = get("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=vnd")["bitcoin"]["vnd"]
     except Exception:
