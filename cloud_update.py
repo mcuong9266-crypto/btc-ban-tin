@@ -137,12 +137,44 @@ def extract_json(text: str) -> dict:
     return json.loads(text)
 
 
+def discover_gemini_models(api_key: str) -> list[str]:
+    defaults = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+    try:
+        req = urllib.request.Request(
+            "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",
+            headers={"x-goog-api-key": api_key},
+            method="GET",
+        )
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        cands = []
+        for m in data.get("models", []):
+            name = (m.get("name") or "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods") or []
+            if "generateContent" in methods and "flash" in name.lower() and "tts" not in name.lower() and "image" not in name.lower() and "audio" not in name.lower():
+                cands.append(name)
+        if cands:
+            cands.sort(key=lambda s: ("latest" not in s, "lite" in s, "preview" in s, s), reverse=False)
+            # Uu tien ban flash moi nhat (3.x -> 2.5 -> 2.0)
+            preferred = [m for m in cands if any(v in m for v in ("gemini-3", "gemini-2.5-flash", "gemini-flash-latest"))]
+            rest = [m for m in cands if m not in preferred]
+            out = (preferred + rest)[:6]
+            print("GEMINI MODELS DISCOVERED:", ", ".join(out))
+            return out
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode("utf-8", "replace")[:220]
+        print(f"GEMINI LIST MODELS ERR ({e.code}): {err_body}")
+    except Exception as e:
+        print(f"GEMINI LIST MODELS ERR: {type(e).__name__}: {str(e)[:120]}")
+    return defaults
+
+
 def call_gemini(prompt: str, api_key: str) -> dict:
-    models = ["gemini-2.5-flash", "gemini-2.0-flash"]
+    models = discover_gemini_models(api_key)
     last_err = None
     for model in models:
         for use_search in (True, False):
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
             body = {
                 "contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {"temperature": 0.3},
@@ -154,7 +186,7 @@ def call_gemini(prompt: str, api_key: str) -> dict:
             req = urllib.request.Request(
                 url,
                 data=json.dumps(body).encode("utf-8"),
-                headers={"Content-Type": "application/json"},
+                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
                 method="POST",
             )
             try:
@@ -165,6 +197,12 @@ def call_gemini(prompt: str, api_key: str) -> dict:
                 obj = extract_json(raw_text)
                 print(f"GEMINI OK: model={model}, google_search={use_search}")
                 return obj
+            except urllib.error.HTTPError as e:
+                err_body = e.read().decode("utf-8", "replace")[:220]
+                last_err = f"HTTP {e.code}: {err_body}"
+                print(f"GEMINI WARN ({model}, search={use_search}): {last_err}")
+                if e.code in (400, 401, 403) and ("API key" in err_body or "API_KEY" in err_body):
+                    raise RuntimeError(last_err)
             except Exception as e:
                 last_err = e
                 print(f"GEMINI WARN ({model}, search={use_search}): {type(e).__name__}: {str(e)[:120]}")
